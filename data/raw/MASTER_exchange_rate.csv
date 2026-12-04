@@ -24,3 +24,4 @@ batch_id,buy,cached_at,date,mid,sell,source,version https://git-lfs.github.com/s
 20261127_165330,3.47,2026-11-27T18:42:33.317233+00:00,2026-11-27,3.477,3.484,sunat_oficial_cached,
 20261130_224237,3.455,,2026-11-30,3.46,3.465,sunat_oficial,
 20261203_104529,3.471,,2026-12-03,3.474,3.477,sunat_oficial,
+20261204_162637,3.473,2026-12-04T20:22:07.491522+00:00,2026-12-04,3.475,3.477,sunat_oficial_cached,
