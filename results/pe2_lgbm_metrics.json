@@ -1,26 +1,23 @@
 {
-  "model": "LightGBM",
+  "model": "LightGBM_PE2_v5.2",
   "oe": "OE2",
-  "num_trees": 451,
+  "n_features": 32,
+  "best_iteration": 997,
+  "train_records": 640762,
   "metrics_val": {
-    "mae": 7.1384,
-    "rmse": 96.0171,
-    "mape": 0.9066,
-    "wmape": 1.518,
-    "r2": 0.982627,
-    "n": 55239
+    "wmape": 0.6193,
+    "wmape_seen": 0.5612,
+    "wmape_unseen": 1.8848,
+    "mae": 3.1227074501557284
   },
   "metrics_test": {
-    "mae": 21.8273,
-    "rmse": 208.9973,
-    "mape": 3.431,
-    "wmape": 4.2735,
-    "r2": 0.934442,
-    "n": 40182
+    "wmape": 0.971,
+    "wmape_seen": 0.7757,
+    "wmape_unseen": 2.1413,
+    "mae": 4.8706256722219
   },
   "metas_tesis": {
-    "mape_lt_2pct": false,
-    "wmape_lt_2pct": false,
-    "r2_gt_085": true
+    "wmape_lt_1pct": true,
+    "wmape_lt_2pct": true
   }
 }
