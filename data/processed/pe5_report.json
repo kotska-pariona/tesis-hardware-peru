@@ -1,13 +1,28 @@
 {
-  "version": "PE5_v1.0",
-  "fecha_generacion": "2026-12-09T13:12:31.911487",
-  "fuente": "Derivado de oe9_integration_report.json + oe9_resumen_nsga3.json",
+  "version": "PE5_v1.1",
+  "fecha_generacion": "2026-12-09T13:20:46.060216",
   "n_skus_evaluados": 82,
-  "distribucion_decisiones": {
+  "log_decisiones_reales": {
+    "total_lineas_log": 169430,
+    "BUY": {
+      "n": 32,
+      "pct": 27.1
+    },
+    "WAIT": {
+      "n": 53,
+      "pct": 44.9
+    },
+    "LIQUIDATE": {
+      "n": 33,
+      "pct": 28.0
+    },
+    "total_decisiones": 118
+  },
+  "distribucion_oe9": {
     "BUY_candidatos": {
       "n": 57,
       "pct": 69.5,
-      "criterio": "rj < 0.30, label=VIGENTE"
+      "criterio": "rj<0.30, VIGENTE"
     },
     "BUY_confirmados": {
       "n": 4,
@@ -17,12 +32,12 @@
     "WAIT": {
       "n": 13,
       "pct": 15.9,
-      "criterio": "0.30 <= rj < 0.70, label=EN_RIESGO"
+      "criterio": "0.30<=rj<0.70, EN_RIESGO"
     },
     "LIQUIDATE": {
       "n": 12,
       "pct": 14.6,
-      "criterio": "rj >= 0.70, label=OBSOLETO"
+      "criterio": "rj>=0.70, OBSOLETO"
     }
   },
   "roi_portafolios": {
@@ -34,20 +49,37 @@
   },
   "monte_carlo": {
     "moderado": {
-      "p5": "N/A",
-      "p50": "N/A",
-      "p95": "N/A",
-      "prob_roi_gt_20pct": "N/A"
+      "perfil": "moderado",
+      "roi_base_pct": 70.61,
+      "n_sim": 1000,
+      "media_pct": 74.83,
+      "std_pp": 19.58,
+      "p5_pct": 44.87,
+      "p95_pct": 108.33,
+      "prob_roi_pos_pct": 100.0,
+      "prob_roi_20_pct": 99.8,
+      "margen_seguridad": 41.4,
+      "factor_sensible": "factor_venta"
     },
     "agresivo": {
-      "p5": "N/A",
-      "p50": "N/A",
-      "p95": "N/A",
-      "prob_roi_gt_20pct": "N/A"
+      "perfil": "agresivo",
+      "roi_base_pct": 104.06,
+      "n_sim": 1000,
+      "media_pct": 98.49,
+      "std_pp": 21.52,
+      "p5_pct": 63.29,
+      "p95_pct": 135.51,
+      "prob_roi_pos_pct": 100.0,
+      "prob_roi_20_pct": 100.0,
+      "margen_seguridad": 50.9,
+      "factor_sensible": "factor_venta"
     }
   },
   "he7_cumplimiento": {
     "delta_roi_ge_30pct": true,
-    "nota_tasa_acierto": "Tasa de acierto derivada de clasificación E5-large: F1=0.9966 (proxy de precisión decisional)"
+    "prob_roi_gt_20_moderado": 99.8,
+    "prob_roi_gt_20_agresivo": 100.0,
+    "tasa_acierto_proxy": "F1=0.9966 (E5-large, clasificación obsolescencia)",
+    "conclusion": "HE7 CONFIRMADA"
   }
 }
