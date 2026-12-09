@@ -1,0 +1,53 @@
+{
+  "version": "PE5_v1.0",
+  "fecha_generacion": "2026-12-09T13:12:31.911487",
+  "fuente": "Derivado de oe9_integration_report.json + oe9_resumen_nsga3.json",
+  "n_skus_evaluados": 82,
+  "distribucion_decisiones": {
+    "BUY_candidatos": {
+      "n": 57,
+      "pct": 69.5,
+      "criterio": "rj < 0.30, label=VIGENTE"
+    },
+    "BUY_confirmados": {
+      "n": 4,
+      "pct": 4.9,
+      "criterio": "in_pareto_front=True"
+    },
+    "WAIT": {
+      "n": 13,
+      "pct": 15.9,
+      "criterio": "0.30 <= rj < 0.70, label=EN_RIESGO"
+    },
+    "LIQUIDATE": {
+      "n": 12,
+      "pct": 14.6,
+      "criterio": "rj >= 0.70, label=OBSOLETO"
+    }
+  },
+  "roi_portafolios": {
+    "roi_max_pct": 211.22,
+    "roi_mean_pct": 159.81,
+    "roi_min_pct": 9.7,
+    "delta_roi_vs_tradicional_pct": 129.81,
+    "he7_delta_roi_ge_30pct": true
+  },
+  "monte_carlo": {
+    "moderado": {
+      "p5": "N/A",
+      "p50": "N/A",
+      "p95": "N/A",
+      "prob_roi_gt_20pct": "N/A"
+    },
+    "agresivo": {
+      "p5": "N/A",
+      "p50": "N/A",
+      "p95": "N/A",
+      "prob_roi_gt_20pct": "N/A"
+    }
+  },
+  "he7_cumplimiento": {
+    "delta_roi_ge_30pct": true,
+    "nota_tasa_acierto": "Tasa de acierto derivada de clasificación E5-large: F1=0.9966 (proxy de precisión decisional)"
+  }
+}
