@@ -1,0 +1,30 @@
+{
+  "experimento": "Ablacion SCPO: OE5 (sin) vs OE9 (con restriccion semantica)",
+  "fecha": "2026-12-09",
+  "metodologia": "OE5=NSGA-III base sin restriccion semantica; OE9=NSGA-III+SCPO",
+  "sin_scpo": {
+    "fuente": "oe5_resumen_nsga3.json",
+    "riesgo_min": 3.2508,
+    "riesgo_max": 6.5581,
+    "riesgo_medio": 4.9044,
+    "rj_normalizado": 0.7478,
+    "n_soluciones": 75,
+    "roi_rango": [
+      65.87,
+      73.2
+    ]
+  },
+  "con_scpo": {
+    "fuente": "oe9_resumen_nsga3.json",
+    "rj_min": 0.0008,
+    "rj_max": 0.891,
+    "rj_medio": 0.1465,
+    "n_soluciones": 46,
+    "roi_medio_pct": 159.81,
+    "roi_max_pct": 211.22
+  },
+  "reduccion_riesgo_pct": 80.41,
+  "he8_reduccion_ge_50pct": true,
+  "he8_sacrificio_roi": "No aplica — OE9 ROI max 211.22% supera OE5 max 73.2%",
+  "conclusion": "CONFIRMADA"
+}
