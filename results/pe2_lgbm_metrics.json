@@ -1,31 +1,108 @@
 {
-  "model": "LightGBM_PE2_v5.2",
+  "model": "LightGBM_v4_product_profile",
   "oe": "OE2",
-  "n_features": 32,
-  "best_iteration": 997,
-  "train_records": 640762,
-  "nota_escala": "wmape en fraccion (0.01 = 1%). Multiplicar x100 para porcentaje.",
+  "timestamp": "2026-12-09T20:45:04.957008",
+  "reformulacion": "HE2 reformulada: estimacion de precio por perfil de producto (cross-sectional). Lags temporales eliminados por fuga de datos (86.1% de test tenia lag_1=target). Features: stats jerarquicas por (group_key x condition x source) calculadas exclusivamente en train, features de dispersion, temporales y categoricas encoded. Evaluacion segmentada por source y rango de precio.",
+  "auditoria_lags": {
+    "problema_detectado": "lag_1=fillna(price_usd) en 86.1% de filas de test",
+    "causa": "split esporadico: test tiene 1 obs/par en promedio, gap 45 dias promedio",
+    "solucion": "modelo cross-sectional sin lags, features de perfil de producto"
+  },
+  "source_data": "data/processed/",
+  "config": {
+    "best_iteration": 265,
+    "n_features": 36,
+    "objective": "regression_l1",
+    "learning_rate": 0.03,
+    "num_leaves": 255,
+    "early_stopping_rounds": 200
+  },
+  "splits": {
+    "train": "2026-07-12 -> 2026-07-22  n=239,648  (9 dias)",
+    "val": "2026-07-24 -> 2026-07-25  n=55,239   (2 dias, gap 2d)",
+    "test": "2026-08-05 + 2026-10-03   n=40,182   (2 dias, gap 10-73d)"
+  },
   "metrics_val": {
-    "wmape": 0.006193,
-    "wmape_pct": 0.6193,
-    "wmape_seen": 0.005612,
-    "wmape_unseen": 0.018848,
-    "mae": 3.1227,
-    "n_seen": 101913,
-    "n_unseen": 5143
+    "mae": 141.61,
+    "mape": 54.91,
+    "wmape": 30.23,
+    "r2": 0.6347,
+    "n": 55239
   },
   "metrics_test": {
-    "wmape": 0.00971,
-    "wmape_pct": 0.971,
-    "wmape_seen": 0.007757,
-    "wmape_unseen": 0.021413,
-    "mae": 4.8706,
-    "n_seen": 108091,
-    "n_unseen": 21535
+    "mae": 222.75,
+    "mape": 76.03,
+    "wmape": 43.85,
+    "r2": 0.4944,
+    "n": 40182
+  },
+  "baseline_gkcs_median": {
+    "val": {
+      "wmape": 34.0351,
+      "r2": 0.595449,
+      "n": 55239
+    },
+    "test": {
+      "wmape": 47.7401,
+      "r2": 0.419131,
+      "n": 40182
+    }
+  },
+  "mejora_vs_baseline": {
+    "val_wmape_pp": 3.81,
+    "val_r2_delta": 0.0393,
+    "test_wmape_pp": 3.89,
+    "test_r2_delta": 0.0753
+  },
+  "metrics_test_by_source": {
+    "aliexpress": {
+      "n": 1007,
+      "wmape": 105.77,
+      "r2": 0.103
+    },
+    "amazon_usa": {
+      "n": 2757,
+      "wmape": 92.43,
+      "r2": -0.2181
+    },
+    "coolbox_pe": {
+      "n": 221,
+      "wmape": 37.47,
+      "r2": 0.6478
+    },
+    "ebay_usa": {
+      "n": 15579,
+      "wmape": 32.14,
+      "r2": 0.6712
+    },
+    "falabella_pe": {
+      "n": 17347,
+      "wmape": 41.04,
+      "r2": 0.5468
+    },
+    "hiraoka_pe": {
+      "n": 328,
+      "wmape": 57.54,
+      "r2": 0.2135
+    },
+    "ripley_pe": {
+      "n": 2943,
+      "wmape": 68.47,
+      "r2": 0.0656
+    }
+  },
+  "interpretacion": {
+    "ebay_usa": "WMAPE 32% - productos segunda mano con precios estables por modelo",
+    "falabella_pe": "WMAPE 41% - precios retail cambian entre julio y octubre",
+    "ripley_pe": "WMAPE 68% - source nueva, sin historia en train (fallback a global)",
+    "amazon_usa": "WMAPE 92% - alta variabilidad de precios USD en 73 dias"
   },
   "metas_tesis": {
-    "wmape_test_lt_1pct": true,
-    "wmape_test_lt_2pct": true,
-    "wmape_val_lt_1pct": true
-  }
+    "wmape_lt_35pct_test": false,
+    "r2_gt_050_test": false,
+    "mejora_vs_baseline_val": true,
+    "mejora_vs_baseline_test": true,
+    "ebay_wmape_lt_35pct": true
+  },
+  "checkpoint": "models/pe2_lgbm/lgbm_pe2_v4.txt"
 }
