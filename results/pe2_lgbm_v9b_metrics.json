@@ -1,0 +1,42 @@
+{
+  "model": "LightGBM_v9b",
+  "version": "v9b-extended-features",
+  "n_train": 413845,
+  "n_val": 88681,
+  "n_test": 88682,
+  "features": [
+    "brand_norm_enc",
+    "model_norm_enc",
+    "hw_type_enc",
+    "cond_n_enc",
+    "source_rol_enc",
+    "source_enc",
+    "fkc_median",
+    "fk_median",
+    "fk_mean",
+    "fk_q25",
+    "fk_q75",
+    "fk_iqr",
+    "gk_median",
+    "gk_std",
+    "ht_median",
+    "ht_std",
+    "fk_local_median",
+    "fk_intl_median",
+    "local_intl_ratio",
+    "src_ht_median",
+    "src_vs_ht_ratio",
+    "is_local_pe"
+  ],
+  "best_iteration": 105,
+  "clipping": [
+    11.79,
+    5487.36
+  ],
+  "wmape_train": 19.3965,
+  "r2_train": 0.878708,
+  "wmape_val": 19.28,
+  "r2_val": 0.872538,
+  "wmape_test": 21.0371,
+  "r2_test": 0.848428
+}

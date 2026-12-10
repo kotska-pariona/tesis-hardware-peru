@@ -1,0 +1,39 @@
+{
+  "version": "v8",
+  "filters": {
+    "excluir_hwtypes": [
+      "otro"
+    ],
+    "price_min": {
+      "laptop": 300.0,
+      "gpu": 150.0,
+      "cpu": 50.0,
+      "monitor": 50.0,
+      "ram": 15.0,
+      "ssd": 15.0,
+      "motherboard": 30.0,
+      "psu": 30.0,
+      "case": 30.0,
+      "cooler": 10.0
+    }
+  },
+  "clipping": [
+    15.3,
+    9317.549660000119
+  ],
+  "n_train": 163907,
+  "n_val": 39267,
+  "n_test": 24613,
+  "val": {
+    "wmape": 23.2877,
+    "r2": 0.683822
+  },
+  "test": {
+    "wmape": 33.6214,
+    "r2": 0.611235
+  },
+  "baseline_hier": {
+    "wmape": 33.12,
+    "r2": 0.6311
+  }
+}

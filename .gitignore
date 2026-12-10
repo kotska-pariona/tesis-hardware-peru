@@ -137,3 +137,4 @@ models/pe2_lgbm/lgbm_pe2_v2.txt
 models/pe2_lgbm/lgbm_pe2_v3.txt
 models/pe2_lgbm/lgbm_pe2_v4.txt
 scripts/train_canonical.py
+data/processed_v3/
