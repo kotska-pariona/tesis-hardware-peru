@@ -1,0 +1,112 @@
+{
+  "fecha_analisis": "2026-12-09",
+  "pipeline_version": "v5c",
+  "supuestos": {
+    "tc_pen_usd": 3.75,
+    "arancel_pct": 12,
+    "igv_pct": 18,
+    "flete_fijo_usd": 15.0,
+    "venta_pe": "falabella+hiraoka",
+    "advertencia": "Margenes calculados sobre medianas por categoria, sin matching por SKU. Son estimaciones exploratorias para identificar categorias con potencial, no retornos garantizados."
+  },
+  "oportunidades": [
+    {
+      "hw_type": "cpu",
+      "n_compra": 4215,
+      "n_venta": 1484,
+      "compra_p25": 164.51,
+      "compra_med": 270.97,
+      "venta_p25": 399.73,
+      "venta_med": 453.07,
+      "venta_p75": 519.11,
+      "margen_en_p25_compra": 220.65,
+      "pct_viable": 61.0
+    },
+    {
+      "hw_type": "gpu",
+      "n_compra": 2381,
+      "n_venta": 1656,
+      "compra_p25": 399.99,
+      "compra_med": 589.0,
+      "venta_p25": 714.4,
+      "venta_med": 925.31,
+      "venta_p75": 1146.64,
+      "margen_en_p25_compra": 381.68,
+      "pct_viable": 68.0
+    },
+    {
+      "hw_type": "psu",
+      "n_compra": 5271,
+      "n_venta": 268,
+      "compra_p25": 73.99,
+      "compra_med": 102.29,
+      "venta_p25": 170.4,
+      "venta_med": 178.4,
+      "venta_p75": 197.07,
+      "margen_en_p25_compra": 65.61,
+      "pct_viable": 62.0
+    },
+    {
+      "hw_type": "ram",
+      "n_compra": 3974,
+      "n_venta": 1315,
+      "compra_p25": 146.87,
+      "compra_med": 188.01,
+      "venta_p25": 314.4,
+      "venta_med": 455.73,
+      "venta_p75": 527.97,
+      "margen_en_p25_compra": 246.63,
+      "pct_viable": 86.4
+    },
+    {
+      "hw_type": "ssd",
+      "n_compra": 7909,
+      "n_venta": 761,
+      "compra_p25": 96.94,
+      "compra_med": 147.99,
+      "venta_p25": 207.55,
+      "venta_med": 221.07,
+      "venta_p75": 306.4,
+      "margen_en_p25_compra": 77.95,
+      "pct_viable": 56.2
+    }
+  ],
+  "mejor_fuente": [
+    {
+      "hw_type": "cpu",
+      "mejor_fuente": "ali",
+      "precio_med": 260.05,
+      "ahorro_vs_2do": 16.49
+    },
+    {
+      "hw_type": "gpu",
+      "mejor_fuente": "ali",
+      "precio_med": 337.49,
+      "ahorro_vs_2do": 85.54
+    },
+    {
+      "hw_type": "motherboard",
+      "mejor_fuente": "newegg",
+      "precio_med": 224.99,
+      "ahorro_vs_2do": 0.0
+    },
+    {
+      "hw_type": "psu",
+      "mejor_fuente": "amazon",
+      "precio_med": 76.38,
+      "ahorro_vs_2do": 18.11
+    },
+    {
+      "hw_type": "ram",
+      "mejor_fuente": "amazon",
+      "precio_med": 170.38,
+      "ahorro_vs_2do": 57.46
+    },
+    {
+      "hw_type": "ssd",
+      "mejor_fuente": "amazon",
+      "precio_med": 97.24,
+      "ahorro_vs_2do": 51.65
+    }
+  ]
+}
