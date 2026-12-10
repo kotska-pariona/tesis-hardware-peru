@@ -1,0 +1,61 @@
+{
+  "version": "v12_mcp_final",
+  "modelo": "lgbm_pe2_v12",
+  "metodo": "Mondrian CP, alpha adaptativo por hw_type",
+  "cobertura_global_test": 95.98,
+  "n_categorias_ok": 5,
+  "n_categorias_total": 5,
+  "por_categoria": {
+    "cpu": {
+      "alpha": 0.025,
+      "n_cal": 58762,
+      "n_test": 11880,
+      "q": 489.9,
+      "banda_usd": 979.8,
+      "cob_val": 97.49,
+      "cob_test": 95.35,
+      "ok": true
+    },
+    "laptop": {
+      "alpha": 0.03,
+      "n_cal": 119252,
+      "n_test": 25992,
+      "q": 1394.05,
+      "banda_usd": 2788.1,
+      "cob_val": 97.0,
+      "cob_test": 95.82,
+      "ok": true
+    },
+    "monitor": {
+      "alpha": 0.03,
+      "n_cal": 64604,
+      "n_test": 13821,
+      "q": 498.24,
+      "banda_usd": 996.48,
+      "cob_val": 97.0,
+      "cob_test": 96.41,
+      "ok": true
+    },
+    "ram": {
+      "alpha": 0.03,
+      "n_cal": 66562,
+      "n_test": 14369,
+      "q": 345.43,
+      "banda_usd": 690.86,
+      "cob_val": 97.02,
+      "cob_test": 96.44,
+      "ok": true
+    },
+    "ssd": {
+      "alpha": 0.03,
+      "n_cal": 62525,
+      "n_test": 13420,
+      "q": 438.93,
+      "banda_usd": 877.86,
+      "cob_val": 97.0,
+      "cob_test": 95.9,
+      "ok": true
+    }
+  },
+  "advertencia": "Intervalos calibrados en VAL=nov-2026, evaluados en TEST=dic-2026. Alpha adaptativo: cpu=0.025 (drift 30%), resto=0.03. Cobertura marginal por hw_type, no condicional en precio. Bandas amplias en laptop/cpu reflejan alta varianza de precios PE."
+}
