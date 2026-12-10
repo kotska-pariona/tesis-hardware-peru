@@ -4,20 +4,28 @@
   "n_features": 32,
   "best_iteration": 997,
   "train_records": 640762,
+  "nota_escala": "wmape en fraccion (0.01 = 1%). Multiplicar x100 para porcentaje.",
   "metrics_val": {
-    "wmape": 0.6193,
-    "wmape_seen": 0.5612,
-    "wmape_unseen": 1.8848,
-    "mae": 3.1227074501557284
+    "wmape": 0.006193,
+    "wmape_pct": 0.6193,
+    "wmape_seen": 0.005612,
+    "wmape_unseen": 0.018848,
+    "mae": 3.1227,
+    "n_seen": 101913,
+    "n_unseen": 5143
   },
   "metrics_test": {
-    "wmape": 0.971,
-    "wmape_seen": 0.7757,
-    "wmape_unseen": 2.1413,
-    "mae": 4.8706256722219
+    "wmape": 0.00971,
+    "wmape_pct": 0.971,
+    "wmape_seen": 0.007757,
+    "wmape_unseen": 0.021413,
+    "mae": 4.8706,
+    "n_seen": 108091,
+    "n_unseen": 21535
   },
   "metas_tesis": {
-    "wmape_lt_1pct": true,
-    "wmape_lt_2pct": true
+    "wmape_test_lt_1pct": true,
+    "wmape_test_lt_2pct": true,
+    "wmape_val_lt_1pct": true
   }
 }
