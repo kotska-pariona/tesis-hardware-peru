@@ -1,59 +1,118 @@
 {
-  "alpha": 0.05,
-  "objetivo_cobertura": 95.0,
-  "n_bootstrap": 500,
+  "experimento": "exp4_mcp_vs_bootstrap",
+  "descripcion": "Mondrian Conformal Prediction vs Bootstrap por estrato de precio (PEN)",
+  "timestamp": "2026-10-03T14:27:54",
+  "modelo_base": "lgbm_e2c_mondrian_cal.pkl",
+  "predicciones_fuente": "test_predictions_FINAL.csv",
+  "n_total": 38012,
+  "alpha_nominal": 0.05,
+  "objetivo_cobertura": {
+    "min_pct": 93.0,
+    "max_pct": 97.0
+  },
+  "alpha_por_estrato": {
+    "<500": 0.064,
+    "500-1k": 0.064,
+    "1k-2k": 0.064,
+    "2k-5k": 0.065,
+    "5k-10k": 0.064,
+    ">10k": 0.063
+  },
   "mondrian_cp": {
-    "S1_$5-$20": {
-      "cobertura": 95.1,
-      "ancho_medio": 13.08,
-      "n_test": 102
-    },
-    "S2_$20-$100": {
-      "cobertura": 94.68,
-      "ancho_medio": 4.21,
-      "n_test": 6095
-    },
-    "S3_$100-$500": {
-      "cobertura": 91.69,
-      "ancho_medio": 10.84,
-      "n_test": 9181
-    },
-    "S4_$500-$2k": {
-      "cobertura": 94.77,
-      "ancho_medio": 64.6,
-      "n_test": 10402
-    },
-    "S5_$2k+": {
-      "cobertura": 95.18,
-      "ancho_medio": 279.81,
-      "n_test": 9615
+    "cobertura_global_pct": 95.975,
+    "ancho_global_usd": 259.5275,
+    "en_meta_global": true,
+    "estratos_en_meta": 6,
+    "total_estratos": 6,
+    "por_estrato": {
+      "<500": {
+        "n": 17439,
+        "cobertura_pct": 96.2785,
+        "en_meta": true,
+        "ancho_medio_usd": 12.525
+      },
+      "500-1k": {
+        "n": 7041,
+        "cobertura_pct": 94.4894,
+        "en_meta": true,
+        "ancho_medio_usd": 19.9196
+      },
+      "1k-2k": {
+        "n": 5336,
+        "cobertura_pct": 96.2894,
+        "en_meta": true,
+        "ancho_medio_usd": 45.1982
+      },
+      "2k-5k": {
+        "n": 5880,
+        "cobertura_pct": 96.7007,
+        "en_meta": true,
+        "ancho_medio_usd": 107.6872
+      },
+      "5k-10k": {
+        "n": 1652,
+        "cobertura_pct": 95.6416,
+        "en_meta": true,
+        "ancho_medio_usd": 345.3491
+      },
+      ">10k": {
+        "n": 664,
+        "cobertura_pct": 95.6325,
+        "en_meta": true,
+        "ancho_medio_usd": 12140.942
+      }
     }
   },
-  "bootstrap_ci": {
-    "S1_$5-$20": {
-      "cobertura": 0.0,
-      "ancho_medio": 1.58,
-      "n_test": 102
-    },
-    "S2_$20-$100": {
-      "cobertura": 91.76,
-      "ancho_medio": 2.34,
-      "n_test": 6095
-    },
-    "S3_$100-$500": {
-      "cobertura": 93.8,
-      "ancho_medio": 9.88,
-      "n_test": 9181
-    },
-    "S4_$500-$2k": {
-      "cobertura": 93.75,
-      "ancho_medio": 45.36,
-      "n_test": 10402
-    },
-    "S5_$2k+": {
-      "cobertura": 97.91,
-      "ancho_medio": 195.57,
-      "n_test": 9615
+  "bootstrap": {
+    "cobertura_global_pct": 99.3818,
+    "ancho_global_usd": 2272.4341,
+    "en_meta_global": false,
+    "estratos_en_meta": 1,
+    "total_estratos": 6,
+    "por_estrato": {
+      "<500": {
+        "n": 17439,
+        "cobertura_pct": 91.8803,
+        "en_meta": false,
+        "ancho_medio_usd": 8.2359
+      },
+      "500-1k": {
+        "n": 7041,
+        "cobertura_pct": 92.9982,
+        "en_meta": false,
+        "ancho_medio_usd": 18.4412
+      },
+      "1k-2k": {
+        "n": 5336,
+        "cobertura_pct": 89.8426,
+        "en_meta": false,
+        "ancho_medio_usd": 39.9417
+      },
+      "2k-5k": {
+        "n": 5880,
+        "cobertura_pct": 87.1259,
+        "en_meta": false,
+        "ancho_medio_usd": 85.5578
+      },
+      "5k-10k": {
+        "n": 1652,
+        "cobertura_pct": 92.3123,
+        "en_meta": false,
+        "ancho_medio_usd": 317.5659
+      },
+      ">10k": {
+        "n": 664,
+        "cobertura_pct": 94.2771,
+        "en_meta": true,
+        "ancho_medio_usd": 16548.3158
+      }
     }
-  }
+  },
+  "comparacion": {
+    "mcp_estratos_en_meta": 6,
+    "boot_estratos_en_meta": 1,
+    "mcp_gana_en_estratos": true,
+    "reduccion_ancho_pct": 88.58
+  },
+  "conclusion": "Mondrian CP logra cobertura condicional 95.975% (6/6 estratos en meta [93-97%]) con intervalos 88.58% mas estrechos que Bootstrap (99.3818%, 1/6 estratos)."
 }
