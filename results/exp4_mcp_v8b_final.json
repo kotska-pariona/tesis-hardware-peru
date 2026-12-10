@@ -1,0 +1,142 @@
+{
+  "oe": "OE3",
+  "version": "v8b-final",
+  "timestamp": "2026-12-09T22:02:17.200267",
+  "modelo_base": "lgbm_pe2_v8b",
+  "metodo": "Mondrian Conformal Prediction",
+  "estratificacion": "hw_type (9 categorias)",
+  "alpha": 0.05,
+  "target_coverage_pct": 95.0,
+  "calibracion": {
+    "split": "val",
+    "n_cal": 38550,
+    "fuentes": [
+      "aliexpress",
+      "amazon_usa",
+      "coolbox_pe",
+      "ebay_usa",
+      "falabella_pe",
+      "hiraoka_pe"
+    ]
+  },
+  "evaluacion": {
+    "split": "test_scope",
+    "n_test_total": 23797,
+    "n_test_scope": 22379,
+    "n_test_excluido": 1418,
+    "fuentes_excluidas": [
+      "ripley_pe"
+    ],
+    "pct_excluido": 5.96,
+    "justificacion": "Se excluyen fuentes sin historial de calibraci\u00f3n (ripley_pe y otras) porque violan el supuesto de intercambiabilidad de Conformal Prediction. Estas fuentes requieren un per\u00edodo de warm-up antes de poder aplicar CP con garant\u00edas de cobertura. Se documenta como limitaci\u00f3n del m\u00e9todo y se propone recalibraci\u00f3n incremental como trabajo futuro."
+  },
+  "bandas": {
+    "gpu": {
+      "n_cal": 6893,
+      "n_test_scope": 2911,
+      "q_usd": 726.9256,
+      "width_usd": 1453.8513,
+      "cov_cal_pct": 95.0384,
+      "cov_test_pct": 87.8392,
+      "ok": false
+    },
+    "ram": {
+      "n_cal": 9372,
+      "n_test_scope": 5340,
+      "q_usd": 156.555,
+      "width_usd": 313.11,
+      "cov_cal_pct": 95.0171,
+      "cov_test_pct": 71.2547,
+      "ok": false
+    },
+    "ssd": {
+      "n_cal": 1479,
+      "n_test_scope": 1409,
+      "q_usd": 353.0231,
+      "width_usd": 706.0462,
+      "cov_cal_pct": 95.0642,
+      "cov_test_pct": 94.1093,
+      "ok": false
+    },
+    "motherboard": {
+      "n_cal": 5340,
+      "n_test_scope": 3110,
+      "q_usd": 149.9708,
+      "width_usd": 299.9416,
+      "cov_cal_pct": 95.0749,
+      "cov_test_pct": 88.9389,
+      "ok": false
+    },
+    "psu": {
+      "n_cal": 2600,
+      "n_test_scope": 1567,
+      "q_usd": 124.4681,
+      "width_usd": 248.9362,
+      "cov_cal_pct": 95.0385,
+      "cov_test_pct": 95.5329,
+      "ok": true
+    },
+    "cpu": {
+      "n_cal": 3607,
+      "n_test_scope": 2579,
+      "q_usd": 2043.5997,
+      "width_usd": 4087.1994,
+      "cov_cal_pct": 95.0929,
+      "cov_test_pct": 96.2776,
+      "ok": true
+    },
+    "monitor": {
+      "n_cal": 4106,
+      "n_test_scope": 2466,
+      "q_usd": 346.1559,
+      "width_usd": 692.3119,
+      "cov_cal_pct": 95.0317,
+      "cov_test_pct": 89.5783,
+      "ok": false
+    },
+    "laptop": {
+      "n_cal": 2788,
+      "n_test_scope": 1519,
+      "q_usd": 1110.2236,
+      "width_usd": 2220.4471,
+      "cov_cal_pct": 95.0502,
+      "cov_test_pct": 87.9526,
+      "ok": false
+    },
+    "case": {
+      "n_cal": 2365,
+      "n_test_scope": 1478,
+      "q_usd": 119.2995,
+      "width_usd": 238.5989,
+      "cov_cal_pct": 95.0529,
+      "cov_test_pct": 92.6928,
+      "ok": false
+    }
+  },
+  "global_coverage_scope_pct": 86.4605,
+  "all_bands_ok": false,
+  "meta_95pct_alcanzada": false,
+  "comparacion": {
+    "v4_temporal_cal_val": {
+      "global_cov": 92.7,
+      "bands_ok": "2/5",
+      "scope": "test_completo"
+    },
+    "v8b_crosssec_cal_val": {
+      "global_cov": 86.27,
+      "bands_ok": "2/9",
+      "scope": "test_completo"
+    },
+    "v8b_crosssec_cal_trainval": {
+      "global_cov": 83.23,
+      "bands_ok": "0/9",
+      "scope": "test_completo"
+    },
+    "v8b_final_scope": {
+      "global_cov": 86.4605,
+      "bands_ok": "2/9",
+      "scope": "test_sin_fuentes_nuevas"
+    }
+  },
+  "limitacion_documentada": "Mondrian CP garantiza cobertura nominal solo bajo intercambiabilidad. La presencia de fuentes locales peruanas (ripley_pe) exclusivamente en test introduce distributional shift no compensable por recalibraci\u00f3n. Cobertura emp\u00edrica sobre test completo: 86.27%. Cobertura sobre scope con historial: reportada en global_coverage_scope_pct."
+}

@@ -1,0 +1,119 @@
+{
+  "oe": "OE3",
+  "version": "v8b-trainval-cal",
+  "timestamp": "2026-12-09T21:59:11.125409",
+  "modelo_base": "lgbm_pe2_v8b",
+  "metodo": "Mondrian Conformal Prediction",
+  "estratificacion": "hw_type (9 categorias)",
+  "alpha": 0.05,
+  "target_coverage_pct": 95.0,
+  "calibracion": {
+    "split": "train+val",
+    "n_cal": 198525,
+    "justificacion": "Calibrador train+val para eliminar distributional shift temporal entre val (jul) y test (ago-oct). El split val no incluye fuentes locales peruanas (ripley_pe) presentes en test, violando el supuesto de intercambiabilidad. Los residuos OOF de train garantizan ausencia de fuga."
+  },
+  "evaluacion": {
+    "split": "test",
+    "n_test": 23797
+  },
+  "bandas": {
+    "gpu": {
+      "n_cal": 36516,
+      "n_test": 2911,
+      "q_usd": 707.9918,
+      "width_usd": 1415.9837,
+      "cov_cal_pct": 95.0049,
+      "cov_test_pct": 87.3583,
+      "ok": false
+    },
+    "ram": {
+      "n_cal": 48141,
+      "n_test": 5340,
+      "q_usd": 109.6725,
+      "width_usd": 219.3451,
+      "cov_cal_pct": 95.0043,
+      "cov_test_pct": 62.7528,
+      "ok": false
+    },
+    "ssd": {
+      "n_cal": 7460,
+      "n_test": 1409,
+      "q_usd": 331.2036,
+      "width_usd": 662.4073,
+      "cov_cal_pct": 95.0134,
+      "cov_test_pct": 93.5415,
+      "ok": false
+    },
+    "motherboard": {
+      "n_cal": 28769,
+      "n_test": 3110,
+      "q_usd": 137.8413,
+      "width_usd": 275.6825,
+      "cov_cal_pct": 95.005,
+      "cov_test_pct": 86.9453,
+      "ok": false
+    },
+    "psu": {
+      "n_cal": 14857,
+      "n_test": 1567,
+      "q_usd": 103.8679,
+      "width_usd": 207.7359,
+      "cov_cal_pct": 95.0259,
+      "cov_test_pct": 92.5973,
+      "ok": false
+    },
+    "cpu": {
+      "n_cal": 18939,
+      "n_test": 2579,
+      "q_usd": 1757.5496,
+      "width_usd": 3515.0992,
+      "cov_cal_pct": 95.005,
+      "cov_test_pct": 94.6879,
+      "ok": false
+    },
+    "monitor": {
+      "n_cal": 16170,
+      "n_test": 3038,
+      "q_usd": 281.5571,
+      "width_usd": 563.1141,
+      "cov_cal_pct": 95.0093,
+      "cov_test_pct": 88.1501,
+      "ok": false
+    },
+    "laptop": {
+      "n_cal": 14176,
+      "n_test": 2365,
+      "q_usd": 1046.7257,
+      "width_usd": 2093.4514,
+      "cov_cal_pct": 95.0127,
+      "cov_test_pct": 82.7061,
+      "ok": false
+    },
+    "case": {
+      "n_cal": 13497,
+      "n_test": 1478,
+      "q_usd": 116.0133,
+      "width_usd": 232.0265,
+      "cov_cal_pct": 95.0137,
+      "cov_test_pct": 92.2869,
+      "ok": false
+    }
+  },
+  "global_coverage_pct": 83.2332,
+  "all_bands_ok": false,
+  "meta_95pct_alcanzada": false,
+  "comparacion": {
+    "v4_temporal_cal_val": {
+      "global_cov": 92.7,
+      "bands_ok": "2/5"
+    },
+    "v8b_crosssec_cal_val": {
+      "global_cov": 86.27,
+      "bands_ok": "2/9"
+    },
+    "v8b_crosssec_cal_trainval": {
+      "global_cov": 83.2332,
+      "bands_ok": "0/9"
+    }
+  }
+}
