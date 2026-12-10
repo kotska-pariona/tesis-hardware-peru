@@ -196,6 +196,17 @@ for item in top5:
           f"score={item['score']:.1f}")
 
 # ── 7. Construir resultado final ─────────────────────────────────
+
+def to_python(obj):
+    import numpy as np
+    if isinstance(obj, dict):  return {k: to_python(v) for k,v in obj.items()}
+    if isinstance(obj, list):  return [to_python(v) for v in obj]
+    if isinstance(obj, (np.integer,)):  return int(obj)
+    if isinstance(obj, (np.floating,)): return float(obj)
+    if isinstance(obj, (np.bool_,)):    return bool(obj)
+    if isinstance(obj, np.ndarray):     return obj.tolist()
+    return obj
+
 resultado = {
     "version"   : "2.0-HE7-datos-reales",
     "timestamp" : pd.Timestamp.now().isoformat(),
@@ -295,7 +306,7 @@ resultado = {
 }
 
 with open(OUT_PATH, 'w', encoding='utf-8') as f:
-    json.dump(resultado, f, indent=2, ensure_ascii=False)
+    json.dump(to_python(resultado), f, indent=2, ensure_ascii=False)
 
 print(f"\n{'='*60}")
 print(f"RESULTADO FINAL HE7")
