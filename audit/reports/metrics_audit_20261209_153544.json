@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-09T15:35:44.972507",
+  "repo_root": "D:\\tesis-hardware-peru",
+  "references": {
+    "plan_v21": {
+      "lightgbm_mape": 0.0064,
+      "lightgbm_r2": 0.9968,
+      "mcp_coverage_global": 0.9597,
+      "e5_f1_macro": 0.9966,
+      "nsga3_hv": 0.85,
+      "scpo_risk_reduction": 0.9987,
+      "roi_conservador": 1.818,
+      "roi_moderado": 1.818,
+      "roi_agresivo": 1.818
+    },
+    "tesis_final": {
+      "lightgbm_wmape": 0.00971,
+      "lightgbm_mae_usd": 4.87,
+      "lightgbm_r2": 0.999,
+      "mcp_coverage_s1": 0.951,
+      "e5_f1_macro": 0.9966,
+      "nsga3_hv": 0.9031,
+      "scpo_risk_reduction": 0.8041,
+      "roi_conservador": 0.4313,
+      "roi_moderado": 0.7061,
+      "roi_agresivo": 0.9388
+    }
+  },
+  "audit_results": [
+    {
+      "module": "LightGBM",
+      "status": "COLUMNS_NOT_FOUND",
+      "metrics": {},
+      "searched": [
+        "D:\\tesis-hardware-peru\\models\\lightgbm_v5.2.pkl",
+        "D:\\tesis-hardware-peru\\models\\lgbm_price_model.pkl",
+        "D:\\tesis-hardware-peru\\models\\lightgbm_final.pkl"
+      ],
+      "available_columns": [
+        "sku",
+        "source",
+        "hw_type",
+        "source_rol",
+        "price_usd",
+        "price_date",
+        "title",
+        "brand",
+        "condition",
+        "category",
+        "price_pen",
+        "shipping_usd",
+        "brand_norm",
+        "model_norm",
+        "brand_model",
+        "group_key"
+      ]
+    },
+    {
+      "module": "MondriamCP",
+      "status": "MCP_RESULTS_NOT_FOUND",
+      "metrics": {},
+      "searched": [
+        "D:\\tesis-hardware-peru\\results\\mcp\\coverage_by_stratum.csv",
+        "D:\\tesis-hardware-peru\\results\\mondrian\\coverage_results.csv",
+        "D:\\tesis-hardware-peru\\results\\conformal\\stratum_coverage.csv",
+        "D:\\tesis-hardware-peru\\logs\\mcp_coverage.csv"
+      ]
+    },
+    {
+      "module": "E5-large",
+      "status": "E5_RESULTS_NOT_FOUND",
+      "metrics": {},
+      "searched": [
+        "D:\\tesis-hardware-peru\\results\\e5\\obsolescence_predictions.csv",
+        "D:\\tesis-hardware-peru\\results\\e5large\\test_predictions.csv",
+        "D:\\tesis-hardware-peru\\results\\obsolescence\\e5_results.csv",
+        "D:\\tesis-hardware-peru\\data\\processed\\e5_test_output.csv"
+      ]
+    },
+    {
+      "module": "NSGA3+SCPO",
+      "status": "NSGA3_RESULTS_NOT_FOUND",
+      "metrics": {},
+      "searched": [
+        "D:\\tesis-hardware-peru\\results\\nsga3\\pareto_results.json",
+        "D:\\tesis-hardware-peru\\results\\nsga3\\optimization_results.json",
+        "D:\\tesis-hardware-peru\\results\\optimization\\nsga3_output.json",
+        "D:\\tesis-hardware-peru\\logs\\nsga3_results.json"
+      ]
+    }
+  ]
+}

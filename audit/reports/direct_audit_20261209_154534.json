@@ -1,0 +1,403 @@
+{
+  "generated_at": "2026-12-09T15:45:34.101713",
+  "repo_root": "D:\\tesis-hardware-peru",
+  "audit_results": [
+    {
+      "module": "LightGBM",
+      "status": "OK",
+      "metrics": {
+        "n_test": 38012,
+        "n_excluded": 0,
+        "mape_pct": 0.9091,
+        "wmape_pct": 2.8924,
+        "mae_usd": 43.7992,
+        "r2": 0.954873,
+        "mae_p50_usd": 2.78,
+        "mae_p95_usd": 58.33,
+        "pct_err_p50": 0.5749,
+        "pct_err_p95": 2.211,
+        "wmape_meets_target_1pct": false,
+        "mape_meets_target_1pct": true,
+        "vs_tesis_wmape_diff_pp": 1.9214,
+        "vs_plan_mape_diff_pp": 0.2691,
+        "vs_tesis_mae_diff_usd": 38.9292,
+        "vs_tesis_r2_diff": -0.044127
+      }
+    },
+    {
+      "module": "MCP",
+      "status": "COVERAGE_NOT_PARSED",
+      "metrics": {},
+      "raw_keys": [
+        "version",
+        "fecha_generacion",
+        "n_skus_evaluados",
+        "log_decisiones_reales",
+        "distribucion_oe9",
+        "roi_portafolios",
+        "monte_carlo",
+        "he7_cumplimiento"
+      ],
+      "raw_sample": {
+        "version": "PE5_v1.1",
+        "fecha_generacion": "2026-12-09T13:20:46.060216",
+        "n_skus_evaluados": 82,
+        "log_decisiones_reales": {
+          "total_lineas_log": 169430,
+          "BUY": {
+            "n": 32,
+            "pct": 27.1
+          },
+          "WAIT": {
+            "n": 53,
+            "pct": 44.9
+          },
+          "LIQUIDATE": {
+            "n": 33,
+            "pct": 28.0
+          },
+          "total_decisiones": 118
+        },
+        "distribucion_oe9": {
+          "BUY_candidatos": {
+            "n": 57,
+            "pct": 69.5,
+            "criterio": "rj<0.30, VIGENTE"
+          },
+          "BUY_confirmados": {
+            "n": 4,
+            "pct": 4.9,
+            "criterio": "in_pareto_front=True"
+          },
+          "WAIT": {
+            "n": 13,
+            "pct": 15.9,
+            "criterio": "0.30<=rj<0.70, EN_RIESGO"
+          },
+          "LIQUIDATE": {
+            "n": 12,
+            "pct": 14.6,
+            "criterio": "rj>=0.70, OBSOLETO"
+          }
+        }
+      },
+      "raw_data": {
+        "version": "PE5_v1.1",
+        "fecha_generacion": "2026-12-09T13:20:46.060216",
+        "n_skus_evaluados": 82,
+        "log_decisiones_reales": {
+          "total_lineas_log": 169430,
+          "BUY": {
+            "n": 32,
+            "pct": 27.1
+          },
+          "WAIT": {
+            "n": 53,
+            "pct": 44.9
+          },
+          "LIQUIDATE": {
+            "n": 33,
+            "pct": 28.0
+          },
+          "total_decisiones": 118
+        },
+        "distribucion_oe9": {
+          "BUY_candidatos": {
+            "n": 57,
+            "pct": 69.5,
+            "criterio": "rj<0.30, VIGENTE"
+          },
+          "BUY_confirmados": {
+            "n": 4,
+            "pct": 4.9,
+            "criterio": "in_pareto_front=True"
+          },
+          "WAIT": {
+            "n": 13,
+            "pct": 15.9,
+            "criterio": "0.30<=rj<0.70, EN_RIESGO"
+          },
+          "LIQUIDATE": {
+            "n": 12,
+            "pct": 14.6,
+            "criterio": "rj>=0.70, OBSOLETO"
+          }
+        },
+        "roi_portafolios": {
+          "roi_max_pct": 211.22,
+          "roi_mean_pct": 159.81,
+          "roi_min_pct": 9.7,
+          "delta_roi_vs_tradicional_pct": 129.81,
+          "he7_delta_roi_ge_30pct": true
+        },
+        "monte_carlo": {
+          "moderado": {
+            "perfil": "moderado",
+            "roi_base_pct": 70.61,
+            "n_sim": 1000,
+            "media_pct": 74.83,
+            "std_pp": 19.58,
+            "p5_pct": 44.87,
+            "p95_pct": 108.33,
+            "prob_roi_pos_pct": 100.0,
+            "prob_roi_20_pct": 99.8,
+            "margen_seguridad": 41.4,
+            "factor_sensible": "factor_venta"
+          },
+          "agresivo": {
+            "perfil": "agresivo",
+            "roi_base_pct": 104.06,
+            "n_sim": 1000,
+            "media_pct": 98.49,
+            "std_pp": 21.52,
+            "p5_pct": 63.29,
+            "p95_pct": 135.51,
+            "prob_roi_pos_pct": 100.0,
+            "prob_roi_20_pct": 100.0,
+            "margen_seguridad": 50.9,
+            "factor_sensible": "factor_venta"
+          }
+        },
+        "he7_cumplimiento": {
+          "delta_roi_ge_30pct": true,
+          "prob_roi_gt_20_moderado": 99.8,
+          "prob_roi_gt_20_agresivo": 100.0,
+          "tasa_acierto_proxy": "F1=0.9966 (E5-large, clasificación obsolescencia)",
+          "conclusion": "HE7 CONFIRMADA"
+        }
+      }
+    },
+    {
+      "module": "E5-large",
+      "status": "OK",
+      "metrics": {
+        "ablacion_raw_keys": [
+          "modelo",
+          "corpus_version",
+          "corpus_rows",
+          "embedding_dim",
+          "cv_folds",
+          "cv_f1_macro_mean",
+          "cv_f1_macro_std",
+          "test_f1_macro",
+          "meta_alcanzada",
+          "fold_scores"
+        ],
+        "ablacion_raw_sample": {
+          "modelo": "multilingual-E5-large + MLP-3L",
+          "corpus_version": "v3",
+          "corpus_rows": 3000,
+          "embedding_dim": 1024,
+          "cv_folds": 5
+        },
+        "classification_report_preview": "OE4 — Clasificador Obsolescencia | E5-large + MLP\nFecha: 2026-07-30 11:08:18\n=======================================================\n\nStratified K-Fold (k=5) F1-macro por fold:\n  Fold 1: 0.8667\n  Fold 2: 0.9379\n  Fold 3: 0.8586\n  Fold 4: 0.8063\n  Fold 5: 0.5982\n  Media : 0.8135 ± 0.1155\n\n=======================================================\nEvaluación sobre corpus completo:\n\n              precision    recall  f1-score   support\n\n     VIGENTE     1.0000    1.0000    1.0000        57\n   EN_RIESG",
+        "class_distribution": {
+          "VIGENTE": 57,
+          "EN_RIESGO": 13,
+          "OBSOLETO": 12
+        },
+        "f1_macro_from_scores": 1.0,
+        "accuracy_from_scores": 1.0,
+        "f1_macro": 1.0,
+        "meets_target_093": true,
+        "beats_bert_08821": true,
+        "vs_tesis_diff": 0.0034
+      }
+    },
+    {
+      "module": "NSGA3",
+      "status": "OK",
+      "metrics": {
+        "raw_keys": [
+          "timestamp",
+          "algoritmo",
+          "referencia",
+          "pymoo_version",
+          "presupuesto_usd",
+          "n_candidatos",
+          "pop_size",
+          "n_gen",
+          "n_objetivos",
+          "n_restricciones",
+          "n_soluciones_pareto",
+          "roi_min_pct",
+          "roi_max_pct",
+          "riesgo_min",
+          "riesgo_max",
+          "cats_min",
+          "cats_max",
+          "hhi_min",
+          "hhi_max"
+        ],
+        "hv_raw": {
+          "timestamp": "2026-10-02T20:57:29.132612",
+          "hv_normalized": 0.903148,
+          "ref_point": [
+            0.0,
+            0.0
+          ],
+          "n_solutions": 75,
+          "roi_range": [
+            65.87,
+            73.2
+          ],
+          "riesgo_range": [
+            3.2508,
+            6.5581
+          ],
+          "meta_hv": 0.85,
+          "cumple_meta": true
+        },
+        "n_pareto_from_csv": 75,
+        "n_pareto_solutions": 75
+      }
+    },
+    {
+      "module": "SCPO",
+      "status": "OK",
+      "metrics": {
+        "ablacion_raw_keys": [
+          "experimento",
+          "fecha",
+          "metodologia",
+          "sin_scpo",
+          "con_scpo",
+          "reduccion_riesgo_pct",
+          "he8_reduccion_ge_50pct",
+          "he8_sacrificio_roi",
+          "conclusion"
+        ],
+        "oe9_raw_keys": [
+          "version",
+          "timestamp",
+          "input",
+          "n_skus_catalogo",
+          "budget_usd",
+          "rj_max",
+          "n_min_skus",
+          "problema",
+          "n_generaciones",
+          "tiempo_seg",
+          "n_soluciones_pareto",
+          "tipos_portafolio",
+          "roi_stats",
+          "capital_stats",
+          "ganancia_stats",
+          "rj_stats",
+          "top5_pareto"
+        ],
+        "n_pareto_from_csv": 46
+      }
+    },
+    {
+      "module": "Dataset+ETL",
+      "status": "OK",
+      "metrics": {
+        "master_file": "data\\raw\\MASTER_normalizado.csv",
+        "master_rows": 343809,
+        "master_cols": 37,
+        "master_columns": [
+          "batch_id",
+          "timestamp",
+          "source",
+          "category",
+          "brand",
+          "title",
+          "price_pen",
+          "price_orig_pen",
+          "discount_pct",
+          "rating",
+          "url",
+          "available",
+          "price_usd",
+          "condition",
+          "seller_feedback_score",
+          "seller_feedback_pct",
+          "category_label",
+          "country",
+          "currency",
+          "image_url",
+          "item_id",
+          "location",
+          "query",
+          "shipping_free",
+          "shipping_usd",
+          "sku",
+          "price_date",
+          "reviews",
+          "total_usd",
+          "price_currency",
+          "free_shipping",
+          "available_qty",
+          "price_orig_usd",
+          "retailer",
+          "category_raw",
+          "hw_type",
+          "source_rol"
+        ],
+        "etl_cycles_reports": 307,
+        "etl_batches_csv": 1321,
+        "etl_cycles_estimated": 264,
+        "train_file": "data\\features\\train_features.csv",
+        "train_rows": 647941,
+        "n_features": 48,
+        "feature_cols": [
+          "batch_id",
+          "timestamp",
+          "category",
+          "price_pen",
+          "price_orig_pen",
+          "price_orig_usd",
+          "discount_pct",
+          "price_currency",
+          "rating",
+          "reviews",
+          "condition",
+          "available_qty",
+          "free_shipping",
+          "is_official_store",
+          "is_best_seller",
+          "is_good_seller",
+          "seller_nickname",
+          "seller_feedback_score",
+          "seller_feedback_pct",
+          "retailer",
+          "part_id",
+          "url",
+          "asin_sku",
+          "available",
+          "buy",
+          "category_label",
+          "country",
+          "currency",
+          "date",
+          "image_url",
+          "item_id",
+          "location",
+          "mid",
+          "query",
+          "sell",
+          "shipping_free",
+          "shipping_usd",
+          "total_usd",
+          "price_usd_lag_1",
+          "price_usd_lag_2",
+          "price_usd_lag_9",
+          "price_usd_ma_2",
+          "price_usd_std_2",
+          "price_usd_ma_3",
+          "price_usd_std_3",
+          "price_usd_ma_11",
+          "price_usd_std_11",
+          "price_usd_zscore_90"
+        ],
+        "leakage_status": "CONFIRMED_FREE",
+        "leakage_gap_days": 14,
+        "leakage_split": {
+          "max_train": "2026-07-22",
+          "min_test": "2026-08-05"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-12-09T15:40:35.915271",
+  "repo_root": "D:\\tesis-hardware-peru",
+  "references": {
+    "plan_v21": {
+      "lightgbm_mape": 0.0064,
+      "mcp_coverage_global": 0.9597,
+      "e5_f1_macro": 0.9966,
+      "scpo_risk_reduction": 0.9987
+    },
+    "tesis_final": {
+      "lightgbm_wmape": 0.00971,
+      "lightgbm_mae_usd": 4.87,
+      "lightgbm_r2": 0.999,
+      "mcp_coverage_s1": 0.951,
+      "e5_f1_macro": 0.9966,
+      "nsga3_hv": 0.9031,
+      "scpo_risk_reduction": 0.8041
+    }
+  },
+  "audit_results": [
+    {
+      "module": "LightGBM",
+      "status": "NO_PREDICTION_COLUMN",
+      "metrics": {},
+      "available_columns": [
+        "sku",
+        "source",
+        "price_usd",
+        "price_date",
+        "title",
+        "brand",
+        "condition",
+        "category",
+        "price_pen",
+        "shipping_usd",
+        "discount_pct",
+        "rating",
+        "reviews",
+        "retailer",
+        "price_usd_lag_1",
+        "price_usd_lag_2",
+        "price_usd_lag_9",
+        "price_usd_ma_2",
+        "price_usd_ma_3",
+        "price_usd_ma_11",
+        "price_usd_std_2",
+        "price_usd_std_3",
+        "price_usd_std_11",
+        "price_usd_zscore_90",
+        "hw_type",
+        "brand_norm",
+        "model_norm",
+        "brand_model",
+        "group_key",
+        "source_rol"
+      ],
+      "note": "El archivo no contiene predicciones del modelo. Necesario: ejecutar el pipeline de inferencia y guardar y_pred junto a y_true.",
+      "price_column_found": "price_usd",
+      "n_rows": 129900,
+      "price_stats": {
+        "count": 129900,
+        "mean": 524.31,
+        "std": 2164.78,
+        "min": 0.33,
+        "p25": 65.99,
+        "p50": 185.59,
+        "p75": 650.0,
+        "max": 237923.56,
+        "null_pct": 0.0
+      },
+      "model_found": "models\\lgbm_e1b_tuned.pkl"
+    },
+    {
+      "module": "MondriamCP",
+      "status": "MCP_RESULTS_NOT_FOUND",
+      "metrics": {},
+      "note": "Ejecutar el módulo MCP y guardar resultados en: results/mcp/coverage_by_stratum.csv"
+    },
+    {
+      "module": "E5-large",
+      "status": "E5_RESULTS_NOT_FOUND",
+      "metrics": {},
+      "note": "Ejecutar el módulo E5-large y guardar en: results/e5/obsolescence_predictions.csv"
+    },
+    {
+      "module": "NSGA3+SCPO",
+      "status": "NSGA3_RESULTS_NOT_FOUND",
+      "metrics": {},
+      "note": "Ejecutar el módulo NSGA-III y guardar en: results/nsga3/pareto_results.json"
+    }
+  ]
+}

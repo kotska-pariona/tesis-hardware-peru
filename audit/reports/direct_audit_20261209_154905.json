@@ -1,0 +1,426 @@
+{
+  "generated_at": "2026-12-09T15:49:05.201280",
+  "results": [
+    {
+      "module": "LightGBM",
+      "status": "OK",
+      "metrics": {
+        "n_test": 38012,
+        "source_file": "models\\test_predictions_FINAL.csv",
+        "mape_pct": 0.9091,
+        "wmape_pct": 2.8924,
+        "mae_usd": 43.7992,
+        "r2": 0.954873,
+        "mae_p50_usd": 2.78,
+        "mae_p95_usd": 58.33,
+        "pct_err_p50": 0.5749,
+        "pct_err_p95": 2.211,
+        "pi_coverage_global": 0.9597,
+        "pi_coverage_by_range": {
+          "1k-2k": 0.9629,
+          "2k-5k": 0.967,
+          "500-1k": 0.9449,
+          "5k-10k": 0.9564,
+          "<500": 0.9628,
+          ">10k": 0.9563
+        },
+        "pi_width_mean": 259.53,
+        "pi_width_p50": 21.13,
+        "pi_width_p95": 290.95,
+        "mape_meets_target_1pct": true,
+        "wmape_meets_target_1pct": false,
+        "vs_plan_mape_diff_pp": 0.2691,
+        "vs_tesis_wmape_diff_pp": 1.9214,
+        "vs_tesis_mae_diff_usd": 38.9292,
+        "vs_tesis_r2_diff": -0.044127,
+        "split_note": "test_predictions_FINAL.csv contiene 38,012 filas (split e2c). La tesis reporta 40,182 filas en el split final. Verificar si corresponden a versiones distintas del pipeline o al mismo split."
+      }
+    },
+    {
+      "module": "MCP",
+      "status": "OK",
+      "metrics": {
+        "source": "test_predictions_FINAL.csv",
+        "coverage_by_range": {
+          "1k-2k": 0.9629,
+          "2k-5k": 0.967,
+          "500-1k": 0.9449,
+          "5k-10k": 0.9564,
+          "<500": 0.9628,
+          ">10k": 0.9563
+        },
+        "coverage_by_stratum": {
+          "S1": 0.1429,
+          "S2": 0.8875,
+          "S3": 0.9819,
+          "S4": 0.9527,
+          "S5": 0.964
+        },
+        "global_coverage": 0.9597,
+        "pi_width": {
+          "mean": 259.53,
+          "p50": 21.13,
+          "p95": 290.95
+        },
+        "n_test": 38012,
+        "S1_meets_target": false,
+        "S1_vs_tesis_diff_pp": -80.81,
+        "S2_meets_target": false,
+        "S2_vs_tesis_diff_pp": -5.93,
+        "S3_meets_target": false,
+        "S3_vs_tesis_diff_pp": 6.5,
+        "S4_meets_target": true,
+        "S4_vs_tesis_diff_pp": 0.5,
+        "S5_meets_target": true,
+        "S5_vs_tesis_diff_pp": 1.22
+      }
+    },
+    {
+      "module": "E5-large",
+      "status": "OK",
+      "metrics": {
+        "corpus_test": {
+          "modelo": "multilingual-E5-large + MLP-3L",
+          "corpus_version": "v3",
+          "corpus_rows": 3000,
+          "cv_folds": 5,
+          "f1_macro_test": 0.9756,
+          "f1_macro_cv_mean": 0.9678,
+          "f1_macro_cv_std": 0.0084,
+          "meta_alcanzada": true,
+          "elapsed_sec": 40.1,
+          "per_class": {
+            "VIGENTE": {
+              "precision": 0.9865,
+              "recall": 0.9733,
+              "f1-score": 0.9799,
+              "support": 150.0
+            },
+            "EN_RIESGO": {
+              "precision": 0.9673,
+              "recall": 0.9867,
+              "f1-score": 0.9769,
+              "support": 150.0
+            },
+            "OBSOLETO": {
+              "precision": 0.9732,
+              "recall": 0.9667,
+              "f1-score": 0.9699,
+              "support": 150.0
+            }
+          },
+          "fold_scores": [
+            0.9647,
+            0.9706,
+            0.9685,
+            0.9546,
+            0.9804
+          ]
+        },
+        "eval_report": {
+          "accuracy": null,
+          "f1_macro": null,
+          "f1_weighted": null,
+          "precision_macro": null,
+          "recall_macro": null
+        },
+        "classification_report": "OE4 — Clasificador Obsolescencia | E5-large + MLP\nFecha: 2026-07-30 11:08:18\n=======================================================\n\nStratified K-Fold (k=5) F1-macro por fold:\n  Fold 1: 0.8667\n  Fold 2: 0.9379\n  Fold 3: 0.8586\n  Fold 4: 0.8063\n  Fold 5: 0.5982\n  Media : 0.8135 ± 0.1155\n\n=======================================================\nEvaluación sobre corpus completo:\n\n              precision    recall  f1-score   support\n\n     VIGENTE     1.0000    1.0000    1.0000        57\n   EN_RIESGO     1.0000    1.0000    1.0000        13\n    OBSOLETO     1.0000    1.0000    1.0000        12\n\n    accuracy                         1.0000        82\n   macro avg     1.0000    1.0000    1.0000        82\nweighted avg     1.0000    1.0000    1.0000        82\n\nAccuracy : 1.0000\nF1-macro : 1.0000",
+        "corpus_produccion": {
+          "n_skus": 82,
+          "f1_macro": 1.0,
+          "accuracy": 1.0,
+          "n_correct": 82,
+          "class_distribution": {
+            "VIGENTE": 57,
+            "EN_RIESGO": 13,
+            "OBSOLETO": 12
+          },
+          "note": "Corpus de producción (82 SKUs evaluados). DISTINTO al corpus de test del modelo. No usar para validar métricas del modelo."
+        },
+        "f1_macro_final": 0.9756,
+        "meets_target_093": true,
+        "beats_bert_08821": true,
+        "vs_tesis_diff": -0.021
+      }
+    },
+    {
+      "module": "NSGA3",
+      "status": "OK",
+      "metrics": {
+        "n_pareto_solutions": 75,
+        "n_generations": 150,
+        "roi_min_pct": 65.87,
+        "roi_max_pct": 73.2,
+        "riesgo_min": 3.2508,
+        "riesgo_max": 6.5581,
+        "presupuesto_usd": 5000.0,
+        "n_candidatos": 80,
+        "pop_size": 200,
+        "n_objetivos": 4,
+        "resumen_raw": {
+          "timestamp": "2026-07-30T03:11:15.813538",
+          "algoritmo": "NSGA-III",
+          "referencia": "Blank & Deb (2020) IEEE Access 10.1109/ACCESS.2020.2990567",
+          "pymoo_version": "0.6.2",
+          "presupuesto_usd": 5000.0,
+          "n_candidatos": 80,
+          "pop_size": 200,
+          "n_gen": 150,
+          "n_objetivos": 4,
+          "n_restricciones": 2,
+          "n_soluciones_pareto": 75,
+          "roi_min_pct": 65.87,
+          "roi_max_pct": 73.2,
+          "riesgo_min": 3.2508,
+          "riesgo_max": 6.5581,
+          "cats_min": 6,
+          "cats_max": 11,
+          "hhi_min": 0.1028,
+          "hhi_max": 0.2453
+        },
+        "hypervolume": 0.903148,
+        "hv_key_found": "hv_normalized",
+        "n_pareto_from_csv": 75,
+        "roi_pct_min": 65.87,
+        "roi_pct_max": 73.2,
+        "roi_pct_mean": 69.1864,
+        "roi_pct_p50": 69.0,
+        "riesgo_min_pareto": 3.2508,
+        "riesgo_max_pareto": 6.5581,
+        "riesgo_mean_pareto": 4.8052,
+        "capital_min_usd": 3063.32,
+        "capital_max_usd": 4996.79,
+        "ganancia_min_usd": 2144.88,
+        "ganancia_max_usd": 3593.36,
+        "tipos_portafolio": {
+          "normal": 70,
+          "max_diversif": 1,
+          "min_riesgo": 1,
+          "equilibrado": 1,
+          "max_roi": 1,
+          "min_concentracion": 1
+        }
+      }
+    },
+    {
+      "module": "SCPO",
+      "status": "OK",
+      "metrics": {
+        "sin_scpo_raw": {
+          "fuente": "oe5_resumen_nsga3.json",
+          "riesgo_min": 3.2508,
+          "riesgo_max": 6.5581,
+          "riesgo_medio": 4.9044,
+          "rj_normalizado": 0.7478,
+          "n_soluciones": 75,
+          "roi_rango": [
+            65.87,
+            73.2
+          ]
+        },
+        "con_scpo_raw": {
+          "fuente": "oe9_resumen_nsga3.json",
+          "rj_min": 0.0008,
+          "rj_max": 0.891,
+          "rj_medio": 0.1465,
+          "n_soluciones": 46,
+          "roi_medio_pct": 159.81,
+          "roi_max_pct": 211.22
+        },
+        "risk_baseline": 4.9044,
+        "risk_scpo": 0.1465,
+        "risk_reduction": 0.9701,
+        "risk_reduction_pct": 97.01,
+        "risk_reduction_pct_direct": 80.41,
+        "he8_cumple": true,
+        "he8_sacrificio_roi": "No aplica — OE9 ROI max 211.22% supera OE5 max 73.2%",
+        "conclusion": "CONFIRMADA",
+        "ablacion_raw": {
+          "experimento": "Ablacion SCPO: OE5 (sin) vs OE9 (con restriccion semantica)",
+          "fecha": "2026-12-09",
+          "metodologia": "OE5=NSGA-III base sin restriccion semantica; OE9=NSGA-III+SCPO",
+          "sin_scpo": {
+            "fuente": "oe5_resumen_nsga3.json",
+            "riesgo_min": 3.2508,
+            "riesgo_max": 6.5581,
+            "riesgo_medio": 4.9044,
+            "rj_normalizado": 0.7478,
+            "n_soluciones": 75,
+            "roi_rango": [
+              65.87,
+              73.2
+            ]
+          },
+          "con_scpo": {
+            "fuente": "oe9_resumen_nsga3.json",
+            "rj_min": 0.0008,
+            "rj_max": 0.891,
+            "rj_medio": 0.1465,
+            "n_soluciones": 46,
+            "roi_medio_pct": 159.81,
+            "roi_max_pct": 211.22
+          },
+          "reduccion_riesgo_pct": 80.41,
+          "he8_reduccion_ge_50pct": true,
+          "he8_sacrificio_roi": "No aplica — OE9 ROI max 211.22% supera OE5 max 73.2%",
+          "conclusion": "CONFIRMADA"
+        },
+        "n_pareto_scpo": 46,
+        "n_generations_scpo": 500,
+        "time_seconds": 114.4,
+        "n_skus_catalog": 178,
+        "budget_usd": 100000.0,
+        "rj_max_constraint": 0.8,
+        "roi_stats": {
+          "min": 9.7,
+          "max": 211.22,
+          "mean": 159.81,
+          "median": 193.3
+        },
+        "rj_stats": {
+          "min": 0.0008,
+          "max": 0.891,
+          "mean": 0.1465,
+          "median": 0.0852
+        },
+        "top5_pareto": [
+          {
+            "sol_id": 3,
+            "tipo": "OPTIMO",
+            "roi_pct": 211.22,
+            "rj_portafolio": 0.2065,
+            "n_skus": 5,
+            "capital_usd": 273.09,
+            "ganancia_usd": 576.83
+          },
+          {
+            "sol_id": 38,
+            "tipo": "ESTRELLA",
+            "roi_pct": 204.03,
+            "rj_portafolio": 0.072,
+            "n_skus": 11,
+            "capital_usd": 283.07,
+            "ganancia_usd": 577.55
+          },
+          {
+            "sol_id": 44,
+            "tipo": "AGRESIVO",
+            "roi_pct": 203.32,
+            "rj_portafolio": 0.3283,
+            "n_skus": 6,
+            "capital_usd": 487.08,
+            "ganancia_usd": 990.34
+          }
+        ],
+        "scpo_roi_min": 9.7,
+        "scpo_roi_max": 211.22,
+        "scpo_roi_mean": 159.8109,
+        "scpo_rj_min": 0.0008,
+        "scpo_rj_max": 0.891,
+        "scpo_rj_mean": 0.1465,
+        "tipos_scpo": {
+          "ESTRELLA": 25,
+          "AGRESIVO": 10,
+          "OPTIMO": 7,
+          "BALANCEADO": 2,
+          "SEGURO": 2
+        },
+        "vs_plan_diff_pp": -2.86,
+        "vs_tesis_diff_pp": 16.6
+      }
+    },
+    {
+      "module": "Dataset+ETL",
+      "status": "OK",
+      "metrics": {
+        "master_rows": 343809,
+        "master_cols": 37,
+        "master_columns": [
+          "batch_id",
+          "timestamp",
+          "source",
+          "category",
+          "brand",
+          "title",
+          "price_pen",
+          "price_orig_pen",
+          "discount_pct",
+          "rating",
+          "url",
+          "available",
+          "price_usd",
+          "condition",
+          "seller_feedback_score",
+          "seller_feedback_pct",
+          "category_label",
+          "country",
+          "currency",
+          "image_url",
+          "item_id",
+          "location",
+          "query",
+          "shipping_free",
+          "shipping_usd",
+          "sku",
+          "price_date",
+          "reviews",
+          "total_usd",
+          "price_currency",
+          "free_shipping",
+          "available_qty",
+          "price_orig_usd",
+          "retailer",
+          "category_raw",
+          "hw_type",
+          "source_rol"
+        ],
+        "completeness_price_usd": 0.975,
+        "etl_cycles": 307,
+        "etl_batches": 1321,
+        "etl_matches_tesis": true,
+        "train_rows": 647941,
+        "n_features": 34,
+        "feature_cols": [
+          "category",
+          "price_pen",
+          "price_orig_pen",
+          "price_orig_usd",
+          "discount_pct",
+          "price_currency",
+          "rating",
+          "reviews",
+          "condition",
+          "available_qty",
+          "free_shipping",
+          "is_official_store",
+          "is_best_seller",
+          "is_good_seller",
+          "seller_feedback_score",
+          "seller_feedback_pct",
+          "retailer",
+          "available",
+          "buy",
+          "date",
+          "sell",
+          "shipping_free",
+          "shipping_usd",
+          "total_usd",
+          "price_usd_lag_1",
+          "price_usd_lag_2",
+          "price_usd_lag_9",
+          "price_usd_ma_2",
+          "price_usd_std_2",
+          "price_usd_ma_3",
+          "price_usd_std_3",
+          "price_usd_ma_11",
+          "price_usd_std_11",
+          "price_usd_zscore_90"
+        ],
+        "leakage_free": true,
+        "leakage_gap_days": 14,
+        "train_max_date": "2026-07-22",
+        "test_min_date": "2026-08-05"
+      }
+    }
+  ]
+}

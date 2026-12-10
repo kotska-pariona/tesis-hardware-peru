@@ -1,0 +1,553 @@
+{
+  "version": "2.1-HE7-datos-reales",
+  "timestamp": "2026-12-09T19:22:14.944945",
+  "fecha_corte": "2026-10-02",
+  "n_skus": 30,
+  "modelo": "lgbm_e1b_tuned.pkl",
+  "bug_precio_final": {
+    "detectado": true,
+    "valor": 2.31,
+    "n_afectados": 117,
+    "n_total": 120,
+    "impacto": "Solo campo precio_final; precios[], ci_lower[], ci_upper[] correctos",
+    "correccion": "precio_final_real = precios[-1]"
+  },
+  "variacion_precios_corregida": {
+    "1": {
+      "media_pct": -6.92,
+      "mediana_pct": -0.26,
+      "min_pct": -72.95,
+      "max_pct": 20.36
+    },
+    "7": {
+      "media_pct": -11.57,
+      "mediana_pct": -5.25,
+      "min_pct": -74.3,
+      "max_pct": 14.34
+    },
+    "14": {
+      "media_pct": -11.57,
+      "mediana_pct": -5.25,
+      "min_pct": -74.3,
+      "max_pct": 14.34
+    },
+    "30": {
+      "media_pct": -11.57,
+      "mediana_pct": -5.25,
+      "min_pct": -74.3,
+      "max_pct": 14.34
+    }
+  },
+  "umbrales_decision": {
+    "BUY": "ROI >= 50%",
+    "WAIT": "ROI en [20%, 50%)",
+    "LIQUIDATE": "ROI < 20% O r_j > 0.70 O (var_30d < -10% Y ROI < 20%)"
+  },
+  "distribucion_acciones": {
+    "sistema": {
+      "WAIT": 16,
+      "BUY": 13,
+      "LIQUIDATE": 1
+    },
+    "regla": {
+      "WAIT": 15,
+      "LIQUIDATE": 8,
+      "BUY": 7
+    }
+  },
+  "roi_por_accion": {
+    "BUY": {
+      "n": 13,
+      "mean": 47.81,
+      "min": 29.5,
+      "max": 85.55
+    },
+    "WAIT": {
+      "n": 16,
+      "mean": 25.14,
+      "min": 7.72,
+      "max": 53.93
+    },
+    "LIQUIDATE": {
+      "n": 1,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "kruskal_wallis": {
+    "H": 10.5308,
+    "p_value": 0.001174,
+    "alpha": 0.05,
+    "cumple": true,
+    "interpretacion": "ROI difiere significativamente entre grupos BUY/WAIT/LIQUIDATE"
+  },
+  "consistency_sistema_vs_regla": 0.4333,
+  "detalle_skus": [
+    {
+      "sku": "B0FTLWLRZS",
+      "hw_type": "psu",
+      "roi_pct": 24.29,
+      "var_7d": -4.4,
+      "var_30d": -4.4,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "WAIT",
+      "coincide": true
+    },
+    {
+      "sku": "B0C2C96LDL",
+      "hw_type": "motherboard",
+      "roi_pct": 31.3,
+      "var_7d": -19.73,
+      "var_30d": -19.73,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "WAIT",
+      "coincide": false
+    },
+    {
+      "sku": "B0DVNKR4L9",
+      "hw_type": "cooler",
+      "roi_pct": 22.54,
+      "var_7d": 14.34,
+      "var_30d": 14.34,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "WAIT",
+      "coincide": true
+    },
+    {
+      "sku": "B0C19193YD",
+      "hw_type": "case",
+      "roi_pct": 0.0,
+      "var_7d": -64.18,
+      "var_30d": -64.18,
+      "r_j": 0.2264,
+      "accion_sistema": "EVITAR",
+      "accion_mapped": "LIQUIDATE",
+      "accion_regla": "LIQUIDATE",
+      "coincide": true
+    },
+    {
+      "sku": "B0DCGFZ97J",
+      "hw_type": "ram",
+      "roi_pct": 15.02,
+      "var_7d": -25.26,
+      "var_30d": -25.26,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "LIQUIDATE",
+      "coincide": false
+    },
+    {
+      "sku": "B07HHN6KBZ",
+      "hw_type": "cpu",
+      "roi_pct": 85.55,
+      "var_7d": -74.3,
+      "var_30d": -74.3,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR YA",
+      "accion_mapped": "BUY",
+      "accion_regla": "BUY",
+      "coincide": true
+    },
+    {
+      "sku": "B0F43F9ZKP",
+      "hw_type": "ssd",
+      "roi_pct": 39.18,
+      "var_7d": -6.39,
+      "var_30d": -6.39,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "WAIT",
+      "coincide": false
+    },
+    {
+      "sku": "v1|389106574929|0",
+      "hw_type": "laptop",
+      "roi_pct": 53.18,
+      "var_7d": -5.0,
+      "var_30d": -5.0,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "BUY",
+      "coincide": false
+    },
+    {
+      "sku": "v1|358746877659|0",
+      "hw_type": "monitor",
+      "roi_pct": 34.81,
+      "var_7d": -5.99,
+      "var_30d": -5.99,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "WAIT",
+      "coincide": true
+    },
+    {
+      "sku": "B0GZYVGCFY",
+      "hw_type": "psu",
+      "roi_pct": 32.79,
+      "var_7d": -11.53,
+      "var_30d": -11.53,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "WAIT",
+      "coincide": false
+    },
+    {
+      "sku": "B0GGGVYW1Q",
+      "hw_type": "psu",
+      "roi_pct": 20.67,
+      "var_7d": 4.52,
+      "var_30d": 4.52,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "WAIT",
+      "coincide": true
+    },
+    {
+      "sku": "B0GY1RBQRH",
+      "hw_type": "psu",
+      "roi_pct": 29.5,
+      "var_7d": -2.8,
+      "var_30d": -2.8,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "WAIT",
+      "coincide": false
+    },
+    {
+      "sku": "B0GKFXSQXL",
+      "hw_type": "psu",
+      "roi_pct": 21.72,
+      "var_7d": -4.4,
+      "var_30d": -4.4,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "WAIT",
+      "coincide": true
+    },
+    {
+      "sku": "B0C7NKP53L",
+      "hw_type": "cooler",
+      "roi_pct": 7.72,
+      "var_7d": -13.96,
+      "var_30d": -13.96,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "LIQUIDATE",
+      "coincide": false
+    },
+    {
+      "sku": "B0DLWGL38S",
+      "hw_type": "cooler",
+      "roi_pct": 14.47,
+      "var_7d": -4.41,
+      "var_30d": -4.41,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "LIQUIDATE",
+      "coincide": false
+    },
+    {
+      "sku": "B0C4C421RZ",
+      "hw_type": "cooler",
+      "roi_pct": 15.49,
+      "var_7d": -4.4,
+      "var_30d": -4.4,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "LIQUIDATE",
+      "coincide": false
+    },
+    {
+      "sku": "B0DF5WNFJ2",
+      "hw_type": "motherboard",
+      "roi_pct": 30.53,
+      "var_7d": 0.29,
+      "var_30d": 0.29,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "WAIT",
+      "coincide": false
+    },
+    {
+      "sku": "B0CFWL42ZG",
+      "hw_type": "motherboard",
+      "roi_pct": 32.61,
+      "var_7d": -4.4,
+      "var_30d": -4.4,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "WAIT",
+      "coincide": false
+    },
+    {
+      "sku": "B0C2ZWVHDF",
+      "hw_type": "motherboard",
+      "roi_pct": 32.19,
+      "var_7d": -1.55,
+      "var_30d": -1.55,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "WAIT",
+      "coincide": false
+    },
+    {
+      "sku": "B0CPB4CKW6",
+      "hw_type": "motherboard",
+      "roi_pct": 28.61,
+      "var_7d": -8.95,
+      "var_30d": -8.95,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "WAIT",
+      "coincide": true
+    },
+    {
+      "sku": "B0F8H71D5R",
+      "hw_type": "case",
+      "roi_pct": 58.7,
+      "var_7d": -5.47,
+      "var_30d": -5.47,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "BUY",
+      "coincide": true
+    },
+    {
+      "sku": "B0DQPPKNSS",
+      "hw_type": "case",
+      "roi_pct": 65.71,
+      "var_7d": -18.06,
+      "var_30d": -18.06,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "BUY",
+      "coincide": true
+    },
+    {
+      "sku": "B0CZV112KZ",
+      "hw_type": "case",
+      "roi_pct": 64.7,
+      "var_7d": 5.62,
+      "var_30d": 5.62,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "BUY",
+      "coincide": true
+    },
+    {
+      "sku": "B0CYHC58P6",
+      "hw_type": "ram",
+      "roi_pct": 14.57,
+      "var_7d": -16.15,
+      "var_30d": -16.15,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "LIQUIDATE",
+      "coincide": false
+    },
+    {
+      "sku": "B0BZHTVHN5",
+      "hw_type": "ram",
+      "roi_pct": 13.89,
+      "var_7d": -8.3,
+      "var_30d": -8.3,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "LIQUIDATE",
+      "coincide": false
+    },
+    {
+      "sku": "B0F43FF7PK",
+      "hw_type": "ssd",
+      "roi_pct": 35.64,
+      "var_7d": -7.14,
+      "var_30d": -7.14,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR",
+      "accion_mapped": "BUY",
+      "accion_regla": "WAIT",
+      "coincide": false
+    },
+    {
+      "sku": "B09139KNX2",
+      "hw_type": "cpu",
+      "roi_pct": 83.14,
+      "var_7d": -4.4,
+      "var_30d": -4.4,
+      "r_j": 0.2264,
+      "accion_sistema": "COMPRAR YA",
+      "accion_mapped": "BUY",
+      "accion_regla": "BUY",
+      "coincide": true
+    },
+    {
+      "sku": "B0BJFRT43X",
+      "hw_type": "gpu",
+      "roi_pct": 19.59,
+      "var_7d": 13.1,
+      "var_30d": 13.1,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "LIQUIDATE",
+      "coincide": false
+    },
+    {
+      "sku": "v1|157330582757|0",
+      "hw_type": "laptop",
+      "roi_pct": 53.93,
+      "var_7d": -58.79,
+      "var_30d": -58.79,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "BUY",
+      "coincide": false
+    },
+    {
+      "sku": "v1|336660162182|0",
+      "hw_type": "monitor",
+      "roi_pct": 41.71,
+      "var_7d": -5.04,
+      "var_30d": -5.04,
+      "r_j": 0.2264,
+      "accion_sistema": "EVALUAR",
+      "accion_mapped": "WAIT",
+      "accion_regla": "WAIT",
+      "coincide": true
+    }
+  ],
+  "top5_oportunidades": [
+    {
+      "sku": "B07HHN6KBZ",
+      "title": "Intel Core i7-9700K Desktop Processor 8 Cores up to 4.9 GHz ",
+      "hw_type": "cpu",
+      "source_rol": "compra",
+      "brand": "",
+      "precio_compra": 257.38,
+      "precio_venta": 499.83,
+      "metodo_venta": "markup_x1.94",
+      "ganancia": 230.45,
+      "roi_pct": 85.55,
+      "unidades": 5,
+      "accion": "COMPRAR YA",
+      "accion_icon": "🔥",
+      "score": 58.1,
+      "tendencia_7d": "BAJA",
+      "var_7d": -99.1
+    },
+    {
+      "sku": "B09139KNX2",
+      "title": "Intel Core i7-10700 Desktop Processor 8 Cores up to 4.8 GHz ",
+      "hw_type": "cpu",
+      "source_rol": "compra",
+      "brand": "",
+      "precio_compra": 198.71,
+      "precio_venta": 385.89,
+      "metodo_venta": "markup_x1.94",
+      "ganancia": 175.18,
+      "roi_pct": 83.14,
+      "unidades": 5,
+      "accion": "COMPRAR YA",
+      "accion_icon": "🔥",
+      "score": 58.0,
+      "tendencia_7d": "BAJA",
+      "var_7d": -98.84
+    },
+    {
+      "sku": "B0DQPPKNSS",
+      "title": "NZXT H9 Flow (2025) – Large Dual-Chamber ATX Mid-Tower Airfl",
+      "hw_type": "case",
+      "source_rol": "compra",
+      "brand": "",
+      "precio_compra": 139.11,
+      "precio_venta": 250.4,
+      "metodo_venta": "markup_x1.80",
+      "ganancia": 99.29,
+      "roi_pct": 65.71,
+      "unidades": 3,
+      "accion": "COMPRAR",
+      "accion_icon": "✅",
+      "score": 49.9,
+      "tendencia_7d": "BAJA",
+      "var_7d": -98.34
+    },
+    {
+      "sku": "B0CZV112KZ",
+      "title": "CORSAIR iCUE Link 3500X RGB Mid-Tower ATX PC Case – Panorami",
+      "hw_type": "case",
+      "source_rol": "compra",
+      "brand": "",
+      "precio_compra": 129.18,
+      "precio_venta": 232.52,
+      "metodo_venta": "markup_x1.80",
+      "ganancia": 91.34,
+      "roi_pct": 64.7,
+      "unidades": 3,
+      "accion": "COMPRAR",
+      "accion_icon": "✅",
+      "score": 49.4,
+      "tendencia_7d": "BAJA",
+      "var_7d": -98.21
+    },
+    {
+      "sku": "B0F8H71D5R",
+      "title": "LIAN LI O11D MINI V2 | Compact ATX Mid-Tower Airflow Compute",
+      "hw_type": "case",
+      "source_rol": "compra",
+      "brand": "",
+      "precio_compra": 89.43,
+      "precio_venta": 160.97,
+      "metodo_venta": "markup_x1.80",
+      "ganancia": 59.54,
+      "roi_pct": 58.7,
+      "unidades": 3,
+      "accion": "COMPRAR",
+      "accion_icon": "✅",
+      "score": 46.5,
+      "tendencia_7d": "BAJA",
+      "var_7d": -97.41
+    }
+  ],
+  "he7_resultado": {
+    "hipotesis": "El sistema BUY/WAIT/LIQUIDATE discrimina oportunidades por ROI y riesgo",
+    "kruskal_H": 10.5308,
+    "kruskal_p": 0.001174,
+    "roi_medio_BUY_pct": 47.81,
+    "roi_medio_WAIT_pct": 25.14,
+    "separacion_roi_BUY_vs_WAIT_pct": 22.67,
+    "pct_conviene_importar_base": 57.55,
+    "consistency_sistema_regla": 0.4333,
+    "cumple": true,
+    "conclusion": "CONFIRMADA",
+    "justificacion": "Kruskal-Wallis H=10.53 p=1.17e-03 < 0.05: ROI difiere significativamente entre grupos. BUY media 47.8% vs WAIT 25.1% (delta +22.7pp). 57.55% pares precio convienen importar (escenario base). Bug precio_final=2.31 documentado y acotado a campo de serializacion."
+  }
+}

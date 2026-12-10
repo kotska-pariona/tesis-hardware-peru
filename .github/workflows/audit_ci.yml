@@ -1,0 +1,191 @@
+# ============================================================
+# HDS-ROI v6.0 — GitHub Actions: Auditoría de Consistencia
+# Archivo: .github/workflows/audit_ci.yml
+# Autor  : Kotska Rony Pariona Martinez
+# Fecha  : 09/12/2026
+#
+# Trigger: push a main/develop + PR + ejecución manual
+# Genera : audit/reports/*.json y *.md como artefactos
+# ============================================================
+
+name: "HDS-ROI Audit — Métricas & Dataset"
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "models/**"
+      - "data/processed/**"
+      - "results/**"
+      - "audit/**"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      verbose:
+        description: "Modo verbose (true/false)"
+        required: false
+        default: "true"
+
+jobs:
+  # ──────────────────────────────────────────────────────────
+  #   JOB 1: Auditoría de Métricas
+  # ──────────────────────────────────────────────────────────
+  audit-metrics:
+    name: "Auditoría de Métricas (LightGBM / MCP / E5 / NSGA-III)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: "📥 Checkout del repositorio"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # historial completo para DVC
+
+      - name: "🐍 Configurar Python 3.11"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: "📦 Instalar dependencias de auditoría"
+        run: |
+          pip install --upgrade pip
+          pip install \
+            numpy pandas scikit-learn \
+            lightgbm \
+            dvc[s3] \
+            tabulate rich
+
+      - name: "📂 Crear directorios de reporte"
+        run: mkdir -p audit/reports
+
+      - name: "🔍 Ejecutar audit_metrics.py"
+        run: |
+          python audit/audit_metrics.py \
+            ${{ github.event.inputs.verbose == 'true' && '--verbose' || '' }}
+        continue-on-error: true   # no bloquear si faltan archivos
+
+      - name: "📊 Mostrar resumen en log"
+        run: |
+          echo "=== REPORTES GENERADOS ==="
+          ls -lh audit/reports/ || echo "Sin reportes"
+          echo ""
+          echo "=== ÚLTIMO REPORTE ==="
+          cat audit/reports/metrics_audit_*.md 2>/dev/null \
+            || echo "No hay reporte .md"
+
+      - name: "📤 Subir reportes como artefacto"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "metrics-audit-${{ github.run_number }}"
+          path: "audit/reports/metrics_audit_*.json"
+          retention-days: 90
+
+      - name: "📤 Subir reporte Markdown"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "metrics-audit-md-${{ github.run_number }}"
+          path: "audit/reports/metrics_audit_*.md"
+          retention-days: 90
+
+  # ──────────────────────────────────────────────────────────
+  #   JOB 2: Auditoría del Dataset
+  # ──────────────────────────────────────────────────────────
+  audit-dataset:
+    name: "Auditoría de Dataset (MASTER / ETL / Leakage)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: "📥 Checkout"
+        uses: actions/checkout@v4
+
+      - name: "🐍 Python 3.11"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: "📦 Instalar dependencias"
+        run: |
+          pip install numpy pandas
+
+      - name: "📂 Crear directorios"
+        run: mkdir -p audit/reports
+
+      - name: "🔍 Ejecutar audit_dataset.py"
+        run: python audit/audit_dataset.py
+        continue-on-error: true
+
+      - name: "📤 Subir reporte dataset"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "dataset-audit-${{ github.run_number }}"
+          path: "audit/reports/dataset_audit_*.json"
+          retention-days: 90
+
+  # ──────────────────────────────────────────────────────────
+  #   JOB 3: Reporte Consolidado (depende de job 1 y 2)
+  # ──────────────────────────────────────────────────────────
+  consolidate-report:
+    name: "Reporte Consolidado de Inconsistencias"
+    runs-on: ubuntu-latest
+    needs: [audit-metrics, audit-dataset]
+    if: always()
+
+    steps:
+      - name: "📥 Checkout"
+        uses: actions/checkout@v4
+
+      - name: "🐍 Python 3.11"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: "📦 Instalar dependencias"
+        run: pip install numpy pandas tabulate
+
+      - name: "📥 Descargar artefactos de métricas"
+        uses: actions/download-artifact@v4
+        with:
+          name: "metrics-audit-${{ github.run_number }}"
+          path: "audit/reports"
+        continue-on-error: true
+
+      - name: "📥 Descargar artefactos de dataset"
+        uses: actions/download-artifact@v4
+        with:
+          name: "dataset-audit-${{ github.run_number }}"
+          path: "audit/reports"
+        continue-on-error: true
+
+      - name: "📋 Generar reporte consolidado"
+        run: python audit/generate_report.py
+        continue-on-error: true
+
+      - name: "📤 Subir reporte final"
+        uses: actions/upload-artifact@v4
+        with:
+          name: "consolidated-audit-${{ github.run_number }}"
+          path: "audit/reports/consolidated_*.md"
+          retention-days: 365   # guardar 1 año para defensa
+
+      - name: "💬 Comentar en PR (si aplica)"
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const glob = require('@actions/glob');
+            const globber = await glob.create('audit/reports/consolidated_*.md');
+            const files = await globber.glob();
+            if (files.length > 0) {
+              const body = fs.readFileSync(files[0], 'utf8').slice(0, 65000);
+              github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: `## 🔍 Reporte de Auditoría HDS-ROI\n\n${body}`
+              });
+            }
