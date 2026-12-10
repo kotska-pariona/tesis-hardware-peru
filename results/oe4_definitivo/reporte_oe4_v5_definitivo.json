@@ -1,0 +1,197 @@
+{
+  "oe": "OE4",
+  "version": "v5_definitivo",
+  "fecha": "2026-12-10T15:22:17.623664",
+  "metodo": "Mondrian bucket por especificacion + filtro equivalencia de precio",
+  "supuestos": {
+    "TC_PEN_USD": 3.75,
+    "arancel": 0.12,
+    "igv": 0.18,
+    "flete_fijo_usd": 15.0,
+    "formula_costo": "(ali_med + flete) * (1+arancel) * (1+igv)",
+    "roi_formula": "(precio_local - costo_landed) / costo_landed * 100"
+  },
+  "filtros_equivalencia": {
+    "ratio_min": 1.05,
+    "ratio_max": 4.0,
+    "ali_n_minimo": 3,
+    "roi_min_viable": 10.0,
+    "descripcion": "ratio = precio_local / costo_landed(ali_med). Elimina productos donde AliExpress es mas caro (ratio<1.05) o el bucket es demasiado generico (ratio>4.0)"
+  },
+  "cobertura": {
+    "cpu_pct": 0.1,
+    "ram_pct": 14.4,
+    "ssd_pct": 13.3,
+    "monitor_pct": 31.8,
+    "laptop": "insuficiente_muestra_aliexpress_n66",
+    "nota": "Cobertura parcial es limitacion documentada: solo productos con bucket identificable y equivalente AliExpress con n>=3"
+  },
+  "roi_por_categoria": {
+    "cpu": {
+      "n_matched": 5,
+      "n_viable": 5,
+      "pct_viable": 100.0,
+      "cobertura_test_pct": 0.1,
+      "buckets_unicos": 1,
+      "roi_p25": 134.5,
+      "roi_med": 134.5,
+      "roi_p75": 134.5,
+      "roi_min_conservador": 34.6,
+      "margen_med_usd": 463.49,
+      "margen_med_pen": 1738.07
+    },
+    "ram": {
+      "n_matched": 951,
+      "n_viable": 878,
+      "pct_viable": 92.3,
+      "cobertura_test_pct": 14.4,
+      "buckets_unicos": 8,
+      "roi_p25": 77.1,
+      "roi_med": 127.3,
+      "roi_p75": 192.7,
+      "roi_min_conservador": 100.4,
+      "margen_med_usd": 203.31,
+      "margen_med_pen": 762.39
+    },
+    "ssd": {
+      "n_matched": 850,
+      "n_viable": 689,
+      "pct_viable": 81.1,
+      "cobertura_test_pct": 13.3,
+      "buckets_unicos": 5,
+      "roi_p25": 134.7,
+      "roi_med": 201.4,
+      "roi_p75": 238.2,
+      "roi_min_conservador": 99.8,
+      "margen_med_usd": 159.28,
+      "margen_med_pen": 597.3
+    },
+    "monitor": {
+      "n_matched": 2616,
+      "n_viable": 1338,
+      "pct_viable": 51.1,
+      "cobertura_test_pct": 31.8,
+      "buckets_unicos": 12,
+      "roi_p25": 22.6,
+      "roi_med": 52.8,
+      "roi_p75": 84.8,
+      "roi_min_conservador": 11.6,
+      "margen_med_usd": 88.69,
+      "margen_med_pen": 332.58
+    }
+  },
+  "top_buckets": {
+    "cpu": [
+      {
+        "bucket": "i9_12",
+        "n": 5,
+        "roi_med_med": 134.5,
+        "roi_min_med": 34.56,
+        "price_med": 808.08,
+        "ali_med_med": 245.74,
+        "margen_med": 463.49
+      }
+    ],
+    "ram": [
+      {
+        "bucket": "ddr5_32gb_5600",
+        "n": 36,
+        "roi_med_med": 245.235,
+        "roi_min_med": 220.935,
+        "price_med": 796.595,
+        "ali_med_med": 159.59,
+        "margen_med": 565.855
+      },
+      {
+        "bucket": "ddr4_16gb_5600",
+        "n": 10,
+        "roi_med_med": 208.56,
+        "roi_min_med": 136.11,
+        "price_med": 161.61,
+        "ali_med_med": 24.63,
+        "margen_med": 109.23
+      },
+      {
+        "bucket": "ddr4_16gb_3600",
+        "n": 18,
+        "roi_med_med": 179.375,
+        "roi_min_med": 122.13,
+        "price_med": 292.11,
+        "ali_med_med": 64.11,
+        "margen_med": 187.55
+      }
+    ],
+    "ssd": [
+      {
+        "bucket": "nvme_4tb",
+        "n": 18,
+        "roi_med_med": 285.53499999999997,
+        "roi_min_med": 261.36,
+        "price_med": 784.615,
+        "ali_med_med": 138.99,
+        "margen_med": 581.105
+      },
+      {
+        "bucket": "nvme_2tb",
+        "n": 54,
+        "roi_med_med": 253.78,
+        "roi_min_med": 136.44,
+        "price_med": 407.055,
+        "ali_med_med": 72.06,
+        "margen_med": 291.995
+      },
+      {
+        "bucket": "nvme_1tb",
+        "n": 461,
+        "roi_med_med": 232.69,
+        "roi_min_med": 121.27,
+        "price_med": 254.91,
+        "ali_med_med": 42.97,
+        "margen_med": 178.29
+      }
+    ],
+    "monitor": [
+      {
+        "bucket": "34\"_2k_144hz",
+        "n": 135,
+        "roi_med_med": 156.63,
+        "roi_min_med": 124.43,
+        "price_med": 572.47,
+        "ali_med_med": 153.79,
+        "margen_med": 349.4
+      },
+      {
+        "bucket": "27\"_2k_240hz+",
+        "n": 102,
+        "roi_med_med": 169.41,
+        "roi_min_med": 60.705,
+        "price_med": 877.995,
+        "ali_med_med": 231.59,
+        "margen_med": 552.105
+      },
+      {
+        "bucket": "32\"_2k_144hz",
+        "n": 57,
+        "roi_med_med": 78.39,
+        "roi_min_med": 58.99,
+        "price_med": 488.78,
+        "ali_med_med": 192.32,
+        "margen_med": 214.79
+      }
+    ]
+  },
+  "limitaciones": [
+    "Matching por bucket de especificacion, no por SKU identico",
+    "CPU: muestra AliExpress insuficiente, solo 10 buckets con n>=3",
+    "Laptop: excluida por muestra AliExpress insuficiente (n=66, pocos buckets)",
+    "Precios AliExpress capturados en dic-2026, pueden variar estacionalmente",
+    "Flete fijo $15 es aproximacion: varia por peso/volumen/proveedor",
+    "Arancel 12% e IGV 18% asumidos uniformes; verificar clasificacion arancelaria real",
+    "ROI conservador usa ali_p75 como costo; ROI optimista usa ali_min",
+    "No incluye costos operativos: plataforma, marketing, devolucion, capital de trabajo"
+  ],
+  "artefactos": [
+    "results/oe4_definitivo/oe4_matched_definitivo.csv",
+    "results/oe4_definitivo/reporte_oe4_v5_definitivo.json"
+  ]
+}

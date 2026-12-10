@@ -1,108 +1,102 @@
 {
-  "model": "LightGBM_v4_product_profile",
+  "model": "LightGBM",
+  "version": "v7_fix",
   "oe": "OE2",
-  "timestamp": "2026-12-09T20:45:04.957008",
-  "reformulacion": "HE2 reformulada: estimacion de precio por perfil de producto (cross-sectional). Lags temporales eliminados por fuga de datos (86.1% de test tenia lag_1=target). Features: stats jerarquicas por (group_key x condition x source) calculadas exclusivamente en train, features de dispersion, temporales y categoricas encoded. Evaluacion segmentada por source y rango de precio.",
-  "auditoria_lags": {
-    "problema_detectado": "lag_1=fillna(price_usd) en 86.1% de filas de test",
-    "causa": "split esporadico: test tiene 1 obs/par en promedio, gap 45 dias promedio",
-    "solucion": "modelo cross-sectional sin lags, features de perfil de producto"
+  "timestamp": "2026-12-09T21:18:14.941085",
+  "diseño": {
+    "tipo": "cross-seccional sin sku_stats en features",
+    "sin_lags": true,
+    "sin_sku_stats_en_features": true,
+    "justificacion_exclusion_sku": "sku_mean domina val (gap=2d) pero no generaliza a test (gap=14-73d). Excluida para forzar aprendizaje via group_key/hw_type/condition que generalizan a sources nuevas."
   },
-  "source_data": "data/processed/",
+  "baselines": {
+    "mediana_global": {
+      "wmape": 84.6635,
+      "r2": -0.1513
+    },
+    "sku_mean": {
+      "wmape": 42.1915,
+      "r2": 0.4833
+    },
+    "gk_mean": {
+      "wmape": 51.6588,
+      "r2": 0.4997
+    },
+    "gkcond_mean": {
+      "wmape": 49.8181,
+      "r2": 0.5123
+    }
+  },
   "config": {
-    "best_iteration": 265,
-    "n_features": 36,
+    "num_boost_round": 2000,
+    "best_iteration": 128,
+    "features": [
+      "gk_mean",
+      "gk_std",
+      "gk_median",
+      "gk_min",
+      "gk_max",
+      "gk_count",
+      "hwt_mean",
+      "hwt_std",
+      "hwt_median",
+      "brand_mean",
+      "brand_std",
+      "brand_median",
+      "rol_mean",
+      "rol_median",
+      "cond_mean",
+      "cond_median",
+      "hwtcond_mean",
+      "hwtcond_median",
+      "gkcond_mean",
+      "gkcond_median",
+      "gk_vs_hwt_ratio",
+      "gk_vs_brand_ratio",
+      "gk_cv",
+      "cond_discount",
+      "day_of_week",
+      "day_of_month",
+      "month",
+      "is_weekend",
+      "hw_type_enc",
+      "brand_norm_enc",
+      "source_enc",
+      "source_rol_enc",
+      "condition_norm_enc",
+      "group_key_enc"
+    ],
+    "n_features": 34,
+    "clipping": [
+      5.31,
+      8198.37
+    ],
     "objective": "regression_l1",
-    "learning_rate": 0.03,
-    "num_leaves": 255,
-    "early_stopping_rounds": 200
-  },
-  "splits": {
-    "train": "2026-07-12 -> 2026-07-22  n=239,648  (9 dias)",
-    "val": "2026-07-24 -> 2026-07-25  n=55,239   (2 dias, gap 2d)",
-    "test": "2026-08-05 + 2026-10-03   n=40,182   (2 dias, gap 10-73d)"
+    "learning_rate": 0.05,
+    "num_leaves": 127
   },
   "metrics_val": {
-    "mae": 141.61,
-    "mape": 54.91,
-    "wmape": 30.23,
-    "r2": 0.6347,
+    "mae": 160.9421,
+    "rmse": 440.0083,
+    "mape": 70.9698,
+    "wmape": 34.3564,
+    "r2": 0.609331,
     "n": 55239
   },
   "metrics_test": {
-    "mae": 222.75,
-    "mape": 76.03,
-    "wmape": 43.85,
-    "r2": 0.4944,
+    "mae": 231.32,
+    "rmse": 558.6088,
+    "mape": 105.3614,
+    "wmape": 45.5354,
+    "r2": 0.492071,
     "n": 40182
   },
-  "baseline_gkcs_median": {
-    "val": {
-      "wmape": 34.0351,
-      "r2": 0.595449,
-      "n": 55239
-    },
-    "test": {
-      "wmape": 47.7401,
-      "r2": 0.419131,
-      "n": 40182
-    }
-  },
-  "mejora_vs_baseline": {
-    "val_wmape_pp": 3.81,
-    "val_r2_delta": 0.0393,
-    "test_wmape_pp": 3.89,
-    "test_r2_delta": 0.0753
-  },
-  "metrics_test_by_source": {
-    "aliexpress": {
-      "n": 1007,
-      "wmape": 105.77,
-      "r2": 0.103
-    },
-    "amazon_usa": {
-      "n": 2757,
-      "wmape": 92.43,
-      "r2": -0.2181
-    },
-    "coolbox_pe": {
-      "n": 221,
-      "wmape": 37.47,
-      "r2": 0.6478
-    },
-    "ebay_usa": {
-      "n": 15579,
-      "wmape": 32.14,
-      "r2": 0.6712
-    },
-    "falabella_pe": {
-      "n": 17347,
-      "wmape": 41.04,
-      "r2": 0.5468
-    },
-    "hiraoka_pe": {
-      "n": 328,
-      "wmape": 57.54,
-      "r2": 0.2135
-    },
-    "ripley_pe": {
-      "n": 2943,
-      "wmape": 68.47,
-      "r2": 0.0656
-    }
-  },
-  "interpretacion": {
-    "ebay_usa": "WMAPE 32% - productos segunda mano con precios estables por modelo",
-    "falabella_pe": "WMAPE 41% - precios retail cambian entre julio y octubre",
-    "ripley_pe": "WMAPE 68% - source nueva, sin historia en train (fallback a global)",
-    "amazon_usa": "WMAPE 92% - alta variabilidad de precios USD en 73 dias"
-  },
   "metas_tesis": {
-    "wmape_lt_35pct_test": false,
-    "r2_gt_050_test": false,
-    "mejora_vs_baseline_val": true,
-    "mejora_vs_baseline_test": true,
-    "ebay_wmape_lt_35pct": true
+    "wmape_lt_35pct": false,
+    "r2_gt_050": false,
+    "supera_gkcond_baseline": true,
+    "supera_sku_mean_baseline": false
   },
-  "checkpoint": "models/pe2_lgbm/lgbm_pe2_v4.txt"
+  "checkpoint": "models\\pe2_lgbm\\lgbm_pe2_v7.txt",
+  "predictions": "results\\test_predictions_v7.csv"
 }

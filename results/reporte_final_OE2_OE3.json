@@ -1,0 +1,61 @@
+{
+  "titulo": "HDS-ROI — Reporte final OE2+OE3",
+  "autor": "Kotska Rony Pariona Martinez",
+  "codigo": "20247327D",
+  "fecha": "2026-12-10",
+  "OE2": {
+    "modelo": "LightGBM v23 (regression_l1)",
+    "n_features": 28,
+    "best_iteration": 25000,
+    "wmape_train": 11.33,
+    "wmape_val": 16.08,
+    "wmape_test": 19.32,
+    "r2_test": 0.818,
+    "mae_test": 157.11,
+    "medae_test": 42.76,
+    "baseline_wmape": 57.43,
+    "mejora_vs_baseline_pp": 38.11
+  },
+  "OE3": {
+    "metodo": "Mondrian split-CP 2D (hw_type × pred_bin)",
+    "score": "|y-yhat|/yhat (relativo)",
+    "cobertura_objetivo": 0.95,
+    "cobertura_global_test": 95.0201,
+    "ancho_mediano_global_usd": 763.67,
+    "cobertura_por_rango": {
+      "<$200": {
+        "n": 19711,
+        "cobertura_pct": 97.05,
+        "ancho_med_usd": 177.81
+      },
+      "$200-500": {
+        "n": 17679,
+        "cobertura_pct": 96.43,
+        "ancho_med_usd": 400.05
+      },
+      "$500-1k": {
+        "n": 15174,
+        "cobertura_pct": 95.47,
+        "ancho_med_usd": 998.38
+      },
+      "$1k-2k": {
+        "n": 13294,
+        "cobertura_pct": 95.64,
+        "ancho_med_usd": 2106.62
+      },
+      ">$2k": {
+        "n": 7698,
+        "cobertura_pct": 84.63,
+        "ancho_med_usd": 3571.08
+      }
+    }
+  },
+  "limitaciones": [
+    "L1: Partición temporal jul-oct(TRAIN)/nov(VAL)/dic(TEST); drift estacional",
+    "L2: Cobertura MCP en >$2k = 84.6% — modelo base con WMAPE ~25% en gama alta",
+    "L3: Intervalos simétricos no capturan asimetría de errores en precios extremos",
+    "L4: markup_ratio auditado; no constituye fuga (campo de catálogo, no derivado del target)",
+    "L5: Encoders ajustados solo con TRAIN; marcas nuevas en TEST reciben brand_enc=-1",
+    "L6: Cobertura marginal por estrato, no condicional en todas las covariables"
+  ]
+}

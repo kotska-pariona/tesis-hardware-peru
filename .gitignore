@@ -138,3 +138,59 @@ models/pe2_lgbm/lgbm_pe2_v3.txt
 models/pe2_lgbm/lgbm_pe2_v4.txt
 scripts/train_canonical.py
 data/processed_v3/
+
+# Datos procesados grandes (solo en disco local D:\tesis-hardware-peru)
+data/processed_v4/train.csv
+data/processed_v4/val.csv
+data/processed_v4/test.csv
+results/test_predictions_*.csv
+
+# ── Modelos LightGBM grandes — todos los versiones (>50MB) ─────────────
+models/oe2_lgbm/lgbm_v*.txt
+models/pe2_lgbm/lgbm_pe2_v*.txt
+
+# ── data/processed_v5 — derivados regenerables ─────────────────────────
+data/processed_v5/
+
+# ── results: predicciones grandes y versiones intermedias ──────────────
+results/val_predictions_v*.csv
+results/test_predictions_v*.csv
+results/oe4_oportunidades_v4_*.csv
+results/oe4_resumen_v4_*.csv
+results/oe4_roi_por_categoria.csv
+results/oe4_roi_v1*.json
+results/oe4_matched_roi_*.csv
+results/oe4_matched_roi_v*.csv
+results/oe4_matched_v*.csv
+results/oe4_roi_aliexpress_*.json
+results/oe4_roi_calidad_*.csv
+results/oe4_roi_calidad_*.json
+results/oe4_roi_definitivo_*.csv
+results/oe4_roi_definitivo_*.json
+results/oe4_roi_matched_summary_*.json
+results/oe4_roi_matched_v*.json
+results/oe4_top_oportunidades_*.csv
+results/oe4_top_v*.csv
+
+# ── Versiones intermedias de métricas pe2 ──────────────────────────────
+results/pe2_lgbm_metrics_v*.json
+results/pe2_mcp_v*.json
+results/pe2_oe2_oe3_metrics_v*.json
+
+# ── MCP intermedios ─────────────────────────────────────────────────────
+results/exp5_mcp_v*.json
+
+# ── Procesados v27/v27b — experimentos locales ──────────────────────────
+data/processed_v27/
+data/processed_v27b/
+
+# ── Modelos v27/v27b — experimentos descartados ─────────────────────────
+models/v27/
+models/v27b/
+
+# ── OE3: predicciones MCP grandes (derivadas) ───────────────────────────
+results/oe3_definitivo/test_predictions_v26_mcp.csv
+
+# ── OE4: versiones intermedias sueltas ──────────────────────────────────
+results/oe4_resumen_v4_dic2026.json
+results/oe4_roi_v3_20261210_1408.json

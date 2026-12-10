@@ -1,0 +1,149 @@
+{
+  "version": "v26_definitivo",
+  "fecha_reporte": "2026-12-10T15:03:31.084385",
+  "modelo": "models/oe2_lgbm/lgbm_v26_final.txt",
+  "num_trees": 24990,
+  "n_features": 57,
+  "features": [
+    "hw_type_enc",
+    "brand_enc",
+    "source_enc",
+    "discount_pct",
+    "has_discount",
+    "rating",
+    "log_reviews",
+    "is_hiraoka",
+    "has_orig_price",
+    "markup_ratio",
+    "mes",
+    "dow",
+    "spec_gb",
+    "spec_tb",
+    "spec_ghz",
+    "spec_hz",
+    "spec_inch",
+    "spec_cores",
+    "spec_ddr",
+    "spec_nvme",
+    "spec_pcie_gen",
+    "spec_ips",
+    "spec_va",
+    "spec_curved",
+    "spec_gaming",
+    "spec_intel_gen",
+    "spec_ryzen_gen",
+    "log_capacity",
+    "gb_x_ddr",
+    "ghz_x_cores",
+    "inch_x_hz",
+    "nvme_x_tb",
+    "gaming_x_hz",
+    "ssd_is_nvme",
+    "ssd_is_sata",
+    "ssd_is_external",
+    "ssd_is_pcie4",
+    "ssd_is_pcie5",
+    "ssd_subtype_enc",
+    "is_4k",
+    "is_ultrawide",
+    "is_oled",
+    "mon_res_score",
+    "is_amd",
+    "is_intel",
+    "cpu_gen_score",
+    "has_rtx",
+    "has_gtx",
+    "has_rx",
+    "has_gpu",
+    "is_ultrabook",
+    "lap_ram_gb",
+    "lap_storage_tb",
+    "ram_is_kit",
+    "ram_mhz",
+    "ram_score",
+    "title_len"
+  ],
+  "particion": {
+    "train": {
+      "periodo": "octubre 2026",
+      "n": 84307
+    },
+    "val": {
+      "periodo": "noviembre 2026",
+      "n": 131077
+    },
+    "test": {
+      "periodo": "diciembre 2026",
+      "n": 35738
+    }
+  },
+  "fuentes": [
+    "falabella_pe",
+    "hiraoka_pe"
+  ],
+  "hw_types": [
+    "cpu",
+    "ram",
+    "ssd",
+    "monitor",
+    "laptop"
+  ],
+  "metricas_test": {
+    "wmape": 13.9889,
+    "r2": 0.8725,
+    "mae": 120.65,
+    "medae": 19.23,
+    "n": 35738
+  },
+  "metricas_por_cat": {
+    "cpu": {
+      "wmape": 10.7696,
+      "r2": 0.8759,
+      "mae": 112.77,
+      "medae": 23.17,
+      "n": 6462
+    },
+    "ram": {
+      "wmape": 25.0835,
+      "r2": 0.6918,
+      "mae": 78.51,
+      "medae": 16.99,
+      "n": 6597
+    },
+    "ssd": {
+      "wmape": 35.5213,
+      "r2": 0.4232,
+      "mae": 125.05,
+      "medae": 15.4,
+      "n": 6390
+    },
+    "monitor": {
+      "wmape": 14.8129,
+      "r2": 0.8505,
+      "mae": 59.59,
+      "medae": 7.29,
+      "n": 8237
+    },
+    "laptop": {
+      "wmape": 10.8058,
+      "r2": 0.802,
+      "mae": 220.49,
+      "medae": 53.58,
+      "n": 8052
+    }
+  },
+  "baseline_wmape": 47.6203,
+  "mejora_vs_baseline_pp": 33.6315,
+  "params_referencia": {
+    "boosting_type": "gbdt",
+    "num_leaves": 127,
+    "learning_rate": 0.02,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 5,
+    "min_child_samples": 20,
+    "lambda_l1": 0.1,
+    "lambda_l2": 0.1
+  },
+  "nota": "Modelo entrenado con pipeline original sobre datos Falabella+Hiraoka octubre–diciembre 2026. v27b descartado por incompatibilidad de splits (data/splits/ contiene 11 categorías distintas al pipeline v26)."
+}

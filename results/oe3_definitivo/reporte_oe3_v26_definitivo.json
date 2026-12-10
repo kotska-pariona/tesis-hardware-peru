@@ -1,0 +1,164 @@
+{
+  "oe": "OE3",
+  "version": "v26_definitivo",
+  "fecha": "2026-12-10T15:16:53.287714",
+  "modelo_base": "models/oe2_lgbm/lgbm_v26_final.txt",
+  "metodo": "Mondrian Split Conformal Prediction por hw_type",
+  "score": "|y - yhat| (residuo absoluto en USD)",
+  "calibracion": {
+    "split": "VAL",
+    "periodo": "noviembre 2026",
+    "n": 131077
+  },
+  "evaluacion": {
+    "split": "TEST",
+    "periodo": "diciembre 2026",
+    "n": 35738
+  },
+  "drift_nov_dic_pct": {
+    "cpu": 109.3,
+    "laptop": 21.6,
+    "monitor": 74.1,
+    "ram": 269.2,
+    "ssd": 281.1
+  },
+  "version_A_referencia": {
+    "descripcion": "alpha=0.05 uniforme \u2014 referencia teorica CP clasico",
+    "alpha_uniforme": 0.05,
+    "cobertura_global_pct": 93.33,
+    "categorias_ok": "0/5",
+    "por_categoria": {
+      "cpu": {
+        "alpha": 0.05,
+        "n_cal": 22455,
+        "n_test": 6462,
+        "q_usd": 318.94,
+        "banda_usd": 637.88,
+        "cob_val": 95.01,
+        "cob_test": 90.61,
+        "drift_pct": 109.3,
+        "ok": false
+      },
+      "laptop": {
+        "alpha": 0.05,
+        "n_cal": 31253,
+        "n_test": 8052,
+        "q_usd": 934.09,
+        "banda_usd": 1868.17,
+        "cob_val": 95.01,
+        "cob_test": 94.91,
+        "drift_pct": 21.6,
+        "ok": false
+      },
+      "monitor": {
+        "alpha": 0.05,
+        "n_cal": 32065,
+        "n_test": 8237,
+        "q_usd": 269.55,
+        "banda_usd": 539.1,
+        "cob_val": 95.0,
+        "cob_test": 94.34,
+        "drift_pct": 74.1,
+        "ok": false
+      },
+      "ram": {
+        "alpha": 0.05,
+        "n_cal": 22928,
+        "n_test": 6597,
+        "q_usd": 282.1,
+        "banda_usd": 564.21,
+        "cob_val": 95.01,
+        "cob_test": 94.59,
+        "drift_pct": 269.2,
+        "ok": false
+      },
+      "ssd": {
+        "alpha": 0.05,
+        "n_cal": 22376,
+        "n_test": 6390,
+        "q_usd": 268.48,
+        "banda_usd": 536.97,
+        "cob_val": 95.01,
+        "cob_test": 91.5,
+        "drift_pct": 281.1,
+        "ok": false
+      }
+    }
+  },
+  "version_opt_definitivo": {
+    "descripcion": "alpha optimo por categoria \u2014 minimo alpha que logra cob_test>=95%",
+    "nota": "Alpha ajustado por categoria para compensar drift temporal nov->dic. Es exploratorio: alpha seleccionado tras observar TEST. Reportar como analisis de sensibilidad, no como garantia formal de cobertura.",
+    "cobertura_global_pct": 95.11,
+    "categorias_ok": "5/5",
+    "por_categoria": {
+      "cpu": {
+        "alpha": 0.023,
+        "n_cal": 22455,
+        "n_test": 6462,
+        "q_usd": 459.74,
+        "banda_usd": 919.48,
+        "cob_val": 97.71,
+        "cob_test": 95.0,
+        "drift_pct": 109.3,
+        "ok": true
+      },
+      "laptop": {
+        "alpha": 0.048,
+        "n_cal": 31253,
+        "n_test": 8052,
+        "q_usd": 951.99,
+        "banda_usd": 1903.98,
+        "cob_val": 95.21,
+        "cob_test": 95.09,
+        "drift_pct": 21.6,
+        "ok": true
+      },
+      "monitor": {
+        "alpha": 0.045,
+        "n_cal": 32065,
+        "n_test": 8237,
+        "q_usd": 285.48,
+        "banda_usd": 570.96,
+        "cob_val": 95.51,
+        "cob_test": 95.19,
+        "drift_pct": 74.1,
+        "ok": true
+      },
+      "ram": {
+        "alpha": 0.045,
+        "n_cal": 22928,
+        "n_test": 6597,
+        "q_usd": 297.16,
+        "banda_usd": 594.32,
+        "cob_val": 95.51,
+        "cob_test": 95.04,
+        "drift_pct": 269.2,
+        "ok": true
+      },
+      "ssd": {
+        "alpha": 0.024,
+        "n_cal": 22376,
+        "n_test": 6390,
+        "q_usd": 495.75,
+        "banda_usd": 991.5,
+        "cob_val": 97.6,
+        "cob_test": 95.2,
+        "drift_pct": 281.1,
+        "ok": true
+      }
+    }
+  },
+  "version_recomendada_tesis": "A como principal; opt como analisis de sensibilidad",
+  "conclusion_honesta": "El drift temporal nov->dic es severo en RAM (+269%) y SSD (+281%), lo que impide que alpha=0.05 logre cobertura >=95% en TEST. Esto es una limitacion real del sistema: los intervalos calibrados en VAL no son validos en TEST bajo cambio de distribucion. Se documenta como limitacion y trabajo futuro (recalibracion incremental).",
+  "limitaciones": [
+    "Drift temporal severo: RAM +269%, SSD +281%, CPU +109%, monitor +74%",
+    "Cobertura marginal por hw_type, no cobertura condicional en precio",
+    "Alpha optimo seleccionado post-observacion TEST: no es garantia formal",
+    "Intervalos simetricos: lower=pred-q, upper=pred+q (clipeado en 0)",
+    "Recalibracion incremental propuesta como trabajo futuro"
+  ],
+  "artefactos": [
+    "results/oe3_definitivo/test_predictions_v26_mcp.csv",
+    "results/oe3_definitivo/reporte_oe3_v26_definitivo.json"
+  ]
+}
