@@ -7,5 +7,3 @@
 *.json  text eol=lf
 *.yml   text eol=lf
 *.yaml  text eol=lf
-data/processed_v3/*.csv filter=lfs diff=lfs merge=lfs -text
-results/test_predictions_*.csv filter=lfs diff=lfs merge=lfs -text

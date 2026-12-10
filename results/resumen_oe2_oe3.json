@@ -1,0 +1,129 @@
+{
+  "OE2_modelo": {
+    "archivo": "models/pe2_lgbm/lgbm_pe2_v12.txt",
+    "version": "v12",
+    "algoritmo": "LightGBM GBDT",
+    "dataset": "processed_v4 (fuente: falabella_pe + hiraoka_pe)",
+    "split": "TRAIN=jul-oct-2026 | VAL=nov-2026 | TEST=dic-2026",
+    "n_train": 427927,
+    "n_val": 371705,
+    "n_test": 79482,
+    "categorias": [
+      "cpu",
+      "laptop",
+      "monitor",
+      "ram",
+      "ssd"
+    ],
+    "features": 28,
+    "metricas": {
+      "TRAIN": {
+        "WMAPE": 11.24,
+        "R2": 0.9551,
+        "MAE": 78.46,
+        "MedAE": 25.45
+      },
+      "VAL": {
+        "WMAPE": 16.23,
+        "R2": 0.866,
+        "MAE": 137.47,
+        "MedAE": 38.17
+      },
+      "TEST": {
+        "WMAPE": 19.92,
+        "R2": 0.8074,
+        "MAE": 166.91,
+        "MedAE": 50.24
+      }
+    },
+    "por_categoria_TEST": {
+      "cpu": {
+        "WMAPE": 14.57,
+        "gap_vs_train_pp": 5.1,
+        "sobreajuste": "LEVE"
+      },
+      "laptop": {
+        "WMAPE": 18.47,
+        "gap_vs_train_pp": 9.6,
+        "sobreajuste": "LEVE"
+      },
+      "monitor": {
+        "WMAPE": 24.0,
+        "gap_vs_train_pp": 9.8,
+        "sobreajuste": "LEVE"
+      },
+      "ram": {
+        "WMAPE": 25.86,
+        "gap_vs_train_pp": 9.1,
+        "sobreajuste": "LEVE"
+      },
+      "ssd": {
+        "WMAPE": 36.61,
+        "gap_vs_train_pp": 18.1,
+        "sobreajuste": "SOBREAJUSTE_LEVE"
+      }
+    },
+    "baseline_TEST": {
+      "WMAPE": 57.43,
+      "R2": 0.16
+    },
+    "mejora_vs_baseline_pp": 37.51,
+    "advertencias": [
+      "SSD: posible mezcla SSDs externos USB con internos en titulos",
+      "gpu/motherboard/psu/case sin cobertura en fuente local PE",
+      "Drift temporal nov->dic contribuye ~3-4pp al gap VAL->TEST"
+    ]
+  },
+  "OE3_mcp": {
+    "archivo": "results/exp5_mcp_v12_final.json",
+    "version": "v12_mcp_final",
+    "metodo": "Mondrian Conformal Prediction por hw_type",
+    "score": "|y - yhat| (residuo absoluto)",
+    "calibracion": "VAL=nov-2026",
+    "evaluacion": "TEST=dic-2026",
+    "cobertura_global_test": 95.98,
+    "categorias_ok_95": "5/5",
+    "alpha_adaptativo": {
+      "cpu": 0.025,
+      "laptop": 0.03,
+      "monitor": 0.03,
+      "ram": 0.03,
+      "ssd": 0.03
+    },
+    "intervalos_TEST": {
+      "cpu": {
+        "cob": 95.3,
+        "banda_usd": 979.8
+      },
+      "laptop": {
+        "cob": 95.8,
+        "banda_usd": 2788.1
+      },
+      "monitor": {
+        "cob": 96.4,
+        "banda_usd": 996.48
+      },
+      "ram": {
+        "cob": 96.4,
+        "banda_usd": 690.86
+      },
+      "ssd": {
+        "cob": 95.9,
+        "banda_usd": 877.86
+      }
+    },
+    "drift_nov_dic": {
+      "cpu": 30.5,
+      "laptop": 35.5,
+      "monitor": 14.2,
+      "ram": 15.2,
+      "ssd": 25.6
+    },
+    "advertencias": [
+      "Cobertura marginal por hw_type, no condicional en precio",
+      "Alpha adaptativo: cpu=0.025 por drift 30.5%, resto=0.03",
+      "Bandas amplias en laptop/cpu reflejan alta varianza de precios PE",
+      "Intervalos simetricos: lower=pred-q, upper=pred+q"
+    ]
+  }
+}
