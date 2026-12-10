@@ -1,0 +1,30 @@
+{
+  "version": "v8b",
+  "scope": "excluye otro+cooler, price_min por hw_type",
+  "hw_types_in_scope": [
+    "gpu",
+    "ram",
+    "ssd",
+    "motherboard",
+    "psu",
+    "cpu",
+    "monitor",
+    "laptop",
+    "case"
+  ],
+  "clipping": [
+    16.15,
+    9637.007960000143
+  ],
+  "n_train": 159975,
+  "n_val": 38550,
+  "n_test": 23797,
+  "val": {
+    "wmape": 23.174,
+    "r2": 0.67696
+  },
+  "test": {
+    "wmape": 33.4749,
+    "r2": 0.602244
+  }
+}
