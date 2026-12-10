@@ -1,91 +1,90 @@
 {
   "version": "1.5-OE9-SOFT-CONSTRAINTS",
-  "timestamp": "2026-09-03T00:03:15.695451",
+  "timestamp": "2026-12-09T19:02:04.292023",
   "input": "data\\features\\oe9_feature_matrix.csv",
-  "n_skus_catalogo": 178,
+  "n_skus_catalogo": 82,
   "budget_usd": 100000.0,
-  "rj_max": 0.8,
-  "n_min_skus": 1,
+  "rj_max": 0.5,
+  "n_min_skus": 3,
   "problema": "BINARIO (0/1 por SKU) - SOFT CONSTRAINTS",
-  "n_generaciones": 500,
-  "tiempo_seg": 114.4,
-  "n_soluciones_pareto": 46,
+  "n_generaciones": 200,
+  "tiempo_seg": 9.0,
+  "n_soluciones_pareto": 27,
   "tipos_portafolio": {
-    "ESTRELLA": 25,
-    "AGRESIVO": 10,
-    "OPTIMO": 7,
-    "BALANCEADO": 2,
-    "SEGURO": 2
+    "OPTIMO": 13,
+    "ESTRELLA": 7,
+    "BALANCEADO": 4,
+    "AGRESIVO": 3
   },
   "roi_stats": {
-    "min": 9.7,
-    "max": 211.22,
-    "mean": 159.81,
-    "median": 193.3
+    "min": 41.96,
+    "max": 68.25,
+    "mean": 50.15,
+    "median": 45.34
   },
   "capital_stats": {
-    "min": 92.23,
-    "max": 5326.05,
-    "mean": 1356.25,
-    "median": 725.42
+    "min": 125.07,
+    "max": 3697.63,
+    "mean": 1837.95,
+    "median": 1738.58
   },
   "ganancia_stats": {
-    "min": 120.25,
-    "max": 7046.16,
-    "mean": 1626.01,
-    "median": 1176.12
+    "min": 52.72,
+    "max": 2232.02,
+    "mean": 919.04,
+    "median": 820.78
   },
   "rj_stats": {
-    "min": 0.0008,
-    "max": 0.891,
-    "mean": 0.1465,
-    "median": 0.0852
+    "min": 0.0012,
+    "max": 0.5001,
+    "mean": 0.1466,
+    "median": 0.1013
   },
   "top5_pareto": [
     {
-      "sol_id": 3,
+      "sol_id": 18,
+      "tipo": "AGRESIVO",
+      "roi_pct": 68.25,
+      "rj_portafolio": 0.5,
+      "n_skus": 1,
+      "capital_usd": 879.85,
+      "ganancia_usd": 600.5
+    },
+    {
+      "sol_id": 13,
       "tipo": "OPTIMO",
-      "roi_pct": 211.22,
-      "rj_portafolio": 0.2065,
-      "n_skus": 5,
-      "capital_usd": 273.09,
-      "ganancia_usd": 576.83
+      "roi_pct": 64.6,
+      "rj_portafolio": 0.1676,
+      "n_skus": 3,
+      "capital_usd": 1151.39,
+      "ganancia_usd": 743.85
     },
     {
-      "sol_id": 38,
-      "tipo": "ESTRELLA",
-      "roi_pct": 204.03,
-      "rj_portafolio": 0.072,
-      "n_skus": 11,
-      "capital_usd": 283.07,
-      "ganancia_usd": 577.55
-    },
-    {
-      "sol_id": 44,
+      "sol_id": 0,
       "tipo": "AGRESIVO",
-      "roi_pct": 203.32,
-      "rj_portafolio": 0.3283,
-      "n_skus": 6,
-      "capital_usd": 487.08,
-      "ganancia_usd": 990.34
+      "roi_pct": 64.49,
+      "rj_portafolio": 0.2511,
+      "n_skus": 2,
+      "capital_usd": 1759.7,
+      "ganancia_usd": 1134.83
     },
     {
-      "sol_id": 23,
+      "sol_id": 9,
       "tipo": "ESTRELLA",
-      "roi_pct": 202.62,
-      "rj_portafolio": 0.0622,
-      "n_skus": 6,
-      "capital_usd": 183.43,
-      "ganancia_usd": 371.66
+      "roi_pct": 61.65,
+      "rj_portafolio": 0.1262,
+      "n_skus": 4,
+      "capital_usd": 2801.9,
+      "ganancia_usd": 1727.46
     },
     {
-      "sol_id": 33,
-      "tipo": "AGRESIVO",
-      "roi_pct": 202.01,
-      "rj_portafolio": 0.3014,
-      "n_skus": 13,
-      "capital_usd": 681.41,
-      "ganancia_usd": 1376.49
+      "sol_id": 11,
+      "tipo": "ESTRELLA",
+      "roi_pct": 60.64,
+      "rj_portafolio": 0.0018,
+      "n_skus": 2,
+      "capital_usd": 1026.32,
+      "ganancia_usd": 622.4
     }
   ]
 }

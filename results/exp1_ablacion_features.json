@@ -1,22 +1,181 @@
 {
-  "F5_lag_only": {
-    "n_features": 5,
-    "mape_test": 1.3745,
-    "r2_test": 0.996379
-  },
-  "F10_temporal": {
-    "n_features": 10,
-    "mape_test": 0.9531,
-    "r2_test": 0.999345
-  },
-  "F15_sku": {
-    "n_features": 15,
-    "mape_test": 0.8572,
-    "r2_test": 0.999755
-  },
-  "F21_full": {
-    "n_features": 21,
-    "mape_test": 0.81,
-    "r2_test": 0.999791
+  "experimento": "ablacion_features_oe6",
+  "timestamp": "2026-12-09T20:51:34.103160",
+  "nota": "Ablacion sobre modelo v4 cross-sectional (sin lags). Cada variante reentrenada desde cero con el mismo split temporal. Features de perfil de producto, jerarquicas y categoricas.",
+  "modelo_base": "LightGBM_v4_product_profile",
+  "variantes": {
+    "A1_gkcs_only": {
+      "n_features": 4,
+      "features": [
+        "gkcs_mean",
+        "gkcs_median",
+        "gkcs_std",
+        "gkcs_count"
+      ],
+      "best_iteration": 670,
+      "val": {
+        "wmape": 34.2259,
+        "r2": 0.594833,
+        "n": 55239
+      },
+      "test": {
+        "wmape": 46.9998,
+        "r2": 0.458052,
+        "n": 40182
+      }
+    },
+    "A2_gkcs_gkc": {
+      "n_features": 7,
+      "features": [
+        "gkcs_mean",
+        "gkcs_median",
+        "gkcs_std",
+        "gkcs_count",
+        "gkc_mean",
+        "gkc_median",
+        "gkc_count"
+      ],
+      "best_iteration": 961,
+      "val": {
+        "wmape": 34.2384,
+        "r2": 0.593817,
+        "n": 55239
+      },
+      "test": {
+        "wmape": 46.8447,
+        "r2": 0.458239,
+        "n": 40182
+      }
+    },
+    "A3_hierarchy_full": {
+      "n_features": 21,
+      "features": [
+        "gkcs_mean",
+        "gkcs_median",
+        "gkcs_std",
+        "gkcs_count",
+        "gkc_mean",
+        "gkc_median",
+        "gkc_count",
+        "gks_mean",
+        "gks_median",
+        "gk_mean",
+        "gk_median",
+        "gk_std",
+        "gk_min",
+        "gk_max",
+        "gk_count",
+        "hcs_mean",
+        "hcs_median",
+        "hc_mean",
+        "hc_median",
+        "src_mean",
+        "src_median"
+      ],
+      "best_iteration": 527,
+      "val": {
+        "wmape": 34.2678,
+        "r2": 0.595401,
+        "n": 55239
+      },
+      "test": {
+        "wmape": 46.5857,
+        "r2": 0.461462,
+        "n": 40182
+      }
+    },
+    "A4_hierarchy_derived": {
+      "n_features": 25,
+      "features": [
+        "gkcs_mean",
+        "gkcs_median",
+        "gkcs_std",
+        "gkcs_count",
+        "gkc_mean",
+        "gkc_median",
+        "gkc_count",
+        "gks_mean",
+        "gks_median",
+        "gk_mean",
+        "gk_median",
+        "gk_std",
+        "gk_min",
+        "gk_max",
+        "gk_count",
+        "hcs_mean",
+        "hcs_median",
+        "hc_mean",
+        "hc_median",
+        "src_mean",
+        "src_median",
+        "gkcs_vs_gk_ratio",
+        "gkcs_vs_src_ratio",
+        "gk_spread",
+        "gkcs_cv"
+      ],
+      "best_iteration": 227,
+      "val": {
+        "wmape": 34.2835,
+        "r2": 0.595188,
+        "n": 55239
+      },
+      "test": {
+        "wmape": 46.7396,
+        "r2": 0.46014,
+        "n": 40182
+      }
+    },
+    "A5_full_v4": {
+      "n_features": 36,
+      "features": [
+        "gkcs_mean",
+        "gkcs_median",
+        "gkcs_std",
+        "gkcs_count",
+        "gkc_mean",
+        "gkc_median",
+        "gkc_count",
+        "gks_mean",
+        "gks_median",
+        "gk_mean",
+        "gk_median",
+        "gk_std",
+        "gk_min",
+        "gk_max",
+        "gk_count",
+        "hcs_mean",
+        "hcs_median",
+        "hc_mean",
+        "hc_median",
+        "src_mean",
+        "src_median",
+        "gkcs_vs_gk_ratio",
+        "gkcs_vs_src_ratio",
+        "gk_spread",
+        "gkcs_cv",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "is_weekend",
+        "week_of_year",
+        "source_enc",
+        "hw_type_enc",
+        "condition_enc",
+        "category_enc",
+        "brand_norm_enc",
+        "model_norm_enc"
+      ],
+      "best_iteration": 1999,
+      "val": {
+        "wmape": 30.0,
+        "r2": 0.637503,
+        "n": 55239
+      },
+      "test": {
+        "wmape": 43.7946,
+        "r2": 0.497426,
+        "n": 40182
+      }
+    }
   }
 }
