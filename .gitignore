@@ -194,3 +194,21 @@ results/oe3_definitivo/test_predictions_v26_mcp.csv
 # ── OE4: versiones intermedias sueltas ──────────────────────────────────
 results/oe4_resumen_v4_dic2026.json
 results/oe4_roi_v3_20261210_1408.json
+
+# Datos y modelos grandes — no versionar en Git
+data/raw/
+data/features_v2/
+data/features_temporal/
+data/master_temporal/
+data/master_temporal_v2/
+models/v28/
+models/v29/
+models/v30/
+models/v31/
+models/v32/
+models/mcp_v32/
+*.parquet
+*.csv
+!results/nsga3_v3_final.csv
+!results/roi_con_obsolescencia.csv
+!results/obsolescencia_skus_tesis.csv
