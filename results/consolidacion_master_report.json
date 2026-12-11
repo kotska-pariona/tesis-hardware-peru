@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-11T00:28:34.546899",
+  "master_original": {
+    "path": "data\\raw\\MASTER_hardware_peru.csv",
+    "size_gb": 2.004,
+    "hasta": "2026-11-12"
+  },
+  "master_full": {
+    "path": "data\\raw\\MASTER_hardware_peru_FULL.csv",
+    "size_gb": 2.981,
+    "n_filas": 7831238
+  },
+  "batches_nuevos": {
+    "n_archivos": 433,
+    "n_filas": 2570511,
+    "errores": 0
+  },
+  "errores_detalle": []
+}

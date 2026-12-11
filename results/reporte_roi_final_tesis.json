@@ -1,0 +1,283 @@
+{
+  "version": "v32_clean",
+  "timestamp": "2026-12-11T09:54:57.233863",
+  "criterios_exclusion": {
+    "precio_minimo_compra_por_categoria": {
+      "gpu": 400,
+      "cpu": 150,
+      "ram": 100,
+      "ssd": 100,
+      "monitor": 200,
+      "laptop": 1000,
+      "motherboard": 150,
+      "psu": 100,
+      "hdd": 100
+    },
+    "muestra_minima_compra": 8,
+    "muestra_minima_venta": 15,
+    "error_relativo_maximo": 0.25
+  },
+  "resultados": {
+    "n_skus_antes": 120,
+    "n_skus_excluidos": 43,
+    "n_skus_validos": 77,
+    "roi_mediano_pred_pct": 76.17599042540148,
+    "roi_mediano_real_pct": 77.38700866699219,
+    "skus_roi_gt30": 52,
+    "skus_roi_gt50": 49,
+    "skus_roi_gt100": 34
+  },
+  "por_categoria": {
+    "cpu": {
+      "n_skus": 25,
+      "roi_mediano_pred": 146.2732414531646,
+      "roi_mediano_real": 156.18109130859375,
+      "skus_roi_gt30": 19,
+      "correlacion_pred_real": 0.9964790059990779
+    },
+    "gpu": {
+      "n_skus": 12,
+      "roi_mediano_pred": 103.82284297510392,
+      "roi_mediano_real": 106.72442626953125,
+      "skus_roi_gt30": 7,
+      "correlacion_pred_real": 0.9923666099320615
+    },
+    "laptop": {
+      "n_skus": 2,
+      "roi_mediano_pred": 35.82563230006855,
+      "roi_mediano_real": 36.584938049316406,
+      "skus_roi_gt30": 1,
+      "correlacion_pred_real": null
+    },
+    "monitor": {
+      "n_skus": 4,
+      "roi_mediano_pred": 65.89013915371828,
+      "roi_mediano_real": 65.1053695678711,
+      "skus_roi_gt30": 2,
+      "correlacion_pred_real": 0.9998726666845908
+    },
+    "motherboard": {
+      "n_skus": 5,
+      "roi_mediano_pred": 37.022844177644345,
+      "roi_mediano_real": 36.25956344604492,
+      "skus_roi_gt30": 3,
+      "correlacion_pred_real": 0.9978212220943263
+    },
+    "ram": {
+      "n_skus": 16,
+      "roi_mediano_pred": 71.49664467644516,
+      "roi_mediano_real": 69.48823547363281,
+      "skus_roi_gt30": 12,
+      "correlacion_pred_real": 0.9968574509223852
+    },
+    "ssd": {
+      "n_skus": 13,
+      "roi_mediano_pred": 38.527862316756945,
+      "roi_mediano_real": 43.24938201904297,
+      "skus_roi_gt30": 8,
+      "correlacion_pred_real": 0.9993877728733572
+    }
+  },
+  "top_20_skus": [
+    {
+      "sku_key": "INTEL|CORE_I9_12900K|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 543.0376204499876,
+      "pred_venta_med": 10177.073354110726,
+      "roi_pred_pct": 1774.1009776960761,
+      "roi_real_pct": 2027.063232421875,
+      "n_compra": 90,
+      "n_venta": 19
+    },
+    {
+      "sku_key": "INTEL|CORE_I7_10700|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 313.1440382192157,
+      "pred_venta_med": 3301.916715520741,
+      "roi_pred_pct": 954.4402295819033,
+      "roi_real_pct": 998.3822631835938,
+      "n_compra": 9,
+      "n_venta": 126
+    },
+    {
+      "sku_key": "INTEL|CORE_I9_14900K|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 1838.3592916474204,
+      "pred_venta_med": 15014.079842313831,
+      "roi_pred_pct": 716.7108524721068,
+      "roi_real_pct": 663.1646118164062,
+      "n_compra": 12,
+      "n_venta": 37
+    },
+    {
+      "sku_key": "INTEL|CORE_I5_6500T|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 177.57139256949188,
+      "pred_venta_med": 1283.2545476075888,
+      "roi_pred_pct": 622.6696423554781,
+      "roi_real_pct": 592.2890014648438,
+      "n_compra": 18,
+      "n_venta": 143
+    },
+    {
+      "sku_key": "AMD|RX_7600|GPU",
+      "hw_cat": "gpu",
+      "pred_compra_med": 732.1424364668044,
+      "pred_venta_med": 4629.0561918518515,
+      "roi_pred_pct": 532.2616968073718,
+      "roi_real_pct": 600.298828125,
+      "n_compra": 56,
+      "n_venta": 586
+    },
+    {
+      "sku_key": "LG|180HZ|MONITOR",
+      "hw_cat": "monitor",
+      "pred_compra_med": 275.9981705624839,
+      "pred_venta_med": 1697.5904146286473,
+      "roi_pred_pct": 515.0730677558334,
+      "roi_real_pct": 546.9461669921875,
+      "n_compra": 248,
+      "n_venta": 49
+    },
+    {
+      "sku_key": "AMD|RYZEN_5_5600G|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 474.6168598961117,
+      "pred_venta_med": 2859.4559917095808,
+      "roi_pred_pct": 502.4766992760189,
+      "roi_real_pct": 501.67413330078125,
+      "n_compra": 8,
+      "n_venta": 633
+    },
+    {
+      "sku_key": "AMD|RYZEN_9_8945HX|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 1867.3710883731178,
+      "pred_venta_med": 10083.008584058747,
+      "roi_pred_pct": 439.9574110812232,
+      "roi_real_pct": 431.9263916015625,
+      "n_compra": 8,
+      "n_venta": 123
+    },
+    {
+      "sku_key": "WD|SN350|SSD",
+      "hw_cat": "ssd",
+      "pred_compra_med": 292.84799647613823,
+      "pred_venta_med": 1488.938945468004,
+      "roi_pred_pct": 408.43405568230526,
+      "roi_real_pct": 416.96380615234375,
+      "n_compra": 154,
+      "n_venta": 196
+    },
+    {
+      "sku_key": "AMD|RYZEN_7_7800X3D|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 589.438088186916,
+      "pred_venta_med": 2594.8549817366998,
+      "roi_pred_pct": 340.22519646098067,
+      "roi_real_pct": 346.0321044921875,
+      "n_compra": 15,
+      "n_venta": 254
+    },
+    {
+      "sku_key": "INTEL|CORE_I7_14700KF|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 518.6904780927981,
+      "pred_venta_med": 2088.876056516143,
+      "roi_pred_pct": 302.7211110943944,
+      "roi_real_pct": 305.3791809082031,
+      "n_compra": 43,
+      "n_venta": 88
+    },
+    {
+      "sku_key": "WD|SSD_1TB|SSD",
+      "hw_cat": "ssd",
+      "pred_compra_med": 387.4721870724298,
+      "pred_venta_med": 1490.9461669559792,
+      "roi_pred_pct": 284.78791941711114,
+      "roi_real_pct": 285.19049072265625,
+      "n_compra": 18,
+      "n_venta": 124
+    },
+    {
+      "sku_key": "INTEL|CORE_I3_10100F|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 467.10777232033826,
+      "pred_venta_med": 1775.4529688714415,
+      "roi_pred_pct": 280.0949318509417,
+      "roi_real_pct": 309.1133728027344,
+      "n_compra": 17,
+      "n_venta": 51
+    },
+    {
+      "sku_key": "INTEL|CORE_I5_10500|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 754.290470723068,
+      "pred_venta_med": 2816.1928663810627,
+      "roi_pred_pct": 273.35654839725623,
+      "roi_real_pct": 287.11492919921875,
+      "n_compra": 19,
+      "n_venta": 15
+    },
+    {
+      "sku_key": "NVIDIA|A400|GPU",
+      "hw_cat": "gpu",
+      "pred_compra_med": 3373.2234717594356,
+      "pred_venta_med": 11985.649811493047,
+      "roi_pred_pct": 255.31739630761746,
+      "roi_real_pct": 253.3538055419922,
+      "n_compra": 42,
+      "n_venta": 138
+    },
+    {
+      "sku_key": "INTEL|CORE_I7_14700F|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 510.9163254820298,
+      "pred_venta_med": 1779.5379444718026,
+      "roi_pred_pct": 248.30320655596148,
+      "roi_real_pct": 247.20455932617188,
+      "n_compra": 9,
+      "n_venta": 241
+    },
+    {
+      "sku_key": "WD|SN3000|SSD",
+      "hw_cat": "ssd",
+      "pred_compra_med": 339.2321778700885,
+      "pred_venta_med": 1175.7629279422035,
+      "roi_pred_pct": 246.5953422592095,
+      "roi_real_pct": 241.61428833007812,
+      "n_compra": 71,
+      "n_venta": 208
+    },
+    {
+      "sku_key": "INTEL|CORE_I7_12700K|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 491.0382614583443,
+      "pred_venta_med": 1690.112041025895,
+      "roi_pred_pct": 244.19151697189494,
+      "roi_real_pct": 255.95452880859375,
+      "n_compra": 51,
+      "n_venta": 78
+    },
+    {
+      "sku_key": "NVIDIA|RTX_3080|GPU",
+      "hw_cat": "gpu",
+      "pred_compra_med": 1237.269059878011,
+      "pred_venta_med": 4245.936010711022,
+      "roi_pred_pct": 243.16998205141024,
+      "roi_real_pct": 211.79486083984375,
+      "n_compra": 17,
+      "n_venta": 132
+    },
+    {
+      "sku_key": "TEAMGROUP|NV5000|SSD",
+      "hw_cat": "ssd",
+      "pred_compra_med": 306.3785883675552,
+      "pred_venta_med": 970.0105305144903,
+      "roi_pred_pct": 216.6051961016255,
+      "roi_real_pct": 220.2374725341797,
+      "n_compra": 43,
+      "n_venta": 96
+    }
+  ]
+}

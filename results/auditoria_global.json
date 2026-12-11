@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-11T10:07:27.416121",
+  "n_ok": 16,
+  "n_warn": 7,
+  "n_error": 1,
+  "ok": [
+    "MASTER FULL existe (3.20 GB)",
+    "features_v2/train_fe.parquet — 1,529,020 filas",
+    "features_v2/val_fe.parquet — 3,675,336 filas",
+    "features_v2/test_fe.parquet — 2,257,647 filas",
+    "Modelos v32 presentes: 16/16",
+    "Reporte v32 existe — 10 categorías",
+    "  cpu/compra TEST: WMAPE=2.24% R²=0.9445",
+    "  cpu/venta TEST: WMAPE=4.36% R²=0.9300",
+    "  gpu/compra TEST: WMAPE=3.84% R²=0.8589",
+    "  gpu/venta TEST: WMAPE=7.36% R²=0.6276",
+    "  ram/compra TEST: WMAPE=2.19% R²=0.9819",
+    "  ram/venta TEST: WMAPE=8.97% R²=0.7663",
+    "  ssd/compra TEST: WMAPE=1.70% R²=0.9989",
+    "  motherboard/compra TEST: WMAPE=0.92% R²=0.9777",
+    "  motherboard/venta TEST: WMAPE=2.70% R²=0.9851",
+    "ROI FINAL: 40 SKUs | corr=0.998 | ROI_med=57.6%"
+  ],
+  "warnings": [
+    "  ssd/venta TEST: WMAPE=8.90% R²=0.4401",
+    "MCP sin referencia de split — verificar manualmente",
+    "MCP sin referencia de split — verificar manualmente",
+    "MCP sin referencia de split — verificar manualmente",
+    "NSGA-III sin referencia de ROI — verificar manualmente",
+    "NSGA-III sin referencia de ROI — verificar manualmente",
+    "NSGA-III sin referencia de ROI — verificar manualmente"
+  ],
+  "errors": [
+    "LEAKAGE DETECTADO: max_train=2026-10-15 min_val=2026-10-16"
+  ],
+  "plan_accion": [
+    {
+      "oe": "OE3",
+      "nombre": "MCP Conformal Prediction",
+      "accion": "Recalibrar con residuos de modelos v32"
+    },
+    {
+      "oe": "OE5",
+      "nombre": "NSGA-III Optimización",
+      "accion": "Actualizar con ROI FINAL (40 SKUs validados)"
+    }
+  ]
+}

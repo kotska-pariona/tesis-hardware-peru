@@ -1,0 +1,285 @@
+{
+  "version": "mcp_v32",
+  "timestamp": "2026-12-11T10:13:35.957501",
+  "descripcion": "Mondrian CP calibrado con VAL (oct16-nov15), evaluado en TEST (nov16-dic10)",
+  "alpha": 0.05,
+  "objetivo_cobertura": 0.95,
+  "modelos_base": "LightGBM v32 por hw_category",
+  "score_function": "|y - ŷ| / max(y, 1)  (error relativo absoluto)",
+  "estratos_mondrian": {
+    "S1": [
+      0,
+      300
+    ],
+    "S2": [
+      300,
+      800
+    ],
+    "S3": [
+      800,
+      2000
+    ],
+    "S4": [
+      2000,
+      5000
+    ]
+  },
+  "n_calibracion": 817268,
+  "n_test": 483926,
+  "cobertura_global_test": 0.935686,
+  "cumple_objetivo": false,
+  "mape_test": 43.6049,
+  "cobertura_por_categoria": {
+    "cpu": 0.939581,
+    "gpu": 0.95891,
+    "laptop": 0.935882,
+    "monitor": 0.934419,
+    "motherboard": 0.932387,
+    "psu": 0.94782,
+    "ram": 0.959503,
+    "ssd": 0.890522
+  },
+  "quantiles_mondrian": {
+    "cpu|S1": {
+      "q_hat": 2.5870161150558264,
+      "n_cal": 5001,
+      "q_level": 0.9502,
+      "score_median": 0.1874551161498753
+    },
+    "cpu|S2": {
+      "q_hat": 0.19123366781243556,
+      "n_cal": 7289,
+      "q_level": 0.9502,
+      "score_median": 0.05114312382322357
+    },
+    "cpu|S3": {
+      "q_hat": 0.19262492478881,
+      "n_cal": 38109,
+      "q_level": 0.95,
+      "score_median": 0.08678540244875685
+    },
+    "cpu|S4": {
+      "q_hat": 0.1373394706777656,
+      "n_cal": 79595,
+      "q_level": 0.95,
+      "score_median": 0.08242902628207284
+    },
+    "cpu|S5": {
+      "q_hat": 0.3287601833310601,
+      "n_cal": 14765,
+      "q_level": 0.9501,
+      "score_median": 0.055445302543868244
+    },
+    "gpu|S1": {
+      "q_hat": 60.68099468851757,
+      "n_cal": 1227,
+      "q_level": 0.9511,
+      "score_median": 12.356495635871235
+    },
+    "gpu|S2": {
+      "q_hat": 8.108498087855201,
+      "n_cal": 3071,
+      "q_level": 0.9505,
+      "score_median": 5.602541381686291
+    },
+    "gpu|S3": {
+      "q_hat": 2.743764690031413,
+      "n_cal": 11138,
+      "q_level": 0.9502,
+      "score_median": 1.3036258212286624
+    },
+    "gpu|S4": {
+      "q_hat": 0.5964919100084068,
+      "n_cal": 47569,
+      "q_level": 0.95,
+      "score_median": 0.43379703826315386
+    },
+    "gpu|S5": {
+      "q_hat": 0.2369937406387422,
+      "n_cal": 56183,
+      "q_level": 0.95,
+      "score_median": 0.1386987259893557
+    },
+    "laptop|S1": {
+      "q_hat": 2.680603733661417,
+      "n_cal": 17757,
+      "q_level": 0.9501,
+      "score_median": 0.19212501757282352
+    },
+    "laptop|S2": {
+      "q_hat": 0.4152138783451372,
+      "n_cal": 10122,
+      "q_level": 0.9501,
+      "score_median": 0.2607754496159593
+    },
+    "laptop|S3": {
+      "q_hat": 0.3344260901420469,
+      "n_cal": 11186,
+      "q_level": 0.9501,
+      "score_median": 0.2036413718006769
+    },
+    "laptop|S4": {
+      "q_hat": 0.17812559196279984,
+      "n_cal": 16416,
+      "q_level": 0.9501,
+      "score_median": 0.07638076079133639
+    },
+    "laptop|S5": {
+      "q_hat": 0.1196704490871698,
+      "n_cal": 5379,
+      "q_level": 0.9502,
+      "score_median": 0.07542100851867464
+    },
+    "monitor|S1": {
+      "q_hat": 0.7133647109988837,
+      "n_cal": 24453,
+      "q_level": 0.9501,
+      "score_median": 0.5014576671740176
+    },
+    "monitor|S2": {
+      "q_hat": 0.2306503019956979,
+      "n_cal": 49210,
+      "q_level": 0.95,
+      "score_median": 0.02036510465051491
+    },
+    "monitor|S3": {
+      "q_hat": 0.032195215805265395,
+      "n_cal": 54351,
+      "q_level": 0.95,
+      "score_median": 0.008546741082953675
+    },
+    "monitor|S4": {
+      "q_hat": 0.03580570432300597,
+      "n_cal": 33774,
+      "q_level": 0.9501,
+      "score_median": 0.010838676919209816
+    },
+    "monitor|S5": {
+      "q_hat": 0.1386527068944315,
+      "n_cal": 11158,
+      "q_level": 0.9502,
+      "score_median": 0.027487274899969178
+    },
+    "motherboard|S1": {
+      "q_hat": 0.5060313971216885,
+      "n_cal": 83,
+      "q_level": 0.9639,
+      "score_median": 0.1790568476386339
+    },
+    "motherboard|S2": {
+      "q_hat": 0.16014120415855582,
+      "n_cal": 2474,
+      "q_level": 0.9507,
+      "score_median": 0.08812722789807217
+    },
+    "motherboard|S3": {
+      "q_hat": 0.16000797736762165,
+      "n_cal": 7474,
+      "q_level": 0.9502,
+      "score_median": 0.09243447906581924
+    },
+    "motherboard|S4": {
+      "q_hat": 0.16132866450665875,
+      "n_cal": 233,
+      "q_level": 0.9571,
+      "score_median": 0.10472110622657609
+    },
+    "psu|S1": {
+      "q_hat": 3.4333940279873425,
+      "n_cal": 17554,
+      "q_level": 0.9501,
+      "score_median": 1.1965789266196476
+    },
+    "psu|S2": {
+      "q_hat": 0.5180942648417144,
+      "n_cal": 10989,
+      "q_level": 0.9501,
+      "score_median": 0.292821359934138
+    },
+    "psu|S3": {
+      "q_hat": 0.1256941411491872,
+      "n_cal": 10027,
+      "q_level": 0.9501,
+      "score_median": 0.05093857419174716
+    },
+    "psu|S4": {
+      "q_hat": 0.09725028736414429,
+      "n_cal": 13829,
+      "q_level": 0.9501,
+      "score_median": 0.031137747667925538
+    },
+    "psu|S5": {
+      "q_hat": 0.2527854223935663,
+      "n_cal": 4000,
+      "q_level": 0.9502,
+      "score_median": 0.10336494728637106
+    },
+    "ram|S1": {
+      "q_hat": 14.961774931832458,
+      "n_cal": 5507,
+      "q_level": 0.9502,
+      "score_median": 8.921527857751792
+    },
+    "ram|S2": {
+      "q_hat": 3.7001517083121493,
+      "n_cal": 27920,
+      "q_level": 0.95,
+      "score_median": 2.1880008785178853
+    },
+    "ram|S3": {
+      "q_hat": 1.438815249145983,
+      "n_cal": 40181,
+      "q_level": 0.95,
+      "score_median": 0.9341447369960569
+    },
+    "ram|S4": {
+      "q_hat": 0.5764458771641796,
+      "n_cal": 25127,
+      "q_level": 0.9501,
+      "score_median": 0.3252669879338062
+    },
+    "ram|S5": {
+      "q_hat": 0.17009374502999072,
+      "n_cal": 12845,
+      "q_level": 0.9501,
+      "score_median": 0.06818071637026812
+    },
+    "ssd|S1": {
+      "q_hat": 2.84633177058009,
+      "n_cal": 11505,
+      "q_level": 0.9501,
+      "score_median": 0.932410174976842
+    },
+    "ssd|S2": {
+      "q_hat": 0.4595988846708088,
+      "n_cal": 24338,
+      "q_level": 0.9501,
+      "score_median": 0.09241911467889105
+    },
+    "ssd|S3": {
+      "q_hat": 0.09980109218134733,
+      "n_cal": 24094,
+      "q_level": 0.9501,
+      "score_median": 0.01171671414231547
+    },
+    "ssd|S4": {
+      "q_hat": 0.21618478853811743,
+      "n_cal": 43507,
+      "q_level": 0.95,
+      "score_median": 0.1859348514628801
+    },
+    "ssd|S5": {
+      "q_hat": 0.21173246676201185,
+      "n_cal": 37828,
+      "q_level": 0.95,
+      "score_median": 0.15266594556137245
+    }
+  },
+  "roi_final": {
+    "n_skus": 39,
+    "roi_mediano": 57.46575891490133,
+    "skus_excluidos_paso1": [
+      "INTEL|CORE_I5_6500T|CPU"
+    ]
+  }
+}

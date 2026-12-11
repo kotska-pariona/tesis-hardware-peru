@@ -1,0 +1,112 @@
+{
+  "experimento": "Ablation Study HDS-ROI",
+  "fecha": "2026-12-11T00:50:28.303242",
+  "metricas_finales": {
+    "lgbm_v28_wmape_test": 11.1517,
+    "lgbm_v28_r2_test": 0.6116,
+    "lgbm_v26_wmape_test": 13.9889,
+    "mejora_wmape_pp": 2.8372,
+    "mcp_cobertura_global": null,
+    "backtest_roi_buy_pct": 126.79
+  },
+  "componentes": {
+    "A_prediccion": {
+      "baseline": {
+        "modelo": "lgbm_v12",
+        "wmape": 19.92,
+        "features": 28
+      },
+      "v26": {
+        "modelo": "lgbm_v26",
+        "wmape": 13.9889,
+        "features": 57
+      },
+      "v28": {
+        "modelo": "lgbm_v28",
+        "wmape": 11.1517,
+        "features": 23,
+        "nota": "23 features disponibles (57 specs no en MASTER raw)"
+      },
+      "mejora_v12_v28_pp": 8.7683
+    },
+    "B_mcp": {
+      "global_alpha07": {
+        "cobertura": 0.9333
+      },
+      "mondrian_hw_type": {
+        "cobertura": null,
+        "cumple_93_97": null
+      }
+    },
+    "C_obsolescencia": {
+      "bert_base": {
+        "f1_macro": 0.9921
+      },
+      "e5_large": {
+        "f1_macro": 0.9966,
+        "mejora_pp": 0.0045
+      }
+    },
+    "D_portafolio": {
+      "sin_scpo": {
+        "hv": 0.9031,
+        "rj_medio": 0.4904
+      },
+      "con_scpo": {
+        "rj_medio": 0.1465,
+        "reduccion_riesgo_pct": 70.1
+      }
+    },
+    "E_decision_engine": {
+      "backtest_roi_buy_pct": 126.79,
+      "cumple_30pct": true,
+      "consistency_he7": 0.4333,
+      "nota": "ROI backtest alto pero basado en precios reales observados, no predicciones"
+    }
+  },
+  "tabla_resumen": [
+    {
+      "componente": "Predicción precio (WMAPE)",
+      "baseline": "19.92%",
+      "propuesto": "11.1517%",
+      "mejora": "+2.84pp",
+      "estado": "✅"
+    },
+    {
+      "componente": "MCP cobertura",
+      "baseline": "93.33%",
+      "propuesto": "N/A",
+      "mejora": "Mondrian",
+      "estado": "⚠️"
+    },
+    {
+      "componente": "Obsolescencia F1_macro",
+      "baseline": "0.9921",
+      "propuesto": "0.9966",
+      "mejora": "+0.45pp",
+      "estado": "✅"
+    },
+    {
+      "componente": "Riesgo portafolio (rj)",
+      "baseline": "0.4904",
+      "propuesto": "0.1465",
+      "mejora": "-70.1%",
+      "estado": "✅"
+    },
+    {
+      "componente": "Decision Engine ROI",
+      "baseline": "N/A",
+      "propuesto": "126.8%",
+      "mejora": "backtest real",
+      "estado": "✅"
+    }
+  ],
+  "reportes_incorporados": [
+    "split_temporal_report",
+    "feature_engineering_report",
+    "reporte_v28",
+    "chronos_benchmark_real",
+    "mcp_recalibrado_temporal",
+    "backtest_decision_engine"
+  ]
+}

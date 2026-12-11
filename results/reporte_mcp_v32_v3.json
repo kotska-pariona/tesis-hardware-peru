@@ -1,0 +1,468 @@
+{
+  "version": "mcp_v32_v3",
+  "timestamp": "2026-12-11T10:36:38.709520",
+  "descripcion": "Mondrian CP con score winsorizado (p99) y corrección de tamaño finito (Angelopoulos & Bates 2022). Calibración: VAL (oct16-nov15). Evaluación: TEST completo (nov16-dic10).",
+  "alpha": 0.05,
+  "objetivo_cobertura": 0.95,
+  "winsorize_p": 0.99,
+  "n_min_cal_por_celda": 100,
+  "calibracion": {
+    "conjunto": "VAL (oct16-nov15)",
+    "n_total": 817268,
+    "n_estratos": 39
+  },
+  "evaluacion_test": {
+    "conjunto": "TEST completo (nov16-dic10)",
+    "n_total": 483926,
+    "cobertura_global": 0.94736,
+    "cumple_objetivo": false,
+    "por_categoria": {
+      "cpu": {
+        "cobertura": 0.952695,
+        "cumple": true,
+        "n": 84261
+      },
+      "gpu": {
+        "cobertura": 0.937997,
+        "cumple": false,
+        "n": 69481
+      },
+      "laptop": {
+        "cobertura": 0.935882,
+        "cumple": false,
+        "n": 33563
+      },
+      "monitor": {
+        "cobertura": 0.95411,
+        "cumple": true,
+        "n": 92939
+      },
+      "motherboard": {
+        "cobertura": 0.925175,
+        "cumple": false,
+        "n": 4437
+      },
+      "psu": {
+        "cobertura": 0.94729,
+        "cumple": false,
+        "n": 30203
+      },
+      "ram": {
+        "cobertura": 0.948622,
+        "cumple": false,
+        "n": 79042
+      },
+      "ssd": {
+        "cobertura": 0.946911,
+        "cumple": false,
+        "n": 90000
+      }
+    }
+  },
+  "detalles_por_estrato": [
+    {
+      "hw_cat": "cpu",
+      "estrato": "S1",
+      "n_cal": 5001,
+      "n_test": 3190,
+      "q_hat": 0.684487,
+      "cobertura": 1.0,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "cpu",
+      "estrato": "S2",
+      "n_cal": 7289,
+      "n_test": 4801,
+      "q_hat": 0.241629,
+      "cobertura": 0.958342,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "cpu",
+      "estrato": "S3",
+      "n_cal": 38109,
+      "n_test": 21680,
+      "q_hat": 0.113936,
+      "cobertura": 0.935332,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "cpu",
+      "estrato": "S4",
+      "n_cal": 79595,
+      "n_test": 44784,
+      "q_hat": 0.119433,
+      "cobertura": 0.952349,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "cpu",
+      "estrato": "S5",
+      "n_cal": 14765,
+      "n_test": 9806,
+      "q_hat": 0.320608,
+      "cobertura": 0.974505,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "gpu",
+      "estrato": "S1",
+      "n_cal": 1227,
+      "n_test": 806,
+      "q_hat": 7.305557,
+      "cobertura": 1.0,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "gpu",
+      "estrato": "S2",
+      "n_cal": 3071,
+      "n_test": 1845,
+      "q_hat": 7.305557,
+      "cobertura": 1.0,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "gpu",
+      "estrato": "S3",
+      "n_cal": 11138,
+      "n_test": 4738,
+      "q_hat": 3.752556,
+      "cobertura": 0.923174,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "gpu",
+      "estrato": "S4",
+      "n_cal": 47569,
+      "n_test": 25067,
+      "q_hat": 1.28822,
+      "cobertura": 0.958032,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "gpu",
+      "estrato": "S5",
+      "n_cal": 56183,
+      "n_test": 37025,
+      "q_hat": 0.337893,
+      "cobertura": 0.921891,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "laptop",
+      "estrato": "S1",
+      "n_cal": 17757,
+      "n_test": 9709,
+      "q_hat": 2.680604,
+      "cobertura": 0.940777,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "laptop",
+      "estrato": "S2",
+      "n_cal": 10122,
+      "n_test": 5648,
+      "q_hat": 0.415214,
+      "cobertura": 0.959101,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "laptop",
+      "estrato": "S3",
+      "n_cal": 11186,
+      "n_test": 5787,
+      "q_hat": 0.334426,
+      "cobertura": 0.923968,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "laptop",
+      "estrato": "S4",
+      "n_cal": 16416,
+      "n_test": 9283,
+      "q_hat": 0.178126,
+      "cobertura": 0.940106,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "laptop",
+      "estrato": "S5",
+      "n_cal": 5379,
+      "n_test": 3136,
+      "q_hat": 0.11967,
+      "cobertura": 0.888393,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "monitor",
+      "estrato": "S1",
+      "n_cal": 24453,
+      "n_test": 12164,
+      "q_hat": 1.041166,
+      "cobertura": 1.0,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "monitor",
+      "estrato": "S2",
+      "n_cal": 49210,
+      "n_test": 27696,
+      "q_hat": 0.136754,
+      "cobertura": 0.968588,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "monitor",
+      "estrato": "S3",
+      "n_cal": 54351,
+      "n_test": 28809,
+      "q_hat": 0.065251,
+      "cobertura": 0.951821,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "monitor",
+      "estrato": "S4",
+      "n_cal": 33774,
+      "n_test": 17726,
+      "q_hat": 0.06099,
+      "cobertura": 0.919271,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "monitor",
+      "estrato": "S5",
+      "n_cal": 11158,
+      "n_test": 6544,
+      "q_hat": 0.143244,
+      "cobertura": 0.91198,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "motherboard",
+      "estrato": "S1",
+      "n_cal": 83,
+      "n_test": 28,
+      "q_hat": 0.152743,
+      "cobertura": 0.0,
+      "cumple": false,
+      "fuente": "fallback_cat"
+    },
+    {
+      "hw_cat": "motherboard",
+      "estrato": "S2",
+      "n_cal": 2474,
+      "n_test": 1289,
+      "q_hat": 0.170924,
+      "cobertura": 0.8782,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "motherboard",
+      "estrato": "S3",
+      "n_cal": 7474,
+      "n_test": 3051,
+      "q_hat": 0.137865,
+      "cobertura": 0.951819,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "motherboard",
+      "estrato": "S4",
+      "n_cal": 233,
+      "n_test": 69,
+      "q_hat": 0.123954,
+      "cobertura": 1.0,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "psu",
+      "estrato": "S1",
+      "n_cal": 17554,
+      "n_test": 9100,
+      "q_hat": 2.579695,
+      "cobertura": 0.95011,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "psu",
+      "estrato": "S2",
+      "n_cal": 10989,
+      "n_test": 6742,
+      "q_hat": 0.532791,
+      "cobertura": 0.952981,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "psu",
+      "estrato": "S3",
+      "n_cal": 10027,
+      "n_test": 5161,
+      "q_hat": 0.143221,
+      "cobertura": 0.946134,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "psu",
+      "estrato": "S4",
+      "n_cal": 13829,
+      "n_test": 7170,
+      "q_hat": 0.108025,
+      "cobertura": 0.954393,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "psu",
+      "estrato": "S5",
+      "n_cal": 4000,
+      "n_test": 2030,
+      "q_hat": 0.230918,
+      "cobertura": 0.893596,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "ram",
+      "estrato": "S1",
+      "n_cal": 5507,
+      "n_test": 3379,
+      "q_hat": 0.538188,
+      "cobertura": 1.0,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "ram",
+      "estrato": "S2",
+      "n_cal": 27920,
+      "n_test": 16925,
+      "q_hat": 0.100379,
+      "cobertura": 0.956691,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "ram",
+      "estrato": "S3",
+      "n_cal": 40181,
+      "n_test": 24425,
+      "q_hat": 0.075288,
+      "cobertura": 0.917707,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "ram",
+      "estrato": "S4",
+      "n_cal": 25127,
+      "n_test": 19534,
+      "q_hat": 0.131629,
+      "cobertura": 0.959251,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "ram",
+      "estrato": "S5",
+      "n_cal": 12845,
+      "n_test": 14779,
+      "q_hat": 0.228472,
+      "cobertura": 0.96468,
+      "cumple": true,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "ssd",
+      "estrato": "S1",
+      "n_cal": 11505,
+      "n_test": 7014,
+      "q_hat": 0.542993,
+      "cobertura": 0.947391,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "ssd",
+      "estrato": "S2",
+      "n_cal": 24338,
+      "n_test": 15373,
+      "q_hat": 0.171681,
+      "cobertura": 0.949782,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "ssd",
+      "estrato": "S3",
+      "n_cal": 24094,
+      "n_test": 12508,
+      "q_hat": 0.161494,
+      "cobertura": 0.924129,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "ssd",
+      "estrato": "S4",
+      "n_cal": 43507,
+      "n_test": 33531,
+      "q_hat": 0.211748,
+      "cobertura": 0.948466,
+      "cumple": false,
+      "fuente": "mondrian"
+    },
+    {
+      "hw_cat": "ssd",
+      "estrato": "S5",
+      "n_cal": 37828,
+      "n_test": 21574,
+      "q_hat": 0.215378,
+      "cobertura": 0.955502,
+      "cumple": true,
+      "fuente": "mondrian"
+    }
+  ],
+  "historial_versiones": {
+    "v1_val_only": {
+      "cobertura_test": 0.9357,
+      "cumple": false
+    },
+    "v2_pool_val_testA": {
+      "cobertura_testB": 0.9382,
+      "cumple": false
+    },
+    "v3_winsorizado": {
+      "cobertura_test": 0.94736,
+      "cumple": false
+    }
+  }
+}

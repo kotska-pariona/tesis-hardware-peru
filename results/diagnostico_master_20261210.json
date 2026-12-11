@@ -1,0 +1,176 @@
+{
+  "timestamp": "2026-12-10T23:55:01.719699",
+  "total_filas": 5259627,
+  "rango_temporal": {
+    "inicio": "2026-07-10 23:02:50.317370+00:00",
+    "fin": "2026-11-12 15:08:08.769741+00:00",
+    "dias": 124
+  },
+  "completitud_criticas": {
+    "source": 93.76,
+    "batch_id": 93.76,
+    "title": 93.76,
+    "price_usd": 92.38,
+    "timestamp": 82.05,
+    "url": 97.71
+  },
+  "fuentes": {
+    "ebay_usa": 2518017,
+    "falabella_pe": 1450798,
+    "coolbox_pe": 620587,
+    "amazon_usa": 188157,
+    "aliexpress": 67719,
+    "hiraoka_pe": 28434,
+    "newegg_usa": 22697,
+    "falabella": 19685,
+    "ripley_pe": 14568,
+    "hiraoka": 499,
+    "pcpartpicker_current": 86,
+    "ASUS": 31,
+    "SAMSUNG": 28,
+    "LENOVO": 25,
+    "EPSON": 24,
+    "HP": 22,
+    "KINGSTON": 20,
+    "GENÉRICO": 17,
+    "APPLE": 10,
+    "CANON": 9
+  },
+  "splits_encontrados": {
+    "data/splits/train": {
+      "size_mb": 258.3,
+      "cols": [
+        "batch_id",
+        "timestamp",
+        "source",
+        "category",
+        "sku",
+        "brand",
+        "title",
+        "price_pen",
+        "price_orig_pen",
+        "price_usd"
+      ]
+    },
+    "data/features/train": {
+      "size_mb": 305.6,
+      "cols": [
+        "batch_id",
+        "timestamp",
+        "source",
+        "category",
+        "sku",
+        "brand",
+        "title",
+        "price_pen",
+        "price_orig_pen",
+        "price_usd"
+      ]
+    },
+    "data/processed_v27b/train": {
+      "size_mb": 162.5,
+      "cols": [
+        "hw_type_enc",
+        "brand_enc",
+        "source_enc",
+        "discount_pct",
+        "has_discount",
+        "rating",
+        "log_reviews",
+        "is_hiraoka",
+        "has_orig_price",
+        "markup_ratio"
+      ]
+    },
+    "data/splits/val": {
+      "size_mb": 42.9,
+      "cols": [
+        "batch_id",
+        "timestamp",
+        "source",
+        "category",
+        "sku",
+        "brand",
+        "title",
+        "price_pen",
+        "price_orig_pen",
+        "price_usd"
+      ]
+    },
+    "data/features/val": {
+      "size_mb": 51.9,
+      "cols": [
+        "batch_id",
+        "timestamp",
+        "source",
+        "category",
+        "sku",
+        "brand",
+        "title",
+        "price_pen",
+        "price_orig_pen",
+        "price_usd"
+      ]
+    },
+    "data/processed_v27b/val": {
+      "size_mb": 26.5,
+      "cols": [
+        "hw_type_enc",
+        "brand_enc",
+        "source_enc",
+        "discount_pct",
+        "has_discount",
+        "rating",
+        "log_reviews",
+        "is_hiraoka",
+        "has_orig_price",
+        "markup_ratio"
+      ]
+    },
+    "data/splits/test": {
+      "size_mb": 52.0,
+      "cols": [
+        "batch_id",
+        "timestamp",
+        "source",
+        "category",
+        "sku",
+        "brand",
+        "title",
+        "price_pen",
+        "price_orig_pen",
+        "price_usd"
+      ]
+    },
+    "data/features/test": {
+      "size_mb": 62.4,
+      "cols": [
+        "batch_id",
+        "timestamp",
+        "source",
+        "category",
+        "sku",
+        "brand",
+        "title",
+        "price_pen",
+        "price_orig_pen",
+        "price_usd"
+      ]
+    },
+    "data/processed_v27b/test": {
+      "size_mb": 32.3,
+      "cols": [
+        "hw_type_enc",
+        "brand_enc",
+        "source_enc",
+        "discount_pct",
+        "has_discount",
+        "rating",
+        "log_reviews",
+        "is_hiraoka",
+        "has_orig_price",
+        "markup_ratio"
+      ]
+    }
+  }
+}

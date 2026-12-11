@@ -1,0 +1,134 @@
+{
+  "timestamp": "2026-12-11T09:02:20.661971",
+  "splits": {
+    "train": {
+      "n_rows": 1035339,
+      "n_sku_unique": 15421,
+      "brand_coverage_pct": 57.61330346871895,
+      "series_coverage_pct": 80.29022378177582,
+      "top_10_skus": {
+        "UNKNOWN|UNKNOWN_SERIES|STD": 92512,
+        "UNKNOWN|UNKNOWN_SERIES|GAMING": 54095,
+        "UNKNOWN|UNKNOWN_SERIES|PRO": 11623,
+        "NVIDIA|5070|GAMING": 7090,
+        "AMD|RYZEN_5_7600X|STD": 6488,
+        "UNKNOWN|G900|GAMING": 6140,
+        "INTEL|Z790|GAMING": 6001,
+        "NVIDIA|5070|OC": 5680,
+        "UNKNOWN|NVME|1TB": 4645,
+        "INTEL|Z790|STD": 4546
+      },
+      "top_10_brands": {
+        "Unknown": 438846,
+        "Intel": 96576,
+        "NVIDIA": 90859,
+        "AMD": 77176,
+        "GIGABYTE": 58875,
+        "ASUS": 49111,
+        "MSI": 31455,
+        "Corsair": 22195,
+        "Samsung": 20839,
+        "SK Hynix": 15077
+      },
+      "hw_category_dist": {
+        "other": 268455,
+        "ram": 239371,
+        "gpu": 173638,
+        "cpu": 86923,
+        "monitor": 69554,
+        "motherboard": 55775,
+        "psu": 51106,
+        "ssd": 44832,
+        "cooler": 21722,
+        "laptop": 21054,
+        "hdd": 2909
+      }
+    },
+    "val": {
+      "n_rows": 267998,
+      "n_sku_unique": 7784,
+      "brand_coverage_pct": 50.85560340002537,
+      "series_coverage_pct": 79.01700758960888,
+      "top_10_skus": {
+        "UNKNOWN|UNKNOWN_SERIES|STD": 29521,
+        "UNKNOWN|UNKNOWN_SERIES|GAMING": 14099,
+        "UNKNOWN|UNKNOWN_SERIES|PRO": 2851,
+        "UNKNOWN|UHD|STD": 2343,
+        "AMD|RYZEN_5_7600X|STD": 1897,
+        "UNKNOWN|NVME|1TB": 1724,
+        "UNKNOWN|QLED|STD": 1619,
+        "INTEL|Z790|GAMING": 1522,
+        "NVIDIA|5070|GAMING": 1465,
+        "INTEL|Z790|STD": 1180
+      },
+      "top_10_brands": {
+        "Unknown": 131706,
+        "Intel": 24538,
+        "AMD": 20079,
+        "NVIDIA": 16104,
+        "GIGABYTE": 12895,
+        "ASUS": 10850,
+        "Corsair": 6221,
+        "MSI": 6089,
+        "Samsung": 4124,
+        "Lenovo": 3806
+      },
+      "hw_category_dist": {
+        "other": 71548,
+        "ram": 61391,
+        "gpu": 34111,
+        "monitor": 28385,
+        "cpu": 23871,
+        "motherboard": 13082,
+        "psu": 12784,
+        "ssd": 12111,
+        "laptop": 5308,
+        "cooler": 5032,
+        "hdd": 375
+      }
+    },
+    "test": {
+      "n_rows": 2938613,
+      "n_sku_unique": 16211,
+      "brand_coverage_pct": 55.29227564160371,
+      "series_coverage_pct": 81.71828001849852,
+      "top_10_skus": {
+        "UNKNOWN|UNKNOWN_SERIES|STD": 253339,
+        "UNKNOWN|UNKNOWN_SERIES|GAMING": 157902,
+        "UNKNOWN|UNKNOWN_SERIES|PRO": 24672,
+        "UNKNOWN|UHD|STD": 24041,
+        "AMD|RYZEN_5_7600X|STD": 21085,
+        "INTEL|Z790|GAMING": 17689,
+        "UNKNOWN|NVME|1TB": 16411,
+        "NVIDIA|5070|GAMING": 15437,
+        "UNKNOWN|QLED|STD": 15294,
+        "INTEL|Z790|STD": 14489
+      },
+      "top_10_brands": {
+        "Unknown": 1313787,
+        "Intel": 287176,
+        "AMD": 228059,
+        "NVIDIA": 182063,
+        "GIGABYTE": 151715,
+        "ASUS": 136203,
+        "MSI": 84563,
+        "Corsair": 74466,
+        "Lenovo": 50094,
+        "Samsung": 47398
+      },
+      "hw_category_dist": {
+        "ram": 731175,
+        "other": 683006,
+        "gpu": 390069,
+        "monitor": 304745,
+        "cpu": 263324,
+        "psu": 158665,
+        "motherboard": 150773,
+        "ssd": 134536,
+        "laptop": 61738,
+        "cooler": 57921,
+        "hdd": 2661
+      }
+    }
+  }
+}

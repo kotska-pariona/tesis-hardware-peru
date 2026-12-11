@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-11T09:01:03.612433",
+  "split_v3": {
+    "train_end": "2026-10-15 23:59:59+00:00",
+    "val_end": "2026-11-15 23:59:59+00:00"
+  },
+  "counts": {
+    "train": 1529020,
+    "val": 3675336,
+    "test": 2257647,
+    "total": 7462003
+  },
+  "ratios": {
+    "train_pct": 20.5,
+    "val_pct": 49.3,
+    "test_pct": 30.3
+  },
+  "sources_train": {
+    "ebay_usa": 861929,
+    "falabella_pe": 495986,
+    "amazon_usa": 70428,
+    "coolbox_pe": 44639,
+    "falabella": 19685,
+    "newegg_usa": 15087,
+    "hiraoka_pe": 9778,
+    "aliexpress": 7942,
+    "ripley_pe": 3040,
+    "hiraoka": 499,
+    "exchangerate_api": 7
+  },
+  "sources_val": {
+    "ebay_usa": 1801852,
+    "falabella_pe": 1017415,
+    "coolbox_pe": 626528,
+    "amazon_usa": 128151,
+    "aliexpress": 65692,
+    "hiraoka_pe": 19665,
+    "newegg": 11080,
+    "ripley_pe": 4953
+  },
+  "sources_test": {
+    "ebay_usa": 936547,
+    "falabella_pe": 605332,
+    "coolbox_pe": 348411,
+    "newegg": 239729,
+    "amazon_usa": 80485,
+    "aliexpress": 37443,
+    "hiraoka_pe": 9700
+  }
+}

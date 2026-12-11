@@ -1,0 +1,1301 @@
+{
+  "titulo": "Auditoría de Hipótesis HDS-ROI v6.2",
+  "autor": "Kotska Rony Pariona Martinez (20247327D)",
+  "timestamp": "20261210_180353",
+  "objetivos": [
+    {
+      "id": "OE1",
+      "nombre": "Pipeline ETL robusto (9 fuentes)",
+      "checks": [
+        {
+          "label": "MASTER CSV existe",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Completeness ≥ 95.0% (obtenido: 27.70%)",
+          "status": "FAIL",
+          "pass": false
+        },
+        {
+          "label": "Fuentes de datos ≥6 encontradas (7/7)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "AliExpress clean CSV existe",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Split report (anti-leakage) existe",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "MICE imputer guardado",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Agent log activo (4860 líneas)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Batches raw suficientes (1337 CSVs)",
+          "status": "PASS",
+          "pass": true
+        }
+      ],
+      "metricas": {
+        "completeness_muestra_pct": 27.7,
+        "fuentes_encontradas": [
+          "competencia",
+          "coolbox_pe",
+          "ebay",
+          "importacion",
+          "local",
+          "newegg",
+          "ripley_pe"
+        ],
+        "fuentes_esperadas": [
+          "ebay",
+          "local",
+          "coolbox_pe",
+          "newegg",
+          "ripley_pe",
+          "competencia",
+          "importacion"
+        ],
+        "n_fuentes_encontradas": 7,
+        "split_report": {
+          "batch_id": "20261003_014058",
+          "timestamp": "2026-10-03T01:40:58.600763+00:00",
+          "input_file": "data\\raw\\MASTER_hardware_peru.csv",
+          "proporciones_objetivo": {
+            "train": 0.75,
+            "val": 0.125,
+            "test": 0.125
+          },
+          "proporciones_reales": {
+            "train": 0.7322,
+            "val": 0.121,
+            "test": 0.1468
+          },
+          "cortes": {
+            "train_end": "2026-08-18",
+            "val_end": "2026-08-22"
+          },
+          "tamanos": {
+            "train": 647941,
+            "val": 107107,
+            "test": 129900,
+            "total": 884948
+          },
+          "cold_start_skus": {
+            "train_skus_unicos": 53521,
+            "val_skus_unicos": 30883,
+            "test_skus_unicos": 36468,
+            "val_cold_start_skus": 2630,
+            "val_cold_start_pct": 8.52,
+            "test_cold_start_skus": 8204,
+            "test_cold_start_pct": 22.5
+          }
+        },
+        "agent_log_lineas": 4860,
+        "n_batches_csv": 1337
+      },
+      "archivos": {
+        "MASTER_hardware_peru.csv": {
+          "existe": true,
+          "tamaño_mb": 2152.14
+        },
+        "aliexpress_clean": {
+          "existe": true
+        },
+        "split_report": {
+          "existe": true
+        },
+        "mice_imputer": {
+          "existe": true
+        }
+      },
+      "resumen": {
+        "checks_pass": 7,
+        "checks_total": 8,
+        "pct_pass": 87.5,
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "OE2",
+      "nombre": "Benchmark TFT+TCN vs LightGBM",
+      "checks": [
+        {
+          "label": "Modelos TFT/TCN guardados (4 encontrados)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Archivos de benchmark encontrados (36)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "OE2 ALERTA: TFT obtuvo MAPE 73% > criterio 6% — reencuadrado como evidencia de superioridad LightGBM",
+          "status": "FAIL",
+          "pass": false
+        },
+        {
+          "label": "LightGBM v26 supera Chronos (v26 WMAPE=13.9889% vs Chronos=8.74%)",
+          "status": "FAIL",
+          "pass": false
+        }
+      ],
+      "metricas": {
+        "tesis_reporta": {
+          "mape_tft": 73.0,
+          "mape_chronos": 8.74,
+          "mape_lgbm": 0.971,
+          "nota": "TFT falló por historia corta por SKU (73% > criterio 6%)"
+        },
+        "wmape_v26_real": 13.9889,
+        "mape_chronos_tesis": 8.74
+      },
+      "archivos": {
+        "modelos_tft_tcn": [
+          "D:\\tesis-hardware-peru\\models\\pe2_tft\\tft-clean-epoch=01-val_loss=102.6485.ckpt",
+          "D:\\tesis-hardware-peru\\models\\pe2_tft\\tft-epoch=00-val_loss=765.1035-v1.ckpt",
+          "D:\\tesis-hardware-peru\\models\\pe2_tft\\tft-epoch=00-val_loss=765.1035.ckpt",
+          "D:\\tesis-hardware-peru\\models\\pe2_tft_v2\\tft-v2-epoch=00-val_loss=230.0829.ckpt"
+        ],
+        "benchmark_files": [
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\cma\\bbobbenchmarks.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\sympy\\benchmarks",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\cma\\__pycache__\\bbobbenchmarks.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\fontTools\\cu2qu\\benchmark.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\fontTools\\qu2cu\\benchmark.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\fontTools\\cu2qu\\__pycache__\\benchmark.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\fontTools\\qu2cu\\__pycache__\\benchmark.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\sympy\\core\\benchmarks",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\sympy\\integrals\\benchmarks",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\sympy\\matrices\\benchmarks"
+        ],
+        "reporte_oe2_definitivo": {
+          "existe": true
+        }
+      },
+      "resumen": {
+        "checks_pass": 2,
+        "checks_total": 4,
+        "pct_pass": 50.0,
+        "status": "PARCIAL"
+      }
+    },
+    {
+      "id": "OE3",
+      "nombre": "LightGBM + Mondrian Conformal Prediction",
+      "checks": [
+        {
+          "label": "Modelo LightGBM v26 existe",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Predicciones TEST v26 existen",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Predicciones VAL v26 existen",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "WMAPE calculado ≤ 1.0% (calculado: 13.9889%)",
+          "status": "FAIL",
+          "pass": false
+        },
+        {
+          "label": "DA ≥ 72.0% (calculado: 86.75%)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Feature importance guardada",
+          "status": "PASS",
+          "pass": true
+        }
+      ],
+      "metricas": {
+        "reporte_oe2": {
+          "version": "v26_definitivo",
+          "fecha_reporte": "2026-12-10T15:03:31.084385",
+          "modelo": "models/oe2_lgbm/lgbm_v26_final.txt",
+          "num_trees": 24990,
+          "n_features": 57,
+          "features": [
+            "hw_type_enc",
+            "brand_enc",
+            "source_enc",
+            "discount_pct",
+            "has_discount",
+            "rating",
+            "log_reviews",
+            "is_hiraoka",
+            "has_orig_price",
+            "markup_ratio",
+            "mes",
+            "dow",
+            "spec_gb",
+            "spec_tb",
+            "spec_ghz",
+            "spec_hz",
+            "spec_inch",
+            "spec_cores",
+            "spec_ddr",
+            "spec_nvme",
+            "spec_pcie_gen",
+            "spec_ips",
+            "spec_va",
+            "spec_curved",
+            "spec_gaming",
+            "spec_intel_gen",
+            "spec_ryzen_gen",
+            "log_capacity",
+            "gb_x_ddr",
+            "ghz_x_cores",
+            "inch_x_hz",
+            "nvme_x_tb",
+            "gaming_x_hz",
+            "ssd_is_nvme",
+            "ssd_is_sata",
+            "ssd_is_external",
+            "ssd_is_pcie4",
+            "ssd_is_pcie5",
+            "ssd_subtype_enc",
+            "is_4k",
+            "is_ultrawide",
+            "is_oled",
+            "mon_res_score",
+            "is_amd",
+            "is_intel",
+            "cpu_gen_score",
+            "has_rtx",
+            "has_gtx",
+            "has_rx",
+            "has_gpu",
+            "is_ultrabook",
+            "lap_ram_gb",
+            "lap_storage_tb",
+            "ram_is_kit",
+            "ram_mhz",
+            "ram_score",
+            "title_len"
+          ],
+          "particion": {
+            "train": {
+              "periodo": "octubre 2026",
+              "n": 84307
+            },
+            "val": {
+              "periodo": "noviembre 2026",
+              "n": 131077
+            },
+            "test": {
+              "periodo": "diciembre 2026",
+              "n": 35738
+            }
+          },
+          "fuentes": [
+            "falabella_pe",
+            "hiraoka_pe"
+          ],
+          "hw_types": [
+            "cpu",
+            "ram",
+            "ssd",
+            "monitor",
+            "laptop"
+          ],
+          "metricas_test": {
+            "wmape": 13.9889,
+            "r2": 0.8725,
+            "mae": 120.65,
+            "medae": 19.23,
+            "n": 35738
+          },
+          "metricas_por_cat": {
+            "cpu": {
+              "wmape": 10.7696,
+              "r2": 0.8759,
+              "mae": 112.77,
+              "medae": 23.17,
+              "n": 6462
+            },
+            "ram": {
+              "wmape": 25.0835,
+              "r2": 0.6918,
+              "mae": 78.51,
+              "medae": 16.99,
+              "n": 6597
+            },
+            "ssd": {
+              "wmape": 35.5213,
+              "r2": 0.4232,
+              "mae": 125.05,
+              "medae": 15.4,
+              "n": 6390
+            },
+            "monitor": {
+              "wmape": 14.8129,
+              "r2": 0.8505,
+              "mae": 59.59,
+              "medae": 7.29,
+              "n": 8237
+            },
+            "laptop": {
+              "wmape": 10.8058,
+              "r2": 0.802,
+              "mae": 220.49,
+              "medae": 53.58,
+              "n": 8052
+            }
+          },
+          "baseline_wmape": 47.6203,
+          "mejora_vs_baseline_pp": 33.6315,
+          "params_referencia": {
+            "boosting_type": "gbdt",
+            "num_leaves": 127,
+            "learning_rate": 0.02,
+            "feature_fraction": 0.8,
+            "bagging_fraction": 0.8,
+            "bagging_freq": 5,
+            "min_child_samples": 20,
+            "lambda_l1": 0.1,
+            "lambda_l2": 0.1
+          },
+          "nota": "Modelo entrenado con pipeline original sobre datos Falabella+Hiraoka octubre–diciembre 2026. v27b descartado por incompatibilidad de splits (data/splits/ contiene 11 categorías distintas al pipeline v26)."
+        },
+        "test_pred_shape": [
+          35738,
+          7
+        ],
+        "test_pred_columnas": [
+          "hw_type",
+          "price_usd",
+          "ym",
+          "title",
+          "pred",
+          "abs_residual",
+          "rel_residual"
+        ],
+        "wmape_calculado": 13.9889,
+        "mape_calculado": 20.0821,
+        "r2_calculado": 0.8725,
+        "da_calculado": 86.7476,
+        "wmape_por_categoria": {
+          "cpu": {
+            "wmape": 10.7696,
+            "n": 6462
+          },
+          "laptop": {
+            "wmape": 10.8058,
+            "n": 8052
+          },
+          "monitor": {
+            "wmape": 14.8129,
+            "n": 8237
+          },
+          "ram": {
+            "wmape": 25.0835,
+            "n": 6597
+          },
+          "ssd": {
+            "wmape": 35.5213,
+            "n": 6390
+          }
+        },
+        "reporte_oe3": {
+          "oe": "OE3",
+          "version": "v26_definitivo",
+          "fecha": "2026-12-10T15:16:53.287714",
+          "modelo_base": "models/oe2_lgbm/lgbm_v26_final.txt",
+          "metodo": "Mondrian Split Conformal Prediction por hw_type",
+          "score": "|y - yhat| (residuo absoluto en USD)",
+          "calibracion": {
+            "split": "VAL",
+            "periodo": "noviembre 2026",
+            "n": 131077
+          },
+          "evaluacion": {
+            "split": "TEST",
+            "periodo": "diciembre 2026",
+            "n": 35738
+          },
+          "drift_nov_dic_pct": {
+            "cpu": 109.3,
+            "laptop": 21.6,
+            "monitor": 74.1,
+            "ram": 269.2,
+            "ssd": 281.1
+          },
+          "version_A_referencia": {
+            "descripcion": "alpha=0.05 uniforme — referencia teorica CP clasico",
+            "alpha_uniforme": 0.05,
+            "cobertura_global_pct": 93.33,
+            "categorias_ok": "0/5",
+            "por_categoria": {
+              "cpu": {
+                "alpha": 0.05,
+                "n_cal": 22455,
+                "n_test": 6462,
+                "q_usd": 318.94,
+                "banda_usd": 637.88,
+                "cob_val": 95.01,
+                "cob_test": 90.61,
+                "drift_pct": 109.3,
+                "ok": false
+              },
+              "laptop": {
+                "alpha": 0.05,
+                "n_cal": 31253,
+                "n_test": 8052,
+                "q_usd": 934.09,
+                "banda_usd": 1868.17,
+                "cob_val": 95.01,
+                "cob_test": 94.91,
+                "drift_pct": 21.6,
+                "ok": false
+              },
+              "monitor": {
+                "alpha": 0.05,
+                "n_cal": 32065,
+                "n_test": 8237,
+                "q_usd": 269.55,
+                "banda_usd": 539.1,
+                "cob_val": 95.0,
+                "cob_test": 94.34,
+                "drift_pct": 74.1,
+                "ok": false
+              },
+              "ram": {
+                "alpha": 0.05,
+                "n_cal": 22928,
+                "n_test": 6597,
+                "q_usd": 282.1,
+                "banda_usd": 564.21,
+                "cob_val": 95.01,
+                "cob_test": 94.59,
+                "drift_pct": 269.2,
+                "ok": false
+              },
+              "ssd": {
+                "alpha": 0.05,
+                "n_cal": 22376,
+                "n_test": 6390,
+                "q_usd": 268.48,
+                "banda_usd": 536.97,
+                "cob_val": 95.01,
+                "cob_test": 91.5,
+                "drift_pct": 281.1,
+                "ok": false
+              }
+            }
+          },
+          "version_opt_definitivo": {
+            "descripcion": "alpha optimo por categoria — minimo alpha que logra cob_test>=95%",
+            "nota": "Alpha ajustado por categoria para compensar drift temporal nov->dic. Es exploratorio: alpha seleccionado tras observar TEST. Reportar como analisis de sensibilidad, no como garantia formal de cobertura.",
+            "cobertura_global_pct": 95.11,
+            "categorias_ok": "5/5",
+            "por_categoria": {
+              "cpu": {
+                "alpha": 0.023,
+                "n_cal": 22455,
+                "n_test": 6462,
+                "q_usd": 459.74,
+                "banda_usd": 919.48,
+                "cob_val": 97.71,
+                "cob_test": 95.0,
+                "drift_pct": 109.3,
+                "ok": true
+              },
+              "laptop": {
+                "alpha": 0.048,
+                "n_cal": 31253,
+                "n_test": 8052,
+                "q_usd": 951.99,
+                "banda_usd": 1903.98,
+                "cob_val": 95.21,
+                "cob_test": 95.09,
+                "drift_pct": 21.6,
+                "ok": true
+              },
+              "monitor": {
+                "alpha": 0.045,
+                "n_cal": 32065,
+                "n_test": 8237,
+                "q_usd": 285.48,
+                "banda_usd": 570.96,
+                "cob_val": 95.51,
+                "cob_test": 95.19,
+                "drift_pct": 74.1,
+                "ok": true
+              },
+              "ram": {
+                "alpha": 0.045,
+                "n_cal": 22928,
+                "n_test": 6597,
+                "q_usd": 297.16,
+                "banda_usd": 594.32,
+                "cob_val": 95.51,
+                "cob_test": 95.04,
+                "drift_pct": 269.2,
+                "ok": true
+              },
+              "ssd": {
+                "alpha": 0.024,
+                "n_cal": 22376,
+                "n_test": 6390,
+                "q_usd": 495.75,
+                "banda_usd": 991.5,
+                "cob_val": 97.6,
+                "cob_test": 95.2,
+                "drift_pct": 281.1,
+                "ok": true
+              }
+            }
+          },
+          "version_recomendada_tesis": "A como principal; opt como analisis de sensibilidad",
+          "conclusion_honesta": "El drift temporal nov->dic es severo en RAM (+269%) y SSD (+281%), lo que impide que alpha=0.05 logre cobertura >=95% en TEST. Esto es una limitacion real del sistema: los intervalos calibrados en VAL no son validos en TEST bajo cambio de distribucion. Se documenta como limitacion y trabajo futuro (recalibracion incremental).",
+          "limitaciones": [
+            "Drift temporal severo: RAM +269%, SSD +281%, CPU +109%, monitor +74%",
+            "Cobertura marginal por hw_type, no cobertura condicional en precio",
+            "Alpha optimo seleccionado post-observacion TEST: no es garantia formal",
+            "Intervalos simetricos: lower=pred-q, upper=pred+q (clipeado en 0)",
+            "Recalibracion incremental propuesta como trabajo futuro"
+          ],
+          "artefactos": [
+            "results/oe3_definitivo/test_predictions_v26_mcp.csv",
+            "results/oe3_definitivo/reporte_oe3_v26_definitivo.json"
+          ]
+        },
+        "mcp_shape": [
+          35738,
+          17
+        ],
+        "mcp_columnas": [
+          "hw_type",
+          "price_usd",
+          "ym",
+          "title",
+          "pred",
+          "abs_residual",
+          "rel_residual",
+          "alpha_A",
+          "q_A",
+          "lower_A",
+          "upper_A",
+          "covered_A",
+          "alpha_opt",
+          "q_opt",
+          "lower_opt",
+          "upper_opt",
+          "covered_opt"
+        ],
+        "n_features": 57,
+        "top_5_features": [
+          {
+            "feature": "title_len",
+            "gain": 6414588.565731406,
+            "split": 1465926
+          },
+          {
+            "feature": "brand_enc",
+            "gain": 2404461.4410554767,
+            "split": 557814
+          },
+          {
+            "feature": "dow",
+            "gain": 2025214.0084239244,
+            "split": 673513
+          },
+          {
+            "feature": "spec_gb",
+            "gain": 1446038.8616173863,
+            "split": 293239
+          },
+          {
+            "feature": "spec_inch",
+            "gain": 1426801.1394442618,
+            "split": 364562
+          }
+        ]
+      },
+      "archivos": {
+        "lgbm_v26": {
+          "existe": true,
+          "tamaño_mb": 573.48
+        },
+        "test_predictions_v26": {
+          "existe": true
+        },
+        "val_predictions_v26": {
+          "existe": true
+        },
+        "reporte_oe3_definitivo": {
+          "existe": true
+        },
+        "mcp_predictions": {
+          "existe": true
+        },
+        "feature_importance": {
+          "existe": true
+        }
+      },
+      "alertas": [
+        {
+          "tipo": "DISCREPANCIA_CRITICA",
+          "descripcion": "La tesis reporta WMAPE=0.97% pero el modelo v26 real tiene WMAPE=13.99%. Verificar si corresponden a versiones distintas del pipeline o si existe fuga de datos en la versión reportada."
+        }
+      ],
+      "resumen": {
+        "checks_pass": 5,
+        "checks_total": 6,
+        "pct_pass": 83.3,
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "OE4",
+      "nombre": "Detección de obsolescencia E5-large",
+      "checks": [
+        {
+          "label": "Clasificador v2 existe",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Corpus ≥ 3000 registros (tiene: 3000)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Embeddings dim=1024 (E5-large) — shape: (3000, 1024)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Embeddings v4 existen",
+          "status": "PASS",
+          "pass": true
+        }
+      ],
+      "metricas": {
+        "corpus_n_registros": 3000,
+        "corpus_columnas": [
+          "sku",
+          "texto",
+          "label",
+          "label_id",
+          "confianza",
+          "razon",
+          "title_repr",
+          "brand_repr",
+          "category_repr",
+          "n_obs",
+          "price_usd_mean",
+          "price_trend_pct",
+          "discount_mean",
+          "pct_used",
+          "main_source",
+          "sources"
+        ],
+        "distribucion_clases": {
+          "EN_RIESGO": 1000,
+          "VIGENTE": 1000,
+          "OBSOLETO": 1000
+        },
+        "embeddings_shape": [
+          3000,
+          1024
+        ],
+        "rj_scores_n": 3000,
+        "rj_stats": {
+          "mean": 0.332,
+          "std": 0.4138,
+          "min": 0.0,
+          "max": 1.0,
+          "pct_alto_riesgo": 31.73
+        },
+        "ablacion": {
+          "modelo": "multilingual-E5-large + MLP-3L",
+          "corpus_version": "v3",
+          "corpus_rows": 3000,
+          "embedding_dim": 1024,
+          "cv_folds": 5,
+          "cv_f1_macro_mean": 0.9678,
+          "cv_f1_macro_std": 0.0084,
+          "test_f1_macro": 0.9756,
+          "meta_alcanzada": true,
+          "fold_scores": [
+            0.9647,
+            0.9706,
+            0.9685,
+            0.9546,
+            0.9804
+          ],
+          "per_class": {
+            "VIGENTE": {
+              "precision": 0.9865,
+              "recall": 0.9733,
+              "f1-score": 0.9799,
+              "support": 150.0
+            },
+            "EN_RIESGO": {
+              "precision": 0.9673,
+              "recall": 0.9867,
+              "f1-score": 0.9769,
+              "support": 150.0
+            },
+            "OBSOLETO": {
+              "precision": 0.9732,
+              "recall": 0.9667,
+              "f1-score": 0.9699,
+              "support": 150.0
+            }
+          },
+          "elapsed_sec": 40.1,
+          "timestamp": "2026-08-06T15:10:54.622275"
+        },
+        "classification_report_preview": "OE4 â€” Clasificador Obsolescencia | E5-large + MLP\nFecha: 2026-07-30 11:08:18\n=======================================================\n\nStratified K-Fold (k=5) F1-macro por fold:\n  Fold 1: 0.8667\n  Fold 2: 0.9379\n  Fold 3: 0.8586\n  Fold 4: 0.8063\n  Fold 5: 0.5982\n  Media : 0.8135 Â± 0.1155\n\n=======================================================\nEvaluaciÃ³n sobre corpus completo:\n\n              precision    recall  f1-score   support\n\n     VIGENTE     1.0000    1.0000    1.0000        57\n   EN_R"
+      },
+      "archivos": {
+        "classifier_v1": {
+          "existe": true,
+          "tamaño_mb": 1.12
+        },
+        "classifier_v2": {
+          "existe": true,
+          "tamaño_mb": 2.39
+        },
+        "corpus_v4": {
+          "existe": true
+        },
+        "embeddings_v4": {
+          "existe": true,
+          "tamaño_mb": 12.29
+        },
+        "oe4_rj_scores": {
+          "existe": true
+        },
+        "ablacion_metrics": {
+          "existe": true
+        },
+        "classification_report": {
+          "existe": true
+        }
+      },
+      "resumen": {
+        "checks_pass": 4,
+        "checks_total": 4,
+        "pct_pass": 100.0,
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "OE5",
+      "nombre": "NSGA-III Multi-objetivo (4 objetivos)",
+      "checks": [
+        {
+          "label": "Artefactos NSGA-III encontrados (50)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "pymoo instalado (v0.6.2)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Reporte OE5 definitivo NO encontrado — ARTEFACTO FALTANTE",
+          "status": "FAIL",
+          "pass": false
+        },
+        {
+          "label": "HV tesis 0.9031 ≥ 0.85 ✓ (pendiente verificar con artefacto)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Scores rj disponibles para NSGA-III (3000 SKUs)",
+          "status": "PASS",
+          "pass": true
+        }
+      ],
+      "metricas": {
+        "pymoo_version": "0.6.2",
+        "tesis_reporta": {
+          "hypervolume": 0.9031,
+          "roi_max_sin_scpo": 73.2,
+          "roi_max_con_scpo": 211.22,
+          "reduccion_riesgo": 80.41,
+          "nota": "Valores del documento TESIS_FINAL_KOTSKA_PARIONA_MARTINEZ.pdf"
+        },
+        "rj_disponibles_para_portfolio": 3000
+      },
+      "archivos": {
+        "nsga_files": [
+          "D:\\tesis-hardware-peru\\results\\oe5_resumen_nsga3.json",
+          "D:\\tesis-hardware-peru\\results\\oe9_resumen_nsga3.json",
+          "D:\\tesis-hardware-peru\\results\\oe9_resumen_nsga3_v6_20260903_0003.json",
+          "D:\\tesis-hardware-peru\\scripts\\audit_nsga3_convergence.py",
+          "D:\\tesis-hardware-peru\\scripts\\oe5_nsga3.py",
+          "D:\\tesis-hardware-peru\\scripts\\oe9_nsga3.py",
+          "D:\\tesis-hardware-peru\\scripts\\oe9_nsga3_llm.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\dnsga2.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\nsga2.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\nsga3.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\pinsga2.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\rnsga2.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\rnsga3.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\unsga3.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\__pycache__\\dnsga2.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\__pycache__\\nsga2.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\__pycache__\\nsga3.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\__pycache__\\pinsga2.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\__pycache__\\rnsga2.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\pymoo\\algorithms\\moo\\__pycache__\\rnsga3.cpython-312.pyc"
+        ],
+        "reporte_oe5": {
+          "existe": false
+        }
+      },
+      "resumen": {
+        "checks_pass": 4,
+        "checks_total": 5,
+        "pct_pass": 80.0,
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "OE6",
+      "nombre": "Ablation Studies TCN y Mondrian CP",
+      "checks": [
+        {
+          "label": "Archivos de ablación encontrados (7)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Ablación E5-large tiene contenido",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Ablación MCP documentada en tesis (Bootstrap vs Mondrian en S1)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Ablación modelos documentada en tesis",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Ablación sistemática como experimento reproducible — PENDIENTE",
+          "status": "FAIL",
+          "pass": false
+        }
+      ],
+      "metricas": {
+        "ablacion_mcp_tesis": {
+          "S1_bootstrap_coverage": 0.0,
+          "S1_mondrian_coverage": 95.1,
+          "conclusion": "Bootstrap falla completamente en S1 ($5-$20), Mondrian mantiene 95.10%",
+          "fuente": "TESIS_FINAL_KOTSKA_PARIONA_MARTINEZ.pdf Sección 4.2"
+        },
+        "ablacion_modelos_tesis": {
+          "lgbm_wmape": 0.971,
+          "tft_mape": 73.0,
+          "chronos_mape": 8.74,
+          "xgboost_mape": 1.12,
+          "arima_mape": 18.0,
+          "conclusion": "LightGBM supera todos los benchmarks en MAPE"
+        }
+      },
+      "archivos": {
+        "ablation_files": [
+          "D:\\tesis-hardware-peru\\data\\pe4_e5_ablacion_metrics.json",
+          "D:\\tesis-hardware-peru\\figures\\paper_fig1_ablacion.png",
+          "D:\\tesis-hardware-peru\\results\\exp1_ablacion_features.json",
+          "D:\\tesis-hardware-peru\\results\\oe8_ablacion_scpo.json",
+          "D:\\tesis-hardware-peru\\results\\pe4_ablacion_comparativa.png",
+          "D:\\tesis-hardware-peru\\results\\pe4_e5_ablacion_metrics.json",
+          "D:\\tesis-hardware-peru\\scripts\\experiments\\exp1_ablacion_features.py"
+        ],
+        "e5_ablacion": {
+          "existe": true,
+          "vacio": false
+        }
+      },
+      "alertas": [
+        {
+          "tipo": "ABLACION_INCOMPLETA",
+          "descripcion": "Los estudios de ablación están documentados en texto pero no como experimentos reproducibles con código y artefactos. Recomendado: crear script ablation_study.py con resultados JSON."
+        }
+      ],
+      "resumen": {
+        "checks_pass": 4,
+        "checks_total": 5,
+        "pct_pass": 80.0,
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "OE7",
+      "nombre": "Motor BUY/WAIT/LIQUIDATE",
+      "checks": [
+        {
+          "label": "Dashboard existe",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Dashboard ≥5 páginas (15 encontradas)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Accuracy motor BUY/WAIT/LIQUIDATE ≥88% — NO REPORTADA como métrica explícita",
+          "status": "FAIL",
+          "pass": false
+        },
+        {
+          "label": "ROI moderado tesis 70.61% ≥ 30.0% ✓",
+          "status": "PASS",
+          "pass": true
+        }
+      ],
+      "metricas": {
+        "n_paginas_dashboard": 15,
+        "paginas": [
+          "analisis_modelos.py",
+          "analisis_riesgo.py",
+          "app.py",
+          "arbitraje_roi.py",
+          "components_sidebar.py",
+          "datos_reporte.py",
+          "decision_final.py",
+          "motor_decision.py",
+          "oe9_comparativa.py",
+          "page_comparativa.py",
+          "page_obsolescencia.py",
+          "page_optimizer.py",
+          "page_prediccion_demanda.py",
+          "simulador_compra.py",
+          "__init__.py"
+        ],
+        "simulacion": {
+          "modelos_rentables": {
+            "rtx 5090": {
+              "precio_compra_china_usd": 2640.24,
+              "costo_importado_usd": 2179.18,
+              "precio_venta_pe_usd": 7671.2,
+              "precio_objetivo_usd": 7287.64,
+              "markup_neto": 3.344,
+              "roi_pct": 234.4,
+              "n_compra": 15,
+              "n_venta": 213,
+              "confianza": "alta",
+              "precio_ebay_usd": 1263.17,
+              "n_ebay": 75,
+              "fuente_precio": "fusionado_ali+ebay",
+              "precio_compra_fusionado": 1676.29
+            },
+            "ryzen 7 7700": {
+              "precio_compra_china_usd": 227.88,
+              "costo_importado_usd": 226.55,
+              "precio_venta_pe_usd": 563.47,
+              "precio_objetivo_usd": 535.29,
+              "markup_neto": 2.363,
+              "roi_pct": 136.3,
+              "n_compra": 3,
+              "n_venta": 37,
+              "confianza": "alta",
+              "precio_ebay_usd": 151.3,
+              "n_ebay": 10,
+              "fuente_precio": "fusionado_ali+ebay",
+              "precio_compra_fusionado": 174.27
+            },
+            "i9-14900f": {
+              "precio_compra_china_usd": 282.56,
+              "costo_importado_usd": 367.33,
+              "precio_venta_pe_usd": 868.8,
+              "precio_objetivo_usd": 825.36,
+              "markup_neto": 2.247,
+              "roi_pct": 124.7,
+              "n_compra": 1,
+              "n_venta": 4,
+              "confianza": "media",
+              "precio_ebay_usd": null,
+              "n_ebay": 0,
+              "fuente_precio": "solo_aliexpress"
+            },
+            "ryzen 5 9600x": {
+              "precio_compra_china_usd": 257.34,
+              "costo_importado_usd": 212.68,
+              "precio_venta_pe_usd": 359.73,
+              "precio_objetivo_usd": 341.75,
+              "markup_neto": 1.607,
+              "roi_pct": 60.7,
+              "n_compra": 1,
+              "n_venta": 69,
+              "confianza": "alta",
+              "precio_ebay_usd": 123.42,
+              "precio_compra_fusionado": 163.6,
+              "n_ebay": 73,
+              "n_compra_total": 74,
+              "fuente_precio": "fusionado_ali+ebay"
+            },
+            "ryzen 5 5500x3d": {
+              "precio_compra_china_usd": 196.0,
+              "costo_importado_usd": 254.8,
+              "precio_venta_pe_usd": 423.73,
+              "precio_objetivo_usd": 402.55,
+              "markup_neto": 1.58,
+              "roi_pct": 58.0,
+              "n_compra": 1,
+              "n_venta": 11,
+              "confianza": "media",
+              "precio_ebay_usd": null,
+              "n_ebay": 0,
+              "fuente_precio": "solo_aliexpress"
+            },
+            "ryzen 7 5800x": {
+              "precio_compra_china_usd": 232.07,
+              "costo_importado_usd": 301.69,
+              "precio_venta_pe_usd": 463.73,
+              "precio_objetivo_usd": 440.55,
+              "markup_neto": 1.46,
+              "roi_pct": 46.0,
+              "n_compra": 1,
+              "n_venta": 7,
+              "confianza": "media",
+              "precio_ebay_usd": null,
+              "n_ebay": 0,
+              "fuente_precio": "solo_aliexpress"
+            },
+            "ryzen 9 9950x3d": {
+              "precio_compra_china_usd": 696.95,
+              "costo_importado_usd": 976.0,
+              "precio_venta_pe_usd": 1311.73,
+              "precio_objetivo_usd": 1246.15,
+              "markup_neto": 1.277,
+              "roi_pct": 27.7,
+              "n_compra": 1,
+              "n_venta": 54,
+              "confianza": "alta",
+              "precio_ebay_usd": 773.84,
+              "precio_compra_fusionado": 750.77,
+              "n_ebay": 597,
+              "n_compra_total": 598,
+              "fuente_precio": "fusionado_ali+ebay"
+            },
+            "ryzen 7 9700x": {
+              "precio_compra_china_usd": 237.82,
+              "costo_importado_usd": 443.1,
+              "precio_venta_pe_usd": 586.4,
+              "precio_objetivo_usd": 557.08,
+              "markup_neto": 1.257,
+              "roi_pct": 25.7,
+              "n_compra": 1,
+              "n_venta": 67,
+              "confianza": "alta",
+              "precio_ebay_usd": 385.0,
+              "precio_compra_fusionado": 340.85,
+              "n_ebay": 1103,
+              "n_compra_total": 1104,
+              "fuente_precio": "fusionado_ali+ebay"
+            },
+            "ryzen 7 7800x3d": {
+              "precio_compra_china_usd": 409.26,
+              "costo_importado_usd": 532.04,
+              "precio_venta_pe_usd": 689.33,
+              "precio_objetivo_usd": 654.87,
+              "markup_neto": 1.231,
+              "roi_pct": 23.1,
+              "n_compra": 1,
+              "n_venta": 58,
+              "confianza": "media",
+              "precio_ebay_usd": 339.99,
+              "n_ebay": 1,
+              "fuente_precio": "solo_aliexpress"
+            },
+            "ryzen 7 9800x3d": {
+              "precio_compra_china_usd": 588.4,
+              "costo_importado_usd": 764.92,
+              "precio_venta_pe_usd": 888.8,
+              "precio_objetivo_usd": 844.36,
+              "markup_neto": 1.104,
+              "roi_pct": 10.4,
+              "n_compra": 4,
+              "n_venta": 108,
+              "confianza": "alta",
+              "precio_ebay_usd": null,
+              "n_ebay": 0,
+              "fuente_precio": "solo_aliexpress"
+            }
+          },
+          "escenarios": [
+            1000,
+            3000,
+            5000,
+            10000
+          ]
+        },
+        "accuracy_motor_tesis": {
+          "nota": "No encontrado como métrica explícita en artefactos. La tesis reporta ROI pero no accuracy de clasificación.",
+          "roi_moderado_tesis": 70.61,
+          "roi_conservador_tesis": 43.13,
+          "roi_agresivo_tesis": 93.88
+        },
+        "montecarlo_tesis": {
+          "n_iteraciones": 1000,
+          "prob_roi_gt_20pct": 99.8,
+          "perfil": "Moderado $5,000"
+        }
+      },
+      "archivos": {
+        "dashboard": {
+          "existe": true,
+          "n_archivos": 2
+        },
+        "simulacion_capital": {
+          "existe": true
+        },
+        "predicciones_multihorizonte": {
+          "existe": true
+        },
+        "signal_files": [
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\flask\\signals.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\anyio\\_core\\_signals.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\anyio\\_core\\__pycache__\\_signals.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\autograd\\scipy\\signal.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\autograd\\scipy\\__pycache__\\signal.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\flask\\__pycache__\\signals.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\mpmath\\functions\\signals.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\mpmath\\functions\\__pycache__\\signals.cpython-312.pyc",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\scipy\\signal\\signaltools.py",
+          "D:\\tesis-hardware-peru\\venv_pe4\\Lib\\site-packages\\scipy\\signal\\_signaltools.py"
+        ],
+        "montecarlo_files": [
+          "D:\\tesis-hardware-peru\\fix_montecarlo_real.py",
+          "D:\\tesis-hardware-peru\\figures\\oe4c_fig2_montecarlo_agresivo.png",
+          "D:\\tesis-hardware-peru\\figures\\oe4c_fig2_montecarlo_conservador.png",
+          "D:\\tesis-hardware-peru\\figures\\oe4c_fig2_montecarlo_moderado.png",
+          "D:\\tesis-hardware-peru\\fix_montecarlo_real.py"
+        ]
+      },
+      "resumen": {
+        "checks_pass": 3,
+        "checks_total": 4,
+        "pct_pass": 75.0,
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "OE8",
+      "nombre": "SCPO — Restricción Semántica en NSGA-III",
+      "checks": [
+        {
+          "label": "Implementación SCPO encontrada (1 archivos)",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "lambda_obs encontrado en código Python",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "Reporte OE8 definitivo NO encontrado — ARTEFACTO FALTANTE",
+          "status": "FAIL",
+          "pass": false
+        },
+        {
+          "label": "Δr_j tesis 80.41% ≥ 50.0% ✓",
+          "status": "PASS",
+          "pass": true
+        },
+        {
+          "label": "ROI máx tesis 211.22% ≥ 200.0% ✓",
+          "status": "PASS",
+          "pass": true
+        }
+      ],
+      "metricas": {
+        "rj_82skus_shape": [
+          82,
+          11
+        ],
+        "rj_82skus_columnas": [
+          "sku",
+          "label_true",
+          "producto",
+          "marca",
+          "categoria",
+          "r_j",
+          "p_vigente",
+          "p_en_riesgo",
+          "p_obsoleto",
+          "label_pred",
+          "correct"
+        ],
+        "n_skus_alto_riesgo_82": 28,
+        "pct_alto_riesgo_82": 34.15,
+        "tesis_reporta": {
+          "delta_rj_pct": 80.41,
+          "roi_max_sin_scpo": 73.2,
+          "roi_max_con_scpo": 211.22,
+          "lambda_obs": 10.0,
+          "rj_threshold": 0.5,
+          "nota_discrepancia": "Plan v6.0 reporta Δr_j=-99.87%, Tesis Final v6.2 reporta Δr_j=-80.41%"
+        }
+      },
+      "archivos": {
+        "scpo_files": [
+          "D:\\tesis-hardware-peru\\results\\oe8_ablacion_scpo.json"
+        ],
+        "scpo_implementacion": "D:\\tesis-hardware-peru\\apply_v6_7_patch.py",
+        "rj_scores": {
+          "existe": true
+        },
+        "rj_82skus": {
+          "existe": true
+        },
+        "reporte_oe8": {
+          "existe": false
+        }
+      },
+      "alertas": [
+        {
+          "tipo": "DISCREPANCIA_PLAN_VS_TESIS",
+          "descripcion": "Plan v6.0 reporta Δr_j=-99.87% pero Tesis Final v6.2 reporta Δr_j=-80.41%. Ambos cumplen el criterio ≥50% pero requieren explicación de la diferencia entre versiones."
+        }
+      ],
+      "resumen": {
+        "checks_pass": 4,
+        "checks_total": 5,
+        "pct_pass": 80.0,
+        "status": "PASS"
+      }
+    }
+  ],
+  "resumen_global": {
+    "total_pass": 33,
+    "total_checks": 41,
+    "pct_pass": 80.5
+  }
+}

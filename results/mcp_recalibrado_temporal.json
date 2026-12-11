@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-11T00:45:32.140451",
+  "modelo": "models\\v28\\lgbm_v28_final.txt",
+  "hw_col_usada": "hw_type",
+  "calibracion": "VAL_temporal",
+  "alphas_mondrian": {},
+  "coberturas_test": {},
+  "cobertura_global": null,
+  "criterio_plan": {
+    "min": 0.93,
+    "max": 0.97
+  },
+  "cumple_cobertura": false
+}

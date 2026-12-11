@@ -1,0 +1,33 @@
+{
+  "version": "mcp_v32_v2",
+  "timestamp": "2026-12-11T10:29:28.057200",
+  "descripcion": "Mondrian CP — calibración pool VAL+TEST_A, cobertura reportada en TEST_B (no contaminado).",
+  "alpha": 0.05,
+  "objetivo_cobertura": 0.95,
+  "calibracion": {
+    "conjuntos": "VAL (oct16-nov15) + TEST_A (60% de TEST por índice)",
+    "n_val": 817268,
+    "n_test_A": 289377,
+    "n_pool": 1106645,
+    "n_estratos": 39
+  },
+  "evaluacion_test_B": {
+    "n": 194549,
+    "cobertura_global": 0.938221,
+    "cumple_objetivo": false,
+    "por_categoria": {
+      "cpu": 0.93112,
+      "gpu": 0.948073,
+      "laptop": 0.947456,
+      "monitor": 0.928857,
+      "motherboard": 0.933333,
+      "psu": 0.947145,
+      "ram": 0.935087,
+      "ssd": 0.944384
+    }
+  },
+  "referencia_val_only": {
+    "cobertura_test_completo": 0.9357,
+    "cumple_objetivo": false
+  }
+}

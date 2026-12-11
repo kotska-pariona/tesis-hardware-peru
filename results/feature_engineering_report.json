@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-11T00:42:28.669428",
+  "nuevas_features": [
+    "ma7",
+    "ma30",
+    "vol30",
+    "cambio_1obs",
+    "cambio_7obs",
+    "cambio_30obs",
+    "max_hist",
+    "min_hist",
+    "pct_desde_max_hist",
+    "pct_desde_min_hist",
+    "rj_empirico",
+    "dow",
+    "mes",
+    "semana_anio",
+    "es_fin_de_mes",
+    "hora_dia",
+    "dias_en_dataset",
+    "precio_rel_categoria",
+    "log_precio_rel",
+    "n_competidores"
+  ],
+  "n_features_nuevas": 20,
+  "filas": {
+    "train": 1035339,
+    "val": 267998,
+    "test": 2938613
+  },
+  "cobertura_rj_empirico": {
+    "train": 0.7626448921560958,
+    "val": 0.7245016753856373,
+    "test": 0.9350492902604052
+  }
+}

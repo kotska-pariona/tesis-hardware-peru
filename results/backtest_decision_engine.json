@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-12-11T00:49:16.763874",
+  "umbrales": {
+    "buy": 0.3,
+    "wait": 0.1
+  },
+  "meses_evaluados": 3,
+  "resultados_por_mes": [
+    {
+      "mes": "2026-07",
+      "mes_siguiente": "2026-08",
+      "n_evaluados": 300,
+      "n_buy": 21,
+      "n_wait": 11,
+      "n_liquidate": 268,
+      "roi_buy_medio_pct": 244.7,
+      "pct_buy": 7.0
+    },
+    {
+      "mes": "2026-08",
+      "mes_siguiente": "2026-10",
+      "n_evaluados": 300,
+      "n_buy": 7,
+      "n_wait": 13,
+      "n_liquidate": 280,
+      "roi_buy_medio_pct": 94.18,
+      "pct_buy": 2.3
+    },
+    {
+      "mes": "2026-10",
+      "mes_siguiente": "2026-11",
+      "n_evaluados": 300,
+      "n_buy": 3,
+      "n_wait": 10,
+      "n_liquidate": 287,
+      "roi_buy_medio_pct": 41.48,
+      "pct_buy": 1.0
+    }
+  ],
+  "roi_buy_medio_global_pct": 126.79,
+  "criterio_plan_roi_pct": 30.0,
+  "cumple_roi": true
+}

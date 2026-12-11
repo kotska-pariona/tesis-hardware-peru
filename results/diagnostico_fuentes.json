@@ -1,0 +1,167 @@
+{
+  "train": {
+    "n_rows": 1035339,
+    "date_range": [
+      "NaT",
+      "NaT"
+    ],
+    "sources": {
+      "ebay_usa": 617650,
+      "falabella_pe": 316822,
+      "amazon_usa": 64198,
+      "newegg_usa": 15087,
+      "ripley_pe": 9615,
+      "hiraoka_pe": 6409,
+      "coolbox_pe": 4671,
+      "aliexpress": 801,
+      "pcpartpicker_current": 86
+    },
+    "price_by_source": {
+      "aliexpress": {
+        "median": 1052.52,
+        "mean": 4251.619077868852,
+        "count": 488
+      },
+      "amazon_usa": {
+        "median": 678.95,
+        "mean": 1959.119210895761,
+        "count": 51286
+      },
+      "coolbox_pe": {
+        "median": 411.7,
+        "mean": 787.4655234425177,
+        "count": 4671
+      },
+      "ebay_usa": {
+        "median": 624.71,
+        "mean": 1641.2246937897987,
+        "count": 548855
+      },
+      "falabella_pe": {
+        "median": 699.0,
+        "mean": 1737.9223703215055,
+        "count": 316822
+      },
+      "hiraoka_pe": {
+        "median": 799.0,
+        "mean": 1827.3842565142768,
+        "count": 6409
+      },
+      "newegg_usa": {
+        "median": 475.55,
+        "mean": 1112.74699940346,
+        "count": 15087
+      },
+      "pcpartpicker_current": {
+        "median": 925.115,
+        "mean": 1097.9787209302326,
+        "count": 86
+      },
+      "ripley_pe": {
+        "median": 1539.0,
+        "mean": 2905.411602704108,
+        "count": 9615
+      }
+    }
+  },
+  "val": {
+    "n_rows": 267998,
+    "date_range": [
+      "NaT",
+      "NaT"
+    ],
+    "sources": {
+      "ebay_usa": 146750,
+      "falabella_pe": 105641,
+      "amazon_usa": 8085,
+      "aliexpress": 4639,
+      "hiraoka_pe": 1939,
+      "coolbox_pe": 944
+    },
+    "price_by_source": {
+      "aliexpress": {
+        "median": 344.41,
+        "mean": 783.0454990299634,
+        "count": 4639
+      },
+      "amazon_usa": {
+        "median": 201.89,
+        "mean": 578.5785083487941,
+        "count": 8085
+      },
+      "coolbox_pe": {
+        "median": 399.0,
+        "mean": 550.6718220338984,
+        "count": 944
+      },
+      "ebay_usa": {
+        "median": 567.73,
+        "mean": 1733.4248774787054,
+        "count": 146750
+      },
+      "falabella_pe": {
+        "median": 800.0,
+        "mean": 1803.5559173994943,
+        "count": 105641
+      },
+      "hiraoka_pe": {
+        "median": 849.0,
+        "mean": 2058.264466219701,
+        "count": 1939
+      }
+    }
+  },
+  "test": {
+    "n_rows": 2938613,
+    "date_range": [
+      "NaT",
+      "NaT"
+    ],
+    "sources": {
+      "ebay_usa": 1753617,
+      "falabella_pe": 975917,
+      "amazon_usa": 115260,
+      "aliexpress": 61810,
+      "hiraoka_pe": 18966,
+      "coolbox_pe": 8090,
+      "ripley_pe": 4953
+    },
+    "price_by_source": {
+      "aliexpress": {
+        "median": 314.93,
+        "mean": 1212.27713088497,
+        "count": 61810
+      },
+      "amazon_usa": {
+        "median": 232.2,
+        "mean": 1113.9876466250219,
+        "count": 115260
+      },
+      "coolbox_pe": {
+        "median": 399.0,
+        "mean": 542.3306180469716,
+        "count": 8090
+      },
+      "ebay_usa": {
+        "median": 552.41,
+        "mean": 1744.8916192190197,
+        "count": 1753617
+      },
+      "falabella_pe": {
+        "median": 999.0,
+        "mean": 2090.6747358228213,
+        "count": 975917
+      },
+      "hiraoka_pe": {
+        "median": 799.0,
+        "mean": 1789.944843403986,
+        "count": 18966
+      },
+      "ripley_pe": {
+        "median": 2049.0,
+        "mean": 3378.7268221280033,
+        "count": 4953
+      }
+    }
+  }
+}

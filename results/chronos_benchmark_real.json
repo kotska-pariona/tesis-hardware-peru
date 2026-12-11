@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-11T00:50:28.297777",
+  "chronos_model": "amazon/chronos-t5-tiny",
+  "n_series": 0,
+  "resultados": {},
+  "lgbm_v26_wmape_test": 13.9889,
+  "lgbm_v28_wmape_test": 11.1517,
+  "nota": "Chronos zero-shot vs LightGBM fine-tuned. Métricas no directamente comparables (Chronos=MAPE por horizonte, LightGBM=WMAPE cross-seccional)"
+}

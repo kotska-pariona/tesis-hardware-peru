@@ -1,0 +1,8 @@
+sku_key,producto,marca,categoria,precio_usd,label_pred,p_vigente,p_en_riesgo,p_obsoleto,p_obsolescencia,r_j,confianza,decision_src
+AMD|RYZEN_9_9950X|cpu,"Procesador AMD Ryzen 9 9950X 16 cores, 5.7GHz, AM5",AMD,CPU,382.05,VIGENTE,0.996,0.003,0.001,0.0025,0.0025,1.0,lexical
+AMD|RYZEN_7_9700X|cpu,"Procesador AMD Ryzen 7 9700X 8 cores, 5.5GHz, AM5",AMD,CPU,306.38,VIGENTE,0.996,0.003,0.001,0.0025,0.0025,1.0,lexical
+AMD|RYZEN_5_9600X|cpu,"Procesador AMD Ryzen 5 9600X 6 cores, 5.4GHz, AM5",AMD,CPU,261.75,VIGENTE,0.996,0.003,0.001,0.0025,0.0025,1.0,lexical
+AMD|RYZEN_9_9900X|cpu,"Procesador AMD Ryzen 9 9900X 12 cores, 5.6GHz, AM5",AMD,CPU,537.03,VIGENTE,0.996,0.003,0.001,0.0025,0.0025,1.0,lexical
+Intel|CORE_I5-12600KF|cpu,"Procesador Intel Core i5-12600KF 10 cores, 4.9GHz, LGA1700",Intel,CPU,200.89,EN_RIESGO,0.0009,0.9983,0.0008,0.5,0.5,1.0,lexical
+AMD|RYZEN_7_9800X3D|cpu,"Procesador AMD Ryzen 7 9800X3D 8 cores, 5.7GHz, AM5, 3D V-Cache",AMD,CPU,593.99,VIGENTE,0.997,0.0022,0.0008,0.0019,0.0019,1.0,lexical
+AMD|RYZEN_7_5800X3D|cpu,"Procesador AMD Ryzen 7 5800X3D 8 cores, 4.5GHz, AM4, 3D V-Cache",AMD,CPU,548.64,EN_RIESGO,0.0015,0.997,0.0015,0.5,0.5,0.9,lexical

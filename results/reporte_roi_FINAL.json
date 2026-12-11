@@ -1,0 +1,255 @@
+{
+  "version": "v32_final",
+  "timestamp": "2026-12-11T10:03:46.798225",
+  "pipeline": "fix_09_filtrar_producto_tipo",
+  "n_skus_entrada": 77,
+  "n_excluidos_mezcla": 37,
+  "n_skus_final": 40,
+  "roi_mediano_pred": 57.57160430998313,
+  "roi_mediano_real": 59.0260009765625,
+  "skus_roi_gt30": 28,
+  "skus_roi_gt50": 25,
+  "skus_roi_gt100": 16,
+  "por_categoria": {
+    "cpu": {
+      "n": 8,
+      "roi_med_pred": 97.00939290487024,
+      "roi_med_real": 92.25621032714844,
+      "roi_gt30": 6,
+      "corr": 0.9990461994037345
+    },
+    "gpu": {
+      "n": 5,
+      "roi_med_pred": 212.62206138451188,
+      "roi_med_real": 196.11705017089844,
+      "roi_gt30": 4,
+      "corr": 0.9943412698154304
+    },
+    "laptop": {
+      "n": 2,
+      "roi_med_pred": 35.82563230006855,
+      "roi_med_real": 36.584938049316406,
+      "roi_gt30": 1,
+      "corr": null
+    },
+    "monitor": {
+      "n": 3,
+      "roi_med_pred": 120.37403152175878,
+      "roi_med_real": 119.99658203125,
+      "roi_gt30": 2,
+      "corr": 0.9998483011458227
+    },
+    "motherboard": {
+      "n": 5,
+      "roi_med_pred": 37.022844177644345,
+      "roi_med_real": 36.25956344604492,
+      "roi_gt30": 3,
+      "corr": 0.9978212220943263
+    },
+    "ram": {
+      "n": 10,
+      "roi_med_pred": 54.67451835306649,
+      "roi_med_real": 57.218421936035156,
+      "roi_gt30": 6,
+      "corr": 0.9976829004873944
+    },
+    "ssd": {
+      "n": 7,
+      "roi_med_pred": 123.4059828602466,
+      "roi_med_real": 122.71705627441406,
+      "roi_gt30": 6,
+      "corr": 0.99964505743706
+    }
+  },
+  "excluidos_mezcla": [
+    "INTEL|CORE_I9_12900K|CPU",
+    "INTEL|CORE_I7_10700|CPU",
+    "INTEL|CORE_I9_14900K|CPU",
+    "AMD|RX_7600|GPU",
+    "AMD|RYZEN_5_5600G|CPU",
+    "AMD|RYZEN_9_8945HX|CPU",
+    "INTEL|CORE_I7_14700KF|CPU",
+    "WD|SSD_1TB|SSD",
+    "INTEL|CORE_I3_10100F|CPU",
+    "INTEL|CORE_I5_10500|CPU",
+    "INTEL|CORE_I7_14700F|CPU",
+    "INTEL|CORE_I7_12700K|CPU",
+    "KINGSTON|16GB_DDR4|RAM",
+    "LENOVO|32GB_DDR5|RAM",
+    "NVIDIA|RTX_3070|GPU",
+    "NVIDIA|RTX_4060|GPU",
+    "INTEL|32_GB_DDR5|RAM",
+    "INTEL|1TB_SSD|SSD",
+    "AMD|RYZEN_7_7700|CPU",
+    "AMD|RYZEN_7_7735HS|CPU",
+    "INTEL|N100|RAM",
+    "INTEL|16_GB_DDR5|RAM",
+    "G_SKILL|16GB_DDR4|RAM",
+    "AMD|RYZEN_5_9600X|CPU",
+    "AMD|144HZ|MONITOR",
+    "AMD|RYZEN_7_9700X|CPU",
+    "AMD|RTX_4060|GPU",
+    "INTEL|RTX_4060|GPU",
+    "INTEL|CORE_I5_14400F|CPU",
+    "INTEL|256GB_SSD|SSD",
+    "INTEL|CORE_I9_12900|CPU",
+    "AMD|RYZEN_5_5600|CPU",
+    "NVIDIA|RTX5070|GPU",
+    "INTEL|512_GB_SSD|SSD",
+    "LENOVO|512GB_SSD|SSD",
+    "INTEL|512GB_SSD|SSD",
+    "NVIDIA|RTX_3060|GPU"
+  ],
+  "top_15": [
+    {
+      "sku_key": "INTEL|CORE_I5_6500T|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 177.57139256949188,
+      "pred_venta_med": 1283.2545476075888,
+      "roi_pred_pct": 622.6696423554781,
+      "roi_real_pct": 592.2890014648438,
+      "n_compra": 18,
+      "n_venta": 143
+    },
+    {
+      "sku_key": "LG|180HZ|MONITOR",
+      "hw_cat": "monitor",
+      "pred_compra_med": 275.9981705624839,
+      "pred_venta_med": 1697.5904146286473,
+      "roi_pred_pct": 515.0730677558334,
+      "roi_real_pct": 546.9461669921875,
+      "n_compra": 248,
+      "n_venta": 49
+    },
+    {
+      "sku_key": "WD|SN350|SSD",
+      "hw_cat": "ssd",
+      "pred_compra_med": 292.84799647613823,
+      "pred_venta_med": 1488.938945468004,
+      "roi_pred_pct": 408.43405568230526,
+      "roi_real_pct": 416.96380615234375,
+      "n_compra": 154,
+      "n_venta": 196
+    },
+    {
+      "sku_key": "AMD|RYZEN_7_7800X3D|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 589.438088186916,
+      "pred_venta_med": 2594.8549817366998,
+      "roi_pred_pct": 340.22519646098067,
+      "roi_real_pct": 346.0321044921875,
+      "n_compra": 15,
+      "n_venta": 254
+    },
+    {
+      "sku_key": "NVIDIA|A400|GPU",
+      "hw_cat": "gpu",
+      "pred_compra_med": 3373.2234717594356,
+      "pred_venta_med": 11985.649811493047,
+      "roi_pred_pct": 255.31739630761746,
+      "roi_real_pct": 253.3538055419922,
+      "n_compra": 42,
+      "n_venta": 138
+    },
+    {
+      "sku_key": "WD|SN3000|SSD",
+      "hw_cat": "ssd",
+      "pred_compra_med": 339.2321778700885,
+      "pred_venta_med": 1175.7629279422035,
+      "roi_pred_pct": 246.5953422592095,
+      "roi_real_pct": 241.61428833007812,
+      "n_compra": 71,
+      "n_venta": 208
+    },
+    {
+      "sku_key": "NVIDIA|RTX_3080|GPU",
+      "hw_cat": "gpu",
+      "pred_compra_med": 1237.269059878011,
+      "pred_venta_med": 4245.936010711022,
+      "roi_pred_pct": 243.16998205141024,
+      "roi_real_pct": 211.79486083984375,
+      "n_compra": 17,
+      "n_venta": 132
+    },
+    {
+      "sku_key": "TEAMGROUP|NV5000|SSD",
+      "hw_cat": "ssd",
+      "pred_compra_med": 306.3785883675552,
+      "pred_venta_med": 970.0105305144903,
+      "roi_pred_pct": 216.6051961016255,
+      "roi_real_pct": 220.2374725341797,
+      "n_compra": 43,
+      "n_venta": 96
+    },
+    {
+      "sku_key": "NVIDIA|RTX_3060TI|GPU",
+      "hw_cat": "gpu",
+      "pred_compra_med": 762.5353708805826,
+      "pred_venta_med": 2383.85379523291,
+      "roi_pred_pct": 212.62206138451188,
+      "roi_real_pct": 196.11705017089844,
+      "n_compra": 16,
+      "n_venta": 59
+    },
+    {
+      "sku_key": "INTEL|CORE_I5_12600KF|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 387.80192709224775,
+      "pred_venta_med": 955.0523762679165,
+      "roi_pred_pct": 146.2732414531646,
+      "roi_real_pct": 156.18109130859375,
+      "n_compra": 44,
+      "n_venta": 63
+    },
+    {
+      "sku_key": "INTEL|CORE_I7_1355U|CPU",
+      "hw_cat": "cpu",
+      "pred_compra_med": 1303.4912212449449,
+      "pred_venta_med": 3083.447939163422,
+      "roi_pred_pct": 136.55302689483915,
+      "roi_real_pct": 131.09713745117188,
+      "n_compra": 42,
+      "n_venta": 495
+    },
+    {
+      "sku_key": "ASROCK|Z890|RAM",
+      "hw_cat": "ram",
+      "pred_compra_med": 438.2923475515277,
+      "pred_venta_med": 998.9698067344923,
+      "roi_pred_pct": 127.92316870580287,
+      "roi_real_pct": 135.75889587402344,
+      "n_compra": 27,
+      "n_venta": 69
+    },
+    {
+      "sku_key": "KINGSTON|500GB_M_2|SSD",
+      "hw_cat": "ssd",
+      "pred_compra_med": 237.54700703069483,
+      "pred_venta_med": 530.6942258120229,
+      "roi_pred_pct": 123.4059828602466,
+      "roi_real_pct": 122.71705627441406,
+      "n_compra": 40,
+      "n_venta": 69
+    },
+    {
+      "sku_key": "LG|200HZ|MONITOR",
+      "hw_cat": "monitor",
+      "pred_compra_med": 803.3968437702027,
+      "pred_venta_med": 1770.4780137349617,
+      "roi_pred_pct": 120.37403152175878,
+      "roi_real_pct": 119.99658203125,
+      "n_compra": 58,
+      "n_venta": 40
+    },
+    {
+      "sku_key": "INTEL|ZENBOOK|LAPTOP",
+      "hw_cat": "laptop",
+      "pred_compra_med": 4194.472508343239,
+      "pred_venta_med": 8952.502303161418,
+      "roi_pred_pct": 113.43571296161716,
+      "roi_real_pct": 115.20394897460938,
+      "n_compra": 190,
+      "n_venta": 57
+    }
+  ]
+}
