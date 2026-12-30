@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261230_134423",
+  "timestamp": "2026-12-30T14:19:59.748510+00:00",
+  "elapsed_s": 2134.7,
+  "stats": {
+    "dolar": 1,
+    "local": 8412,
+    "mercadolibre_pe": 0,
+    "ripley_pe": 0,
+    "pcfactory_pe": 0,
+    "coolbox_pe": 5000,
+    "newegg_usa": 1910,
+    "ebay": 16226,
+    "camel": 0,
+    "pcpartpicker": 0,
+    "kaggle": 0,
+    "importacion": 2228,
+    "competencia": 732,
+    "master_total": 29739
+  },
+  "new_added": 29739,
+  "master_total": 29739
+}
